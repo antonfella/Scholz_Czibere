@@ -1,0 +1,73 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2406                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      binary;
+    arch        "LSB;label=32;scalar=64";
+    class       surfaceScalarField;
+    location    "constant";
+    object      faceZone;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 0 0 0 0 0 0];
+
+internalField   uniform -1;
+
+boundaryField
+{
+    blade
+    {
+        type            calculated;
+        value           uniform -1;
+    }
+    draft_tube
+    {
+        type            calculated;
+        value           uniform -1;
+    }
+    hub
+    {
+        type            calculated;
+        value           uniform -1;
+    }
+    hub_cone
+    {
+        type            calculated;
+        value           uniform -1;
+    }
+    inlet
+    {
+        type            calculated;
+        value           uniform -1;
+    }
+    outlet
+    {
+        type            calculated;
+        value           uniform -1;
+    }
+    per1
+    {
+        type            cyclicAMI;
+        value           uniform -1;
+    }
+    per2
+    {
+        type            cyclicAMI;
+        value           uniform -1;
+    }
+    shroud
+    {
+        type            calculated;
+        value           uniform -1;
+    }
+}
+
+
+// ************************************************************************* //

@@ -1,0 +1,6048 @@
+
+=== S1 ===
+Diplomarbeit
+Entwicklung eines multidisziplinären
+Auslegungstools für Francis-Turbinen
+Christian Bodner
+16. Dezember 2013
+Institutsvorstand:
+O.Univ.-Prof. Dipl.-Ing. Dr.techn. Helmut Jaberg
+Betreuer:
+Univ.-Ass. Dipl.-Ing. Jürgen Schiﬀer
+Begutachter:
+Ass.Prof. Dipl.-Ing. Dr.techn. Helmut Benigni
+Technische Universität Graz
+Institut für Hydraulische Strömungsmaschinen
+
+=== S2 ===
+Senat
+Deutsche Fassung:
+Beschluss der Curricula-Kommission für Bachelor-, Master- und Diplomstudien vom 10.11.2008
+Genehmigung des Senates am 1.12.2008
+EIDESSTATTLICHE  ERKLÄRUNG
+Ich erkläre an Eides statt, dass ich die vorliegende Arbeit selbstständig verfasst, andere als die 
+angegebenen Quellen/Hilfsmittel nicht benutzt, und die den benutzten Quellen wörtlich und inhaltlich 
+entnommenen Stellen als solche kenntlich gemacht habe.
+Graz, am …………………………… 
+………………………………………………..
+(Unterschrift)
+Englische Fassung:
+STATUTORY DECLARATION
+I declare that I have authored this thesis independently, that I have not used other than the declared 
+sources / resources, and that I have explicitly marked all material which has been quoted either 
+literally or by content from the used sources. 
+……………………………
+………………………………………………..
+date
+(signature)
+
+=== S3 ===
+Danksagung
+An erster Stelle möchte ich meiner Familie und im Besonderen meinen Eltern ein großes Dan-
+keschön aussprechen, ohne deren Unterstützung es deﬁnitiv nicht möglich gewesen wäre, dieses
+Studium an der TU Graz zu absolvieren.
+Ein großer Dank geht auch an das Institut für hydraulische Strömungsmaschinen unter der Leitung
+von Herrn Prof. Dipl.-Ing. Dr. techn. Helmut Jaberg, welches mir ermöglichte, diese Diplomarbeit
+zu verfassen. Insbesondere geht mein Dank dabei an Dipl.-Ing. Jürgen Schiffer, der als mein
+Betreuer stets die Zeit fand, um mir mit Rat und Tat zur Seite zu stehen. In diesem Zuge möchte
+ich mich auch bei Dipl.-Ing. Markus Mosshammer bedanken, der mir bei der Lösung so mancher
+Eigenheiten des Auslegungstools behilﬂich war.
+Abschließend möchte ich mich noch bei jenen Personen bedanken, welche mir während meiner
+Studienzeit sowohl in Angelegenheit des Studiums, als auch abseits des universitären Treibens zur
+Seite standen.
+iii
+
+=== S4 ===
+Kurzfassung
+Der Inhalt der vorliegenden Diplomarbeit ist die Entwicklung eines multidisziplinären Ausle-
+gungstools für Francis-Turbinen, welches sowohl die Vorauslegung als auch die Erstellung eines
+numerischen Modells der Turbine beinhaltet.
+Grundsätzlich gliedert sich die Arbeit dazu in vier große Bereiche:
+Der erste Schritt stellt die Digitalisierung von Konstruktionsanhalten für Francis- Turbinen aus der
+Literatur dar.
+Der zweite Abschnitt widmet sich der Vorauslegung einer Francis-Turbine, basierend auf den
+zuvor digitalisierten Konstruktionsanhalten. Die Vorauslegung verläuft automatisch mit lediglich
+wenigen Eingabeparametern wie etwa der Fallhöhe, der Durchﬂussmenge und der Wahl der
+Synchrondrehzahl.
+Als dritter Punkt folgt die Erstellung eines parametrischen Modells mit Hilfe des kommerziellen
+Softwarepakets ANSYS Workbench, aufbauend auf den Parametern der Vorauslegung. Dieses
+Modell inkludiert den gesamten geometrischen Aufbau, das Erstellen von Rechengittern sowie des
+CFD-Berechnungsmodells mit abschließender numerischer Strömungssimulation der erstellten
+Hydraulik. Das parametrische Modell ist dynamisch aufgebaut: Erfolgt die Neuauslegung einer
+Turbine in Excel, so resultiert ein vollständiger Neuaufbau des parametrischen Modells der Turbine
+bis hin zur Auswertung.
+Der vierte und letzte Punkt der Arbeit stellt die Veriﬁzierung des erzeugten Turbinenmodells durch
+eine Evaluierung der Berechnungsergebnisse mit anschließendem Vergleich derselben mit einer
+Referenzturbine dar.
+iv
+
+=== S5 ===
+Abstract
+In this thesis the development of a design-tool for Francis-turbines, which implies the conﬁguration
+of preliminary design parameters as well as the implementation of a numerical model of the turbine,
+is documented.
+Basically this work is divided into four chapters: The ﬁrst step is about the digitalization of design
+guidelines of Francis-turbines.
+The second section is devoted to the preliminary design of a Francis-turbine based on the digitized
+design guidelines prior to this. The initial design runs automatically with just a few input parameters
+such as the head, the ﬂow rate and the choice of rotational speed.
+The third chapter deals with the creation of a parametrical model using the commercial software
+package ANSYS Workbench, adapting parameters of the initial design. The model includes all
+the geometrical structure, the automized creation of CFD-meshes and ﬁnally the preparation of
+the numerical setup with the concluded evaluation of the created turbine geometry. Thereby the
+parametrical model is dynamically organized: as a result of changed input parameter for the turbine
+in Excel, the whole geometrical model as well as the CFD-model is regenerated.
+Last but not least there has to be the veriﬁcation of the model, which is done by the evaluation of
+simulation results. Finally the achieved results are compared with a reference turbine.
+v
+
+=== S6 ===
+Inhaltsverzeichnis
+Nomenklatur
+xii
+1
+Einleitung
+1
+1.1
+Aufgabenstellung und Ziele . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3
+2
+Grundlagen
+5
+2.1
+Wasserturbinen und ihre Einteilung . . . . . . . . . . . . . . . . . . . . . . . . .
+5
+2.2
+Berechnung . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+8
+2.2.1
+Allgemeine Berechnung . . . . . . . . . . . . . . . . . . . . . . . . . .
+8
+2.2.2
+Eulersche Turbomaschinen-Hauptgleichung . . . . . . . . . . . . . . . .
+10
+2.2.3
+Geschwindigkeitsdreiecke . . . . . . . . . . . . . . . . . . . . . . . . .
+12
+2.2.4
+Ähnlichkeitsbeziehungen und Kennziffern . . . . . . . . . . . . . . . . .
+12
+2.2.5
+Kavitation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+15
+2.3
+Francis-Turbine im Detail . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+17
+2.3.1
+Komponenten einer Francis Turbine . . . . . . . . . . . . . . . . . . . .
+17
+2.3.2
+Wirkungsgrad und Teillastbetrieb
+. . . . . . . . . . . . . . . . . . . . .
+21
+3
+Auslegung von Francis-Turbinen
+25
+3.1
+Auslegungsanhalte
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+25
+3.1.1
+Anhalte nach Siervo und Leva . . . . . . . . . . . . . . . . . . . . . . .
+26
+3.1.2
+Anhalte nach Thomann . . . . . . . . . . . . . . . . . . . . . . . . . . .
+30
+3.1.3
+Anhalte nach Akgün . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+33
+3.1.4
+Anhalte nach Giesecke . . . . . . . . . . . . . . . . . . . . . . . . . . .
+37
+3.1.5
+Weitere Anhalte
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+40
+3.1.6
+Gegenüberstellung der verwendeten Anhalte
+. . . . . . . . . . . . . . .
+40
+3.2
+Vorauslegung . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+42
+4
+Parametrisches Modell der Francis-Turbine
+45
+4.1
+Meridianschnitt . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+45
+4.1.1
+Meridianschnitte der Modellreihe I
+. . . . . . . . . . . . . . . . . . . .
+45
+4.1.2
+Meridianschnitte der Modellreihe II . . . . . . . . . . . . . . . . . . . .
+47
+4.2
+Laufschaufel
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+51
+4.2.1
+Ein- und Austrittskante . . . . . . . . . . . . . . . . . . . . . . . . . . .
+52
+4.2.2
+Deﬁnition des Schaufelwinkels . . . . . . . . . . . . . . . . . . . . . . .
+54
+4.2.3
+Schaufelproﬁl . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+57
+4.3
+Leitschaufel . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+61
+4.4
+Saugrohr . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+63
+vi
+
+=== S7 ===
+5
+CFD - Rechenmodell
+66
+5.1
+CFD Simulationen Theorie . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+66
+5.1.1
+Mathematische Beschreibung von Strömungen . . . . . . . . . . . . . .
+66
+5.1.2
+Lösung des Gleichungssystems
+. . . . . . . . . . . . . . . . . . . . . .
+69
+5.1.3
+Turbulenzmodellierung . . . . . . . . . . . . . . . . . . . . . . . . . . .
+73
+5.1.4
+Rechengitter
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+75
+5.2
+Rechengitter der Komponenten . . . . . . . . . . . . . . . . . . . . . . . . . . .
+79
+5.2.1
+Rechengitter Leitschaufel
+. . . . . . . . . . . . . . . . . . . . . . . . .
+79
+5.2.2
+Rechengitter Laufschaufel . . . . . . . . . . . . . . . . . . . . . . . . .
+80
+5.2.3
+Rechengitter Connector Block . . . . . . . . . . . . . . . . . . . . . . .
+81
+5.2.4
+Rechengitter Saugrohr . . . . . . . . . . . . . . . . . . . . . . . . . . .
+82
+5.3
+CFX Setup
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+83
+5.3.1
+Zusammenbau der Einzelkomponenten
+. . . . . . . . . . . . . . . . . .
+83
+5.3.2
+Solver - Einstellungen
+. . . . . . . . . . . . . . . . . . . . . . . . . . .
+85
+5.3.3
+Auswertungen bestimmter Parameter
+. . . . . . . . . . . . . . . . . . .
+86
+5.4
+Automatisierte Berechnung . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+88
+6
+Veriﬁzierung des Auslegungstools Anhand einer Referenzhydraulik
+90
+6.1
+Eckdaten der Referenzhydraulik . . . . . . . . . . . . . . . . . . . . . . . . . .
+90
+6.2
+Vorauslegung der Vergleichshydraulik . . . . . . . . . . . . . . . . . . . . . . .
+91
+6.3
+Einstellungen des parametrischen Modelles . . . . . . . . . . . . . . . . . . . .
+93
+6.4
+Ergebnisse . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+94
+7
+Fazit und Ausblick
+101
+vii
+
+=== S8 ===
+Abbildungen
+1
+Primärenergieträger weltweit (erstellt mit Daten aus [1])
+. . . . . . . . . . . . .
+1
+2
+Energieerzeugung der Wasserkraft nach Regionen (erstellt mit Daten aus [1])
+. .
+2
+3
+Flussdiagramm des Auslegungstools . . . . . . . . . . . . . . . . . . . . . . . .
+4
+4
+Einsatzbereich der Turbinen in Abhängigkeit von Q und H [2] . . . . . . . . . .
+7
+5
+Einsatzbereich der Turbinen in Abhängigkeit von nq und H (aus [3]) . . . . . . .
+8
+6
+Stationäres und offenes thermodynamisches System (Vorlage aus [4])
+. . . . . .
+9
+7
+Turbinenströmung durch ein Laufrad (Grundlage aus [5]) . . . . . . . . . . . . .
+11
+8
+Geschwindigkeitsdreieck . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+12
+9
+Deﬁnition zur Berechnung von NPSH (aus [6])
+. . . . . . . . . . . . . . . . . .
+16
+10
+Verteilung der Turbinentypen weltweit > 50[MW] [7] . . . . . . . . . . . . . . .
+17
+11
+3D Ansicht einer Francis-Turbine [8] . . . . . . . . . . . . . . . . . . . . . . . .
+18
+12
+a) Leitschaufelverbund geschlossen und offen; b) Bruchsicherung der Leitschaufeln
+mittels Feder [5] . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+19
+13
+Änderung der Laufradform als Funktion der speziﬁschen Schnellläuﬁgkeit nq [9]
+20
+14
+Wirkungsgradverläufe verschiedener Turbinentypen [5] . . . . . . . . . . . . . .
+21
+15
+Geschwindigkeitsdreieck im Auslegungspunkt am Eintritt (links) & Austritt (rechts) 22
+16
+Geschwindigkeitsdreieck in Teillast am Eintritt (links) & Austritt (rechts)
+. . . .
+23
+17
+Geschwindigkeitsdreiecke in Überlast am Eintritt (links) & Austritt (rechts) . . .
+23
+18
+Beispiel für Ausgleichskurven von Turbinenabmessungen (aus [10]) . . . . . . .
+25
+19
+Meridianschnitt und Abmaße des Laufrades aus Anhalten nach Siervo [10] . . . .
+27
+20
+Abmaße des Saugrohres aus Anhalten nach Siervo [10] . . . . . . . . . . . . . .
+27
+21
+Meridianschnitt und Abmaße aus Anhalten nach Thomann (aus [11]) . . . . . . .
+30
+22
+Ausgleichskurven der Anhalte nach Thomann . . . . . . . . . . . . . . . . . . .
+32
+23
+Meridianschnitt und Abmaße der Anhalte nach Akgün [12] . . . . . . . . . . . .
+33
+24
+Einstellungen bei Auswertung der Datenpunkte für ψ . . . . . . . . . . . . . . .
+35
+25
+ψ-Verlauf aus den Anhalten nach Akgün . . . . . . . . . . . . . . . . . . . . . .
+35
+26
+Ausgleichskurven der Anhalte nach Akgün . . . . . . . . . . . . . . . . . . . . .
+36
+27
+Abmaße des Meridianschnittes nach Anhalten von Giesecke [5] . . . . . . . . . .
+37
+28
+Abmaße der Spirale und des Saugrohres nach Anhalten von Giesecke [5] . . . . .
+38
+29
+Ausgleichskurven der Anhalte nach Giesecke
+. . . . . . . . . . . . . . . . . . .
+39
+30
+Meridianschnitt mit festgelegten Benennungen der Abmaße . . . . . . . . . . . .
+41
+31
+Arbeitsumgebung ANSYS Workbench [13] . . . . . . . . . . . . . . . . . . . . .
+42
+32
+Excel Integration in ANSYS Workbench . . . . . . . . . . . . . . . . . . . . . . .
+43
+33
+Struktur der Tabellenblätter in Excel . . . . . . . . . . . . . . . . . . . . . . . .
+43
+34
+Flussdiagramm der Vorauslegung . . . . . . . . . . . . . . . . . . . . . . . . . .
+44
+viii
+
+=== S9 ===
+35
+Gestaltung der Nabe an der Innenkontur . . . . . . . . . . . . . . . . . . . . . .
+47
+36
+Berechnung der Ein- und Austrittskante an der Hub-Kontur . . . . . . . . . . . .
+48
+37
+Deﬁnition des Splines an der Außenkontur . . . . . . . . . . . . . . . . . . . . .
+49
+38
+Hilfskonstruktion an der Außenkontur . . . . . . . . . . . . . . . . . . . . . . .
+50
+39
+Finaler Meridianschnitt . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+51
+40
+Geometrische Deﬁnition der Eintrittskante . . . . . . . . . . . . . . . . . . . . .
+52
+41
+Geometrische Deﬁnition der Austrittskante
+. . . . . . . . . . . . . . . . . . . .
+53
+42
+Flächenausgleichskurven bei Span 0.0 (Shroud) . . . . . . . . . . . . . . . . . .
+55
+43
+Deﬁnition der Schaufelwinkel im DesignModeler eines Stromfadens . . . . . . .
+56
+44
+Winkelauswertung der HFM-Francis-Turbinenserie bei Schaufellänge L=0% (Lea-
+ding Edge) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+57
+45
+Beispiel eines NACA-Proﬁles 6321 (aus [14] & [15]) . . . . . . . . . . . . . . .
+58
+46
+Schaufelproﬁl der Berechnung in Excel
+. . . . . . . . . . . . . . . . . . . . . .
+59
+47
+Deﬁnition der Schaufeldicke im DesignModeler . . . . . . . . . . . . . . . . . .
+59
+48
+Deﬁnition des Leitschaufelkanales . . . . . . . . . . . . . . . . . . . . . . . . .
+61
+49
+Bestimmung der Leitschaufellänge . . . . . . . . . . . . . . . . . . . . . . . . .
+62
+50
+Deﬁnition des Saugrohres strikt nach Siervo-Anhalten . . . . . . . . . . . . . . .
+64
+51
+Deﬁnition des Saugrohres mit kreisförmigen Querschnitten . . . . . . . . . . . .
+65
+52
+Massenströme an einem Volumenelement [16] . . . . . . . . . . . . . . . . . . .
+67
+53
+Kräfte an einem Volumenelement [16] . . . . . . . . . . . . . . . . . . . . . . .
+68
+54
+Leistungs- und Wärmeﬂüsse an einem Volumenelement in x-Richtung ([16])
+. .
+69
+55
+Gitternetz im Rechengebiet und Indizierung der Punkte [17]
+. . . . . . . . . . .
+71
+56
+Vorwärts-, Rückwärts und zentrale Differenzenbildung (aus [16]) . . . . . . . . .
+72
+57
+Unterschied zwischen explizitem und implizitem Verfahren (aus [16]) . . . . . .
+72
+58
+Grenzschicht mit Zerlegung der Geschwindigkeit u (vgl. [18])
+. . . . . . . . . .
+74
+59
+Aufbau eines strukturierten Gitters (vgl. [19]) . . . . . . . . . . . . . . . . . . .
+76
+60
+Aufbau eines unstrukturierten Gitters (vgl. [19]) . . . . . . . . . . . . . . . . . .
+76
+61
+Unterteilung der strukturierten Netze (vgl. [20]) . . . . . . . . . . . . . . . . . .
+76
+62
+Blockstrukturiertes Netz um eine Turbinenschaufel (vgl. [20])
+. . . . . . . . . .
+77
+63
+Unterschied der Gitterzeugung für reibungsfreie (links) und reibungsbehaftete
+Strömungen (rechts) [17] . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+78
+64
+Deﬁnition und Mesh der Leitschaufel
+. . . . . . . . . . . . . . . . . . . . . . .
+80
+65
+Deﬁnitionen und Mesh der Laufschaufel . . . . . . . . . . . . . . . . . . . . . .
+81
+66
+Mesh des Connector Blockes . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+82
+67
+Mesh des Saugrohres am Eintritt . . . . . . . . . . . . . . . . . . . . . . . . . .
+82
+68
+Überblick über das CFX-Pre Setup des vereinfachten Rechenmodells . . . . . . .
+83
+69
+CFX-Pre Interfaces nach Bauteilen, Deﬁnitionen der Bauteile . . . . . . . . . . .
+84
+70
+Beispielhafte Histogramm-Auswertung
+. . . . . . . . . . . . . . . . . . . . . .
+88
+71
+Tabelle der einzelnen Rechenpunkte im Response Surface-Modul . . . . . . . . .
+89
+72
+Projektschema des Auslegungstools
+. . . . . . . . . . . . . . . . . . . . . . . .
+89
+73
+Laufradabmessungen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+92
+74
+Wirkungsgradverlauf über die Durchﬂussmenge . . . . . . . . . . . . . . . . . .
+95
+75
+Wirkungsgradaufsplittung mit Verlusthöhen . . . . . . . . . . . . . . . . . . . .
+95
+76
+BladeLoading Laufschaufel . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+96
+ix
+
+=== S10 ===
+77
+Sigma-Verlauf der berechneten Hydraulik . . . . . . . . . . . . . . . . . . . . .
+97
+78
+Geschwindigkeitsfeld der Strömung um die Laufschaufel . . . . . . . . . . . . .
+98
+79
+3D Ansicht des Laufrades an der Oberseite
+. . . . . . . . . . . . . . . . . . . .
+99
+80
+3D Ansicht des Laufrades an der Unterseite . . . . . . . . . . . . . . . . . . . .
+99
+81
+Direkter Vergleich der beiden Meridianschnitte
+. . . . . . . . . . . . . . . . . . 100
+x
+
+=== S11 ===
+Tabellen
+1
+Daten Pumpspeicherkraftwerk Goldisthal [21] . . . . . . . . . . . . . . . . . . .
+24
+2
+Vergleich der Informationen weiterer Anhalte . . . . . . . . . . . . . . . . . . .
+40
+3
+Abmaße der einzelnen Anhalte für das Laufrad
+. . . . . . . . . . . . . . . . . .
+41
+4
+Parameterliste der Eintrittskante
+. . . . . . . . . . . . . . . . . . . . . . . . . .
+52
+5
+Parameterliste der Austrittskante . . . . . . . . . . . . . . . . . . . . . . . . . .
+53
+6
+Schaufelwinkel βe und βa der HFM-Francis-Turbinenserie
+. . . . . . . . . . . .
+55
+7
+Einstellungen der Laufschaufel . . . . . . . . . . . . . . . . . . . . . . . . . . .
+60
+8
+Berechnung Saugrohres strikt nach Siervo-Anhalten in einem Auslegungspunkt in
+Excel
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+64
+9
+Berechnung des Saugrohres mit kreisförmigen Querschnitten in einem beispiel-
+haften Auslegungspunkt
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+65
+10
+Speziﬁzierung der allgemeinen Erhaltungsgleichung (aus [22]) . . . . . . . . . .
+67
+11
+Zusammenfassung der Domain-Infos . . . . . . . . . . . . . . . . . . . . . . . .
+84
+12
+Solver - Grundeinstellungen
+. . . . . . . . . . . . . . . . . . . . . . . . . . . .
+85
+13
+Vorgaben zur Berechnung des Realprojektes . . . . . . . . . . . . . . . . . . . .
+90
+14
+Gegenüberstellung der Turbinenabmessungen der einzelnen Anhalte . . . . . . .
+91
+15
+Schaufelwinkel der Vorauslegung . . . . . . . . . . . . . . . . . . . . . . . . . .
+92
+16
+Übersicht über die Rechengittergrößen . . . . . . . . . . . . . . . . . . . . . . .
+93
+17
+Ergebnisse der Berechnung des Auslegungstools
+. . . . . . . . . . . . . . . . .
+94
+18
+Berechnungsergebnisse des Sigma-Verlaufes des Auslegungstools . . . . . . . .
+97
+xi
+
+=== S12 ===
+Nomenklatur
+Abkürzungen
+2D
+zweidimensional
+3D
+dreidimensional
+Ab
+Abstand
+Abb.
+Abbildung
+Abw.
+Abweichung
+AR
+Aspect Ratio
+Bez.
+Bezeichnung
+bzw.
+beziehungsweise
+CFD
+Computational Fluid Dynamics
+CFL
+Courant-Friedrichs-Lewy
+DIN
+Deutsches Institut für Normung
+DM
+DesignModeler
+DNS
+Direkte Numerischer Simulation, engl. Direct Numerical Simulation
+engl.
+Englisch
+FRI
+Frozen Rotor Interface
+GV
+Guidevane
+HFM
+Hydraulic Fluid Machinery
+IEC
+International Electrotechnical Commission
+La
+Laufschaufel
+Le
+Leitschaufel
+xii
+
+=== S13 ===
+NACA
+National Advisory Committee for Aeronautics
+NPSH
+Net Positive Suction Head
+PC
+Pitch Change
+PDG, PDE
+partielle Differentialgleichung, engl. Partial Differential Equation
+RANS
+Reynolds-averaged Navier–Stokes equations
+RP
+Rotational Periodicity
+rpm
+revolutions per minute
+Sr
+Saugrohr
+SST
+Shear Stress Transport
+StI
+Stage Interface
+v.Chr.
+vor Christus
+vgl.
+vergleiche
+z.B.
+zum Beispiel
+Griechische Formelzeichen
+α
+Winkel, Strömungswinkel
+[◦]
+αrot
+Drehwinkel des Connectors
+[◦]
+β
+Winkel, Schaufelwinkel
+[◦]
+βLS
+Schaufelwinkel der Leitschaufel
+[◦]
+ηges
+Gesamtwirkungsgrad
+[−]
+ηopt
+Wirkungsgrad im Optimum der Turbine
+[−]
+ηturb, ηT
+Turbinenwirkungsgrad
+[−]
+∂
+∂t
+partielle Ableitung nach der Zeit
+[−]
+∂
+∂x, ∂
+∂y, ∂
+∂z
+partielle Richtungsableitungen
+[−]
+μ, η
+dynamische Viskosität
+[kg/(m·s)]
+ν
+kinematische Viskosität
+[m2/s]
+ω
+Winkelgeschwindigkeit
+[rad/s]
+φ
+physikalische Strömungsgröße
+[−]
+xiii
+
+=== S14 ===
+π
+Kreiszahl ≈3,14159
+[−]
+ψ
+Druckziffer
+[−]
+ρ, ρa, ρe
+Dichte
+[kg/m3]
+ρa
+Radius an der Shoud-Kontur
+[mm]
+σTh
+Kavitationszahl nach Thoma
+[−]
+ϕ
+Förderziffer
+[−]⃗
+∇
+Nabla-Operator
+[−]⃗
+τ
+Spannungstensor
+[−]
+Lateinische Formelzeichen
+˙ma, ˙me
+Massenstrom
+[m3/s]
+a, b
+Scheitel der Ellipse
+[mm]
+A, Ae, Aa
+Querschnittsﬂäche
+[mm2]
+c
+Absolutgeschwindigkeit
+[m/s]
+c
+speziﬁsche Wärmekapazität
+[J/(kg·K]
+cp
+speziﬁschen Wärme bei konstantem Druck
+[J/(kg·K]
+cv
+speziﬁsche Wärme bei konstantem Volumen
+[J/(kg·K]
+D
+Druchmesser
+[mm]
+Ekin
+kinetische Energie
+[J]
+Epot
+potentielle Energie
+[J]
+Esys
+Systemenergie
+[J]
+f(ns)
+Funktion der speziﬁschen Drehzahl ns
+[−]
+g
+Erdbeschleunigung ≈9,81
+[m/s2]
+H, Hr
+Fallhöhe
+[m]
+ha, he
+speziﬁsche Enthalpie
+[J/kg]
+Hn, Hnenn
+tatsächliche Fallhöhe, Nennfallhöhe
+[m]
+Hηmax
+Fallhöhe bei maximalem Wirkungsgrad
+[m]
+Hdef
+In der Turbine umgesetzte Fallhöhe
+[m]
+xiv
+
+=== S15 ===
+Hef f
+Effektive Fallhöhe
+[m]
+htot
+speziﬁsche Totalenthalpie
+[J/kg]
+HV
+Verlusthöhe
+[m]
+Kc
+dimensionslose Absolutgeschwindigkeit
+[−]
+Ku
+dimensionslose Umfangsgeschwindigkeit
+[−]
+lLe
+Länge der Leitschaufel
+[mm]
+MLau frad
+Drehmoment des Laufrades
+[Nm]
+Mturb
+Drehmoment der Turbine
+[Nm]
+n
+Drehzahl
+[1/s]
+nq, ns, nqr
+speziﬁsche Drehzahl, speziﬁsche Schnellläuﬁgkeit
+[min−1]
+nsync
+Synchrondrehzahl
+[1/s]
+NPSH
+positive Nettosaughöhe
+[m]
+p, pa, pe
+Druck
+[Pa]
+pD,pva
+Sattdampfdruck
+[Pa]
+pstatisch
+statischer Druck
+[Pa]
+pTotal
+Totaldruck
+[Pa]
+Pturb, PT, Pmech
+Turbinenleistung
+[W]
+Q
+Durchﬂussmenge
+[m3/s]
+q
+speziﬁsche Wärme
+[J/kg]
+Qηmax, Qηopt
+Durchﬂuss bei maximalem, optimalem Wirkungsgrad
+[m3/s]
+Qmax
+maximaler Durchﬂuss der Turbine
+[m3/s]
+Qopt
+Durchluss im Optimum der Turbine
+[m3/s]
+R, r
+Radius
+[mm]
+Re
+Reynolds-Zahl
+[−]
+T
+Temperatur
+[K]
+t
+Zeit
+[s]
+u
+Umfangsgeschwindigkeit
+[m/s]
+xv
+
+=== S16 ===
+u, ua, ue
+speziﬁsche innere Energie
+[J/kg]
+w
+Relativgeschwindigkeit
+[m/s]
+wa, we
+Geschwindigkeit
+[m/s]
+wt
+speziﬁsche Arbeit
+[J/kg]
+wreib
+speziﬁsche Reibleistung
+[J/kg]
+Y
+speziﬁsche Stutzenarbeit
+[J/kg]
+ya, ye
+speziﬁsche mechanische Energie
+[J/kg]
+Ysch
+speziﬁsche Schaufelarbeit
+[J/kg]
+za, ze
+Höhe über dem Bezugsniveau
+[m]
+zLe
+Anzahl der Leitschaufeln
+[−]
+˙Qi
+Wärmestrom
+[J]
+˙Wt
+tehnische Arbeit
+[J]
+Dφ
+diffuser Fluss von φ
+[−]
+Fφ
+konvektiver Fluss von φ
+[−]
+Qφ
+Quellen und Senken der physikalischen Größe φ
+[−]
+xvi
+
+=== S17 ===
+1 Einleitung
+Die Wasserkraft spielt heute neben den fossilen Brennstoffen und der Atomkraft die wichtigste
+Rolle als Energielieferant. Sie stellt hinter Öl, Kohle und Gas den viert wichtigsten Energieträger
+dar. Die Rollenverteilung der Energieträger ist in Abbildung 1 dargestellt. Signiﬁkant im Verlauf
+des Ölverbrauches sind die beiden Einbrüche in den Jahren 1973 und 1979. Diese sind auf die
+beiden Ölkrisen zurückzuführen, in denen die Fördermengen gedrosselt wurden und somit der
+Preis für ein Barrel Rohöl stark anstieg. Eine weitere Auffälligkeit betrifft den Verbrauchsverlauf
+der Kohle, welcher ab dem Jahre 2003 stärker zu steigen beginnt. Verantwortlich hierfür ist
+zum größten Teil der steigende Energiebedarf Chinas. Die Wasserkraft zeigt keine signiﬁkanten
+Sprünge auf und steigt stetig leicht an. Ein kleiner Knick in der Steigung der Wasserkraft als
+Energieträger ist jedoch ab dem Jahre 2003 ersichtlich. Hauptgrund hierfür ist wiederum der
+steigende Energiebedarf Chinas und die daraus entstehenden Neuprojekte bzw. der Ausbau der
+Wasserkraft weltweit.
+Öl
+Gas
+Kohle
+Atom
+Wasserkraft 
+Erneuerbare (ohne Wasserkraft)
+Millionen Tonnen Öl Äquivalent
+0
+1000
+2000
+3000
+4000
+Jahr
+1960
+1970
+1980
+1990
+2000
+2010
+Abbildung 1: Primärenergieträger weltweit (erstellt mit Daten aus [1])
+Da die fossilen Brennstoffe über längere Zeit gesehen irgendwann zur Neige gehen werden, bzw.
+1
+
+=== S18 ===
+1 Einleitung
+die Erschließung neuer Reservoirs und Vorkommen aufwändiger und somit teurer werden wird,
+muss ein Umdenken stattﬁnden. Erneuerbare Energien werden zum Energiemix der Zukunft einen
+größeren Beitrag leisten müssen, dazu zählt auch die Wasserkraft. Um die Leistung der Wasserkraft
+zu steigern, bedarf es nicht nur den Bau neuer Kraftwerke sondern ebenfalls die Modernisierung
+bestehender Anlagen. Die Revitalisierung bzw. die Erneuerung bestehender Anlagen betrifft
+insbesondere jene Staaten, welche das technisch - wirtschaftliche Ausbaupotential an Wasserkraft
+bereits größtenteils ausgereizt haben, wie dies beispielsweise in Österreich der Fall ist. Österreich
+hat nach Pöyry [23] ein technisch- wirtschaftliches Gesamtausbaupotential von 56.100 GWh und
+davon sind im Jahr 2008 bereits 37.000 GWh in Form von Kraftwerken realisiert, dies entspricht
+einem Ausbaugrad von knapp 68%.
+Nachfolgende Abbildung 2 zeigt die Aufschlüsselung der installierten Leistung aus Wasserkraft
+gegliedert nach Regionen. Zwei Regionen heben sich hier besonders hervor: Das ist zum Einen
+Asien mit der Paziﬁk-Region und zum Anderen Süd- und Mittelamerika. Diese beiden Regionen
+bauen die Wasserkraft stärker aus, als dies in Europa und Eurasien der Fall ist. Dies liegt einerseits
+an den enormen Ausbaupotentialen (Amazonas, Jangtsekiang um nur zwei Beispiele zu nennen)
+und andererseits an der Größe der Neuprojekte bezüglich der installierten Leistungen an einem
+Standort. Neben solchen Großprojekten, deren Beauftragung sich auf einige wenige Hersteller
+aufteilt, spielt besonders in Europa zunehmend die Kleinwasserkraft eine wichtige Rolle. Als
+Kleinwasserkraftanlagen sind laut Ökostromgesetz (vgl. [24]) jene Anlagen zu zählen, welche eine
+Engpassleistung bis einschließlich 10MW nicht überschreiten.
+Abbildung 2: Energieerzeugung der Wasserkraft nach Regionen (erstellt mit Daten aus [1])
+All diese Daten zeigen, dass die Wasserkraft in Zukunft eine wesentliche Rolle in der Energie-
+2
+
+=== S19 ===
+1.1 Aufgabenstellung und Ziele
+erzeugung aus erneuerbaren Energien spielen wird. Umso wichtiger wird es, die Entwicklung
+von Wasserkraft und Turbinen voran zu treiben, dazu zählt insbesondere auch der Ablauf der
+Entwicklung vom ersten Entwurf bis hin zur Umsetzung eines Kraftwerk.
+1.1 Aufgabenstellung und Ziele
+Bei aktuellen Auslegungen, sprich Neuprojekten von Francis-Turbinen wird auf Erfahrungswerte
+in Form von bereits realisierten Projekten und Konstruktionsanhalten, welche wiederum aus bereits
+realisierten Projekten abgeleitet werden, zurückgegriffen. Diese Erfahrungswerte erleichtern die
+Neuauslegung besonders hinsichtlich zeitlichem Ablauf, da mit bestimmten dimensionslosen
+Kennwerten und Ausgleichskurven über bestimmte Parameter rasch Meridianschnitte erstellt
+werden können. Mit den Meridianschnitten liegt idealerweise zumindest die grobe Geometrie des
+Leitapparates und des Laufrades vor. Des weiteren gibt es teilweise Anhalte die zusätzlich zu
+Leitapparat und Laufschaufel noch Komponenten wie Einlaufspirale und Saugrohr einer Francis-
+Turbine parametrisch erfassen, um auch hier die Auslegung zu vereinfachen.
+Die Hauptaufgaben der Diplomarbeit lassen sich wie folgt zusammenfassen:
+• Recherchearbeit die in erster Linie das Suchen und Vergleichen von ähnlichen Arbeiten
+bzw. Veröffentlichungen beinhaltet. Dieser Punkt sollte sich jedoch nicht nur auf Francis-
+Turbinen beschränken. Wichtig bei der Suche ist auch das Jahr der Veröffentlichungen, da
+die Entwicklung von Turbinen ständig voranschreitet und somit neuere Anhalte eine andere
+Entwicklungsstufe aufweisen. Als weiteren Punkt der Recherche sollte das Material, welches
+am Institut vorhanden ist, aufgearbeitet werden. Dies erstreckt sich von Herstellerdaten
+über Schnitte bis hin zu Präsentationen von Entwicklungen am Institut. Die Erkenntnisse,
+Informationen und Daten bzw. Datensätze sollten archiviert und in geeigneten Informati-
+onsstrukturen abgespeichert werden, um die Informationen leicht zugänglich und vor allem
+strukturiert zur Verfügung zu stellen.
+• Nachdem die einzelnen Anhalte gesichtet wurden, sollen diejenigen, welche für eine Aus-
+legung in Fragen kommen, verglichen werden. Dies soll in erste Linie mit der Gegenüber-
+stellung der Kennziffer ψ erfolgen, aus der die Durchmesserberechnung für das Laufrad
+hervorgeht.
+• Nach Abschluss der oben genannten Punkte soll ein geeignetes Auslegungstool erstellt
+werden, welches auf den Konstruktionsanhalten aufbaut. Die Berechnung soll dabei mit
+möglichst wenigen Eingabeparametern erfolgen, idealerweise nur mit der Eingabe von
+Fallhöhe H und der Wassermenge Q. Ausgabeparameter sollen die Hauptabmessungen eines
+Meridianschnittes, einer Spirale und Saugrohres sein.
+3
+
+=== S20 ===
+1.1 Aufgabenstellung und Ziele
+• Mit den zugrunde liegenden Parametern des Auslegungstools soll ein parametrisches Mo-
+dell in der ANSYS-Workbench aufgebaut werden, welches sich mit dem Auslegungstools
+verknüpfen lässt. Der Aufbau des Berechnungsmodells umfasst Laufrad mit Auslegung der
+Schaufeln (Schaufelwinkel, Schaufelproﬁle), Leitrad, Spirale und Saugrohr. Beim Aufbau
+des Modells soll die Prämisse gelten, möglichst wenige Vorgaben per Hand vornehmen zu
+müssen. Auch das Erzeugen der Rechengitter und des CFD - Modells soll automatisiert
+erfolgen.
+Den abschließenden Punkt der Diplomarbeit bildet die Nachrechnung einer Referenzhydraulik, um
+eine Aussage treffen zu können, wie nah man sich mit dem Auslegungstool berechnungstechnisch
+an einer möglichst optimalen, realisierungsfertigen Hydraulik beﬁndet.
+Der Begriff „multidisziplinär“ soll die unterschiedlichen Disziplinen, welche im Auslegungstool
+ihre Verwendungen ﬁnden, hervorheben. Das gesamte Auslegungstool beinhaltet sowohl die Inte-
+gration der Konstruktionsanhalte, die Auslegung der Grundhydraulik mit allen Abmessung sowie
+die Erstellung eines CFD-Rechenmodells mit anschließender Auswertung der Berechnungsergeb-
+nisse.
+Die Abbildung 3 zeigt das Flussdiagramm des gesamten Auslegungstools.
+Abbildung 3: Flussdiagramm des Auslegungstools
+4
+
+=== S21 ===
+2 Grundlagen
+2.1 Wasserturbinen und ihre Einteilung
+Wasserturbinen bzw. die Nutzung der Wasserkraft hat eine lange Geschichte aufzuweisen und spielt
+in der Entwicklung großer Kulturen eine entscheidende Rolle. So reicht beispielsweise die erste
+datierte Nutzung eines sogenanntes wassergetriebenen Schöpfwerks in Byzanz zurück bis in das
+dritte Jahrhundert vor Christus. In späteren Niederschriften (20 v. Chr.) von Vitruv werden ebenso
+Schöpfwerke und Wasserräder erwähnt, die unter anderem dazu benützt worden sind, Mühlsteine
+anzutreiben. [5]
+Die zwei Grundprinzipien, die den Schöpfbecherwerken und Wasserrädern, welche in eine Wasser-
+strömung eingetaucht wurden, zugrunde liegen, sind bis heute die selben geblieben. Es geht um die
+Ausnutzung der im Wasser gespeicherten Energie, die im ersten Fall die potentielle Energie Epot
+und im zweiten Fall die kinetische Energie Ekin darstellt. Die größere Rolle spielt heutzutage bis
+auf wenige Ausnahmen die potentielle Energie des Wassers, welche in der Turbine in Drehmoment
+umgesetzt und an einem Generator abgegeben wird. Unter den heute verwendeten Turbinen haben
+sich folgende Grundtypen etabliert:
+• Francisturbine: Dieser Turbinentyp wurde vom britischen Ingenieur James B. Francis1 im
+Jahre 1849 entwickelt und basiert auf der Grundidee der Fourneyron-Turbine. Charakteris-
+tisch für die Francis - Turbinen ist die Zuströmung in radialer Richtung und die Abströmung
+in axialer Richtung.
+• Kaplanturbine Diese wurde vom österreichischen Ingenieur Victor Kaplan2 im Jahre 1913
+als Weiterentwicklung der Francis Turbine entworfen. Das Charakteristikum gegenüber der
+Francis Turbine sind die verstellbaren Schaufeln und die axiale Zu- und Abströmung im
+Laufrad.
+• Peltonturbine Sie wurde vom amerikanischen Ingenieur Lester Pelton3 im Jahre 1879
+entwickelt und beruht auf dem Wechselwirkungsprinzip zwischen Wasserstrahl und den
+1James Bicheno Francis, britisch-amerikanischer Ingenieur, geb. 18. Mai 1815 in Southleigh
+2Viktor Kaplan, österreichischer Ingenieur, geb. 27. Nov. in Mürzzuschlag
+3Lester Pelton, amerikanischer Erﬁnder, geb. 5. Sep. 1829 in Vermillion Township
+5
+
+=== S22 ===
+2.1 Wasserturbinen und ihre Einteilung
+Bechern des Laufrades.
+Die Einteilung bzw. die Unterscheidung der Turbinen kann nach unterschiedlichsten Gesichtspunk-
+ten erfolgen, so unterscheidet zum Beispiel die DIN 4320 [25] zwischen Gleichdruckturbinen und
+den Überdruckturbinen.
+Bei der Gleichdruckturbine herrscht am gesamten Laufrad der gleiche Druck (bis auf wenige
+Ausnahmen Atmosphärendruck), es wird also die gesamte Druckenergie in kinetische Energie
+umgewandelt, wie dies bei der Pelton - Turbine der Fall ist. Die Umwandlung der Energieformen
+erfolgt ausschließlich in der Düse, aus welcher dann der Wasserstrahl austritt und auf das Laufrad
+auftrifft. Beim Pelton - Laufrad wird nicht das komplette Laufrad mit dem Strahl beaufschlagt
+sondern lediglich abhängig von der Düsenanzahl einzelne Schaufelbecher. In diesen wird die
+Strömungsenergie durch Strahlumlenkung abgebaut und an die Turbinenhauptwelle abgegeben.
+Ein weiterer Vertreter ist die Durchströmturbine, auch als Ossbergerturbine bezeichnet. Sie funk-
+tioniert ähnlich einem Wasserrad, jedoch tritt das Wasser durch das Laufrad ein und auf der
+gegenüberliegenden Seite wieder aus.
+Bei den Überdruckturbinen hingegen wird das gesamte Laufrad der Turbine vom Medium umströmt
+bzw. durchströmt. Die Umwandlung der Druckenergie in kinetische Energie erfolgt nur teilweise
+vor dem Eintritt in das Laufrad, der restliche Druckabbau erfolgt im Laufrad selbst. Um nach dem
+Laufrad wieder auf Atmosphärendruck zu kommen, wird ein sogenanntes Saugrohr verwendet,
+welches zur Druckrückgewinnung dient.
+Nach Gießecke [5] können Turbinen auch noch nach folgenden Kriterien unterschieden werden:
+Art der Wellenausrichtung: Die Unterscheidung erfolgt hier nach Ausrichtung der Turbinen-
+hauptwelle, welche entweder horizontal oder vertikal verbaut sein kann. Üblicherweise
+werden bei kleineren Turbinenabmessungen, wie es bei Kleinwasserkraftwerken der Fall ist
+horizontaler Wellenausführungen umgesetzt, bei größeren Turbinen wird ausschließlich die
+vertikale Bauweise bevorzugt.
+Art der Regelung: Grundsätzlich können Turbinen einfach oder doppelt geregelt werden. Von
+Einfachregelung spricht man, wenn eine Turbine nur eine Regelungsmöglichkeit aufweist.
+Entweder wird über die Leiteinrichtung geregelt, wie z.B. bei Francis-Turbinen oder über
+eine Laufradregelung wobei dann der Leitapparat fest verbaut bzw. ganz weggelassen wird.
+Als ein Vertreter von Kleinwasserkraftanlagen ist hier die Propeller-Turbinen zu nennen.
+Bei den doppelt geregelten Turbinen sind sowohl der Leitapparat als auch die Laufschaufeln
+regelbar. Klassische Vertreter von Turbinen mit Doppelregelung sind die Kaplan - Turbine
+und die Kaplan - Rohrturbine. Ebenfalls zu den doppelt geregelten Turbinen zählt die Pelton -
+Turbine, hier kann die Düse und der Strahlablenker zur Regelung der Turbine benutzt werden,
+jedoch dient der Strahlablenker in erster Linie als Sicherheitsorgan um bei Turbinenstopps
+6
+
+=== S23 ===
+2.1 Wasserturbinen und ihre Einteilung
+den Strahl abzulenken, sodass dieser nicht mehr auf die Becher auftrifft.
+Einteilung nach Durchﬂuss und Fallhöhe: Die Zuordnung erfolgt hier über bestimmte Berei-
+che welche durch den Durchﬂuss Q und die Fallhöhe H gekennzeichnet sind. Ein Überblick
+über diese Bereiche ist in nachfolgender Abbildung 4 zu sehen.
+Abbildung 4: Einsatzbereich der Turbinen in Abhängigkeit von Q und H [2]
+Einteilung nach speziﬁscher Drehzahl und Fallhöhe: Eine weitere Einteilung kann über die
+Fallhöhe H und der speziﬁschen Drehzahl nq erfolgen. Eine Erläuterung der Schnellläuﬁgkeit
+erfolgt in Abschnitt 2.2.4. Nachfolgende Abbildung 5 zeigt die Einsatzgebiete der einzelnen
+Turbinentypen. Ebenso können die Turbinen nur nach der speziﬁschen Drehzahl eingeteilt
+werden. Die Unterscheidung erfolgt hier nach Langsamläufer (nq = 10−30), Normalläufer
+(nq = 30−60), Schnellläufer (nq = 50−150) und Schnellstläufer (nq = 110−400).
+7
+
+=== S24 ===
+2.2 Berechnung
+Abbildung 5: Einsatzbereich der Turbinen in Abhängigkeit von nq und H (aus [3])
+2.2 Berechnung
+2.2.1 Allgemeine Berechnung
+Die Berechnung von hydraulischen Strömungsmaschinen erfolgt unter Zuhilfenahme der Thermo-
+dynamik, in welcher eine Turbine als offenes System betrachtet wird und folglich der 1. Hauptsatzes
+der Thermodynamik für offene Systeme gilt. Dieser besagt, dass die Änderung der Gesamtenergie
+in einem System gleich der Summe aller Energieströme über die Systemgrenzen ist.
+dEsys
+dt
+= ∑
+i
+˙Qi +∑
+j
+˙Wt,j +∑
+e
+˙me ·
+
+he +g·ze + we2
+2
+
+−∑
+e
+˙ma ·
+
+ha +g·za + wa2
+2
+
+(2.1)
+dEsys
+dt
+=
+Änderung der Gesamtenergie im System
+∑i ˙Qi
+=
+Summe der Wärmeströme über die Systemgrenze
+∑j ˙Wt, j
+=
+Summe der technische Arbeiten über Systemgrenze
+∑e ˙me ·
+
+he +g·ze + we2
+2
+
+=
+Summe der Energien zuﬂießender Massenströme
+∑e ˙ma ·
+
+ha +g·za + wa2
+2
+
+=
+Summe der Energien abﬂießender Massenströme
+8
+
+=== S25 ===
+2.2 Berechnung
+Die Anwendung auf das nachfolgendes System (Abbildung 6) und das Umstellen der Gleichung
+auf die speziﬁsche mechanische Energie wt liefert folgende Gleichung:
+wt = (ua −ue)+
+ pa
+ρa
+−pe
+ρe
+
++
+ca2
+2 −ce2
+2
+
++g·(za −ze)+q
+(2.2)
+Abbildung 6: Stationäres und offenes thermodynamisches System (Vorlage aus [4])
+Bei der Anwendung der Energiebilanz auf hydraulische Maschinen können folgende Vereinfachun-
+gen getroffen werden:
+• Inkompressibilität von Wasser ρ1 = ρ2 = ρ
+• speziﬁsche Wärmekapazität cp ≈cv = c für Wasser cWasser = 4,2
+
+kJ
+kg·K
+
+Bei Wasserturbinen erfolgt die Entspannung adiabat und isotherm und die Reibung erhöht die
+innere Energie wReib = Δu. Durch Umstellen erhält man folgende Form der Energiegleichung:
+9
+
+=== S26 ===
+2.2 Berechnung
+wt = pa
+ρ + ca2
+2 +g·za
+
+	
+
+ya
+−
+ pe
+ρ + ce2
+2 +g·ze
+
+
+	
+
+ye
++wReib
+(2.3)
+Der Parameter y wird als speziﬁsche mechanische Energie bezeichnet und die Differenz ya −
+ye liefert die speziﬁsche Stutzenarbeit |Y|. Die speziﬁsche Stutzenarbeit ist jenes speziﬁsche
+Energiegefälle, das zwischen Ein- und Austrittsstutzen einer Turbine vorliegt. In der Wasserkraft
+ist es oft üblich anstelle der speziﬁschen Stutzenarbeit die Fallhöhe H zu verwenden (vgl. [26]).
+Somit stellen alle Terme der Gleichung potentielle Energien dar bis zu der das Fördermedium
+mit entsprechender Energie ansteigen würde. Durch Ändern des Vorzeichens erhält man folgende
+Gleichung für Wasserturbinen:
+H = Y
+g = pe
+ρ ·g + ce2
+2·g +ze −
+ pa
+ρ ·g + ca2
+2·g +za
+
+(2.4)
+Die Leistung einer Turbine kann anschließend mit folgender Formel berechnet werden:
+Pturb = m·Y ·ηturb
+(2.5)
+2.2.2 Eulersche Turbomaschinen-Hauptgleichung
+Um die Energieumsetzung im Turbinenlaufrad zu beschreiben, benötigt man nicht nur den 1.
+Hauptsatz der Thermodynamik. Es muss die Energieübertragung vom Medium auf das Laufrad
+beschrieben werden, also die Änderung von Druck und Geschwindigkeit im Fluid entlang der
+Schaufel. Die Grundlage dieser Beschreibung der Energieumsetzung bilden die drei Hauptsätze
+der Fluidmechanik (vgl. [27]):
+• Kontinuitätsbedingung (Kontinuitätsgleichung)
+• Impulsgleichung bzw. Drallsatz
+• Energiegesetz (Energiegleichung)
+Dieser Satz an Gleichungen mit zusätzlicher Zustandsgleichung für das Medium werden als die
+Navier-Stokes-Gleichungen bezeichnet. Da die Lösung dieser Gleichungen numerisch enorm
+aufwendig ist, können diese nach wie vor nicht exakt gelöst werden. Daher gibt es Berechnungen
+für Turbomaschinen, welche als Näherung zu den Hauptsätzen der Fluidmechanik gelten. Eine
+10
+
+=== S27 ===
+2.2 Berechnung
+dieser Näherungsmethoden ist die eindimensionale Stromfadentheorie nach Euler1. Diese stellt
+eine Verbindung der Geschwindigkeiten des Fluids und der abgegebenen speziﬁschen Energie des
+Laufrades dar. Die Theorie basiert auf dem Impulserhaltungssatz bzw. Drallerhaltungssatz und
+benötigt lediglich die Ein- und Austrittsgeschwindigkeiten am Laufrad (siehe Abbildung 7).
+Abbildung 7: Turbinenströmung durch ein Laufrad (Grundlage aus [5])
+Die speziﬁsche Schaufelarbeit Ysch errechnet sich wie folgt:
+Ysch = −(u3 ·cu3 −u2 ·cu2)
+(2.6)
+bzw. die Darstellung mit Energiehöhen:
+H = −1
+g ·(u3 ·cu3 −u2 ·cu2)
+(2.7)
+Diese Gleichung (2.7) nennt man auch die Turbomaschinenhauptgleichung nach Euler. Die Infor-
+mationen der Strömung im Laufrad selbst sind hierbei also nicht von Relevanz. Die Berechnung
+der Leistung einer Strömungsmaschine kann demzufolge ebenfalls über die Geschwindigkeitskom-
+ponenten erfolgen und lautet:
+Pturb = −˙m·(u3 ·cu3 −u2 ·cu2)
+(2.8)
+1Leonhard Euler, Schweizer Mathematiker, geb. 15. Apr. 1707 in Basel
+11
+
+=== S28 ===
+2.2 Berechnung
+2.2.3 Geschwindigkeitsdreiecke
+Die Eulersche Turbinenhauptgleichung ist wie bereits erwähnt eine erste Näherung der Strö-
+mungsverhältnisse eines Stromfadens an einem Turbinenlaufrad, genauer gesagt an der Ein- und
+Austrittsstelle des Laufrades bzw. einer Laufschaufel. Dieser Umstand erlaubt es, erste Aussagen
+über die Schaufelform zu treffen, genauer welche Winkel in erster Näherung an der Schaufelein-
+und -austrittskante vorliegen müssen. Abbildung 8 zeigt den Zusammenhang zwischen der Ab-
+solutgeschwindigkeit c, der Umfangsgeschwindigkeit u und der Relativgeschwindigkeit w. In
+mathematischer Formulierung lautet die Beziehung:⃗
+c =⃗u+⃗w
+(2.9)
+U
+W
+β
+α
+C
+Cu
+Abbildung 8: Geschwindigkeitsdreieck
+Durch Anwendung des Cosinus - Satzes auf Gleichung (2.8) kann eine Beziehung zwischen der
+Turbinenleistung und den Geschwindigkeitsdreiecken hergestellt werden:
+Pturb = ˙m·
+c2
+e −c2
+a
+2
++ u2
+e −u2
+a
+2
+−w2
+e −w2
+a
+2
+
+(2.10)
+2.2.4 Ähnlichkeitsbeziehungen und Kennziﬀern
+Die Auslegung und Berechnung von Strömungsmaschinen kann nach wie vor nicht ganz exakt bzw.
+teilweise nur unbefriedigend durchgeführt werden, da es oft zu mathematischen Problemen kommt,
+die ohne hohem Rechenaufwand nicht lösbar sind. Aus diesem Grund sind nach wie vor Modell-
+versuche und Prototypenbau von großer Bedeutung und dienen auch der Kenntniserweiterung über
+Strömungsmaschinen. Um die Parameter von Modellen auf eine reale Maschine übertragenen zu
+können, gibt es eine Reihe von Ähnlichkeitsbeziehungen.
+12
+
+=== S29 ===
+2.2 Berechnung
+Neben den Ähnlichkeitsbeziehungen zwischen Modell und Großausführung haben sich mit der
+Entwicklung der Turbinen (sowohl thermischer als auch hydraulischer Turbomaschinen) soge-
+nannte Kennziffern entwickelt. Diese ergänzen die Gleichungen der Ähnlichkeitsbeziehungen und
+erlauben es, beispielsweise sämtliche Erkenntnisse aus Modell-Versuchen auf Maschinen zu über-
+tragen, welche sich durch Betriebspunkt, Größe und Drehzahl vom Modell unterscheiden. Diese
+Kenngrößen stellen die Verknüpfungen zwischen Daten der Strömung und Daten der Maschine
+her (vgl. [27]). Mit der Zeit haben sich hier verschiedenste Kennziffern entwickelt, welche sich
+teilweise überschneiden, deren Grundaussage jedoch die selbe ist.
+Die wichtigsten dieser Kennziffern, welche für die Entwicklung des gegenständlichen Auslegungs-
+tools relevant sind, werden nachfolgend angeführt.
+Speziﬁsche Drehzahl bzw. Schnellläuﬁgkeit nq und ns:
+Die am häuﬁgsten verwendete
+Kennziffer für Strömungsmaschinen stellt die speziﬁsche Drehzahl dar. Sie ist eine geometri-
+sche Kennziffer und beschreibt die geometrische Ähnlichkeit einer ﬁktiven Maschine mit dem
+Durchﬂuss Q∗von 1 m3
+s und einer Fallhöhe H∗von 1m. Das heißt, Maschinen mit demselben nq
+sind geometrisch ähnlich, sprich die Verhältnisse der Abmessung sind identisch, jedoch nicht die
+Maschinengröße selbst.
+nq = n·
+Qopt
+Hnenn
+3
+4
+(2.11)
+Die Betrachtung von nq erfolgt meist im Bemessungspunkt (Betriebspunkt) der Turbine, dieser ist
+bestimmt durch Qopt und nopt.
+Früher wurde auch noch die speziﬁsche Drehzahl ns verwendet, die Aussage ist dieselbe wie bei
+nq, jedoch bezieht sich diese nicht auf den Durchﬂuss Q sondern auf die Turbinenleistung PTurb
+wie in der Gleichung (2.12) dargestellt.
+ns = n·
+√PTurb
+H
+5
+4
+(2.12)
+Der Nachteil dieser Schreibweise ist, dass in der Turbinenleistung PTurb der Wirkungsgrad ηTurb
+steckt, dies macht die Vergleichbarkeit nur teilweise möglich. Bei der Umrechnung zwischen nq
+und ns ist also einerseits drauf zu achten, auf welche Wassermenge (Qopt oder Qmax) die speziﬁsche
+Drehzahl bezogen ist und andererseits welchen Wirkungsgrad die Turbine dabei hat.
+13
+
+=== S30 ===
+2.2 Berechnung
+Dimensionslose Geschwindigkeiten (Ku, Kc):
+Darunter versteht man die mit Zuhilfenahme
+der sogenannten Torricelli1 - Geschwindigkeit entdimensionierten Geschwindigkeitskomponenten.
+Die Toricelli - Geschwindigkeit lässt sich mit Hilfe der Bernoulli2 Gleichung berechnen. Die
+Änderung des Luftdruckes aufgrund der Höhendifferenz kann vernachlässigt werden und somit ist
+die Ausﬂussgeschwindigkeit aus einem offenem Behälter an einer bestimmten Stelle nur von der
+Höhendifferenz von Austritt zum Wasserspiegel des Oberwassers abhängig.
+v =
+
+2·g·Δh
+Daraus folgen die beiden dimensionslosen Geschwindigkeiten:
+Ku =
+u
+√2·g·H
+,
+Kc =
+c
+√2·g·H
+Der Vorteil dieser Schreibweise für Geschwindigkeiten liegt darin, dass die bezogenen Geschwin-
+digkeiten bei gleichen Maschinentypen die selben bleiben. So liegen etwa Umfangsgeschwindig-
+keiten von Peltonrädern bei Ku = 0,48 und von Kaplan-Turbinen etwa bei Ku = 1,4−1,9. (vgl.
+[11])
+Förderziﬀer ϕ:
+Diese beschreibt das Verhältnis von Meridiangeschwindigkeit cm zur Umfangs-
+geschwindigkeit u. Durch Auﬂösen der Geschwindigkeit cm erhält man nachfolgende Deﬁniti-
+onsgleichung in dimensionsloser Form. Zur Berechnung der Bezugsﬂäche A wird der Laufrad-
+durchmesser eingesetzt, dieser kann jedoch je nach Deﬁnition für den jeweiligen Maschinentypen
+variieren.
+ϕ = cm
+u =
+Q
+A·u
+(2.13)
+Druckziﬀer ψ:
+Sie beschreibt das Verhältnis von speziﬁscher Stutzenarbeit Y zum Quadrat der
+Umfangsgeschwindigkeit u/2. Wichtig ist, dass die Umfangsgeschwindigkeit u mit demselben
+Durchmesser wie die Förderziffer ϕ berechnet wird.
+ψ =
+Y
+
+u2
+2
+ = 2·Y
+u2 = 2·g·H
+u2
+(2.14)
+1Evangelista Torricelli, italienischer Physiker und Mathematiker geb. 15. Okt. 1608 in Faenza
+2Daniel Bernoulli, Schweizer Physiker und Mathematiker geb. 29 Jan. 1700 in Groningen
+14
+
+=== S31 ===
+2.2 Berechnung
+2.2.5 Kavitation
+Als Kavitation wird das entstehen von Hohlräumen in Flüssigkeiten bezeichnet. Die Hohlräu-
+me bzw. Blasen können beispielsweise durch lokale Unterdruckbereiche oder Scherspannungen
+entstehen, und in ihnen sammeln sich durch Diffusion die in der Flüssigkeit gelösten Gase. (vgl.
+[28])
+Steigt der Druck in der Flüssigkeit wieder, erfolgt eine Implosion dieser Dampfblasen unter
+Entstehung von gerichteten Microjets. Geschieht diese Implosion der Dampfblasen in der Nähe von
+metallischen Oberﬂächen, wobei die Richtung der Microjets in Richtung der Oberﬂäche weisen,
+kommt es zu Zerstörung dieser und in weiterer Folge zu Materialabtrag. Dieser Materialabtrag
+begünstigt aufgrund der resultierenden Oberﬂächenbeschaffenheit (Rauigkeit) wiederum die Gefahr
+der Kavitation.
+Es ist daher von zentraler Bedeutung bei hydraulischen Maschinen die Entstehung der Kavita-
+tion zu verhindern bzw. zu unterbinden. Wasserturbinen sollen immer kavitationsfrei betrieben
+werden. Um die Gefahr der Kavitation abschätzen zu können, gibt es Kennzahlen, welche es
+erlauben eine Aussage über die Kaviataionssicherheit zu treffen bzw. die Informationen über
+Einbaugegebenheiten für die Turbine hinsichtlich der erforderlichen Einbautiefe liefern.
+Die wichtigsten beiden Kennzahlen sind zum einen der dimensionslose Thoma-Beiwert σTh und
+zum anderen der NPSH-Wert. Die Deﬁnitionsgleichung des NPSH-Wertes lautet:
+NPSH = ptot,s −pD
+ρ ·g
+(2.15)
+Dieser sagt aus, wie viele Meter Wassersäule man vom Verdampfungsdruck der Flüssigkeit entfernt
+ist. Man unterscheidet grundsätzlich zwischen zwei NPSH Werten, dem NPSH-Wert der Anlage
+und dem NPSH-Wert der Turbine. Um kavitationsfreien Betrieb der Turbine zu gewährleisten
+muss gelten:
+NPSHA > NPSHT
+Der NPSH-Wert der Anlage nach IEC Norm [6] ist wie folgt deﬁniert (Bezeichnungen laut Abb.
+9):
+NPSHA = pabs2 −pva
+ρ2 ·g2
++ v22
+2·g2
+−(zr −z2)
+(2.16)
+Die Umrechnung vom NPSH-Wert in den Thoma-Beiwert σTh erfolgt durch die Fallhöhe Hdef :
+σTh = NPSH
+Hdef
+(2.17)
+15
+
+=== S32 ===
+2.2 Berechnung
+Abbildung 9: Deﬁnition zur Berechnung von NPSH (aus [6])
+Die Thoma-Zahl für die Anlage mit Zuhilfenahme des Punktes 2′′ aus Abbildung 9 für welchen
+folgendes gilt: v2′′ = 0 und pabs2′′ = patm, lässt sich wie folgt anschreiben:
+σAnlage =
+patm−pva
+ρ2·g2
++Zs
+Hdef
+,
+(2.18)
+Der für den kavitationssicheren Betrieb erforderliche σ-Wert der Turbine, wird üblicherweise im
+Zuge von Modellversuchen ermittelt. Wie später in Kapitel 5.3.3 gezeigt wird, kann man σTurbine
+aber auch im Zuge der numerischen Strömungssimulation bestimmen.
+16
+
+=== S33 ===
+2.3 Francis-Turbine im Detail
+2.3 Francis-Turbine im Detail
+Die Francis-Turbine ist der am häuﬁgsten ausgeführte Turbinentyp, sie decken ca. zwei Drittel der
+weltweit ausgeführten Kraftwerke ab. Abbildung 10 zeigt die Verteilung der Weltweit verwendeten
+Turbinentypen aufgeteilt nach Kontinenten, berücksichtigt wurden nur jene Turbinen die eine
+elektrische Leistung > 50[MW] aufweisen.
+Head Range [m]
+min
+max
+Pelton
+427
+754
+Pump
+92
+600
+Francis
+40
+540
+Kaplan
+13.9
+59
+Pelton
+31 %
+Pump
+11 %
+Francis
+44 %
+Kaplan
+14 %
+Europe
+Pelton
+10 %
+Pump
+23 %
+Francis
+67 %
+Africa
+Pelton
+5 %
+Francis
+61 %
+Kaplan
+34 %
+South America
+Pump
+13 %
+Francis
+78 %
+Kaplan
+9 %
+North America
+Francis
+100 %
+Australasia
+Pelton
+28 %
+Francis
+66 %
+Kaplan
+6 %
+Asia
+Abbildung 10: Verteilung der Turbinentypen weltweit > 50[MW] [7]
+2.3.1 Komponenten einer Francis Turbine
+Der grundsätzliche Aufbau einer vertikalen Francis-Turbine ist in Abbildung 11 zu sehen.
+Die wichtigsten Komponenten und deren Funktion werden kurz beschrieben, da diese für die
+Entwicklung eines Auslegungstools eine wesentliche Rolle spielen. Die Reihenfolge orientiert sich
+dabei an der Durchströmungsrichtung des Wasser.
+17
+
+=== S34 ===
+2.3 Francis-Turbine im Detail
+Abbildung 11: 3D Ansicht einer Francis-Turbine [8]
+Spirale: Die Zuströmung erfolgt über die Spirale, welche die Aufgabe hat, das Triebwasser gleich-
+mäßig über den Umfang auf die Leiteinrichtung zu verteilen. Die Gleichmäßigkeit betrifft
+sowohl die Geschwindigkeitsverteilung als auch die daraus resultierende Druckverteilung.
+Sollte die Druckverteilung am Umfang nicht dieselbe sein, entstehen in weiterer Folge
+resultierende Radialkräfte auf das Laufrad und somit erhöhte Kräfte auf die Lagerung der
+Turbinenhauptwelle. Dies führt auch zu unruhigem Lauf und unerwünschten Schwingungen.
+Die richtige Auslegung der Spirale ist somit von zentraler Bedeutung.
+Stützschaufel: Die Stützschaufeln sind in erster Linie da, um die Kräfte, welche in der Spirale
+auftreten, aufzunehmen und der Spirale ausreichende Festigkeit zu verleihen. Sie müssen so
+gestaltet werden, dass die Richtung bzw. der Austrittswinkel im Auslegungspunkt bei Qopt
+mit dem Eintrittswinkel der Leitschaufeln übereinstimmt.
+Leitschaufel: Die Leitschaufeln sind das einzige Regelelement bei einer Francis-Turbine. Sie
+sind verstellbar und werden meist zentral über den sogenannten Leitschaufelring angesteuert.
+Über die Veränderung der Stellung der Leitschaufeln ändert sich der Durchﬂuss durch die
+18
+
+=== S35 ===
+2.3 Francis-Turbine im Detail
+Turbine und somit auch die Leistung die eine Turbine abgibt. Des Weiteren sind sie neben
+dem Hauptkugelschieber ein Absperrorgan. Bei Stillstand der Maschine überdecken sich die
+einzelnen Schaufeln und dichten somit gegeneinander ab. Bei großen Maschinen werden des
+öfteren sogar Dichtﬂächen in den Leitschaufeln vorgesehen, um eine vollständige Dichtheit
+zu gewährleisten.
+Bei der Lage der Drehachse ist wichtig, dass die Leitschaufel eine gewisse Schließtendenz
+im offenen Zustand aufweisen. Sollte eine oder mehrere Schaufeln nicht mehr regelbar sein,
+müssen diese sich durch die Kraft des Wasser selbstständig schließen. Da es auch vorkommen
+kann, dass Fremdkörper in die Turbine gelangen, ist meist jede zweite Leitschaufel mit dem
+Leitschaufelring über die sogenannten Bruchsicherungen verbunden. Sollte sich also z.B.
+beim Schließen der Schaufeln ein Fremdkörper verklemmen, gibt diese Bruchsicherung nach
+und nimmt die Schaufel aus dem Schaufelverbund. Bei größeren Maschinen kann anstelle
+der Bruchsicherung auch ein hydraulischer Zylinder als Verbindung verwendet werden, der
+die Schaufel bei zu hoher Belastung aus dem Verbund nimmt. Nachfolgende Abbildung
+12 zeigt eine Anordnung von Stützschaufeln, Leitschaufeln und Laufradschaufeln (kurz
+Laufschaufeln).
+geschlossen
+offen
+Laufrad-
+schaufeln
+feste Stütz-
+schaufeln
+Lenker
+Regulierzugstange
+Regulierring
+Öffnungsweite a
+fester
+Tragring
+Regulierhebel
+bewegliche
+Leitschaufeln
+Fremdkörper
+Regulierarm
+Leitschaufel
+Bruchsicherung
+(Feder)
+a
+b
+schließen
+öffnen
+SH
+SH
+ 
+Abbildung 12: a) Leitschaufelverbund geschlossen und offen; b) Bruchsicherung der Leitschaufeln
+mittels Feder [5]
+Laufrad: Im Laufrad geschieht die eigentliche Energieumsetzung. Zwischen Ein- und Austritts-
+kante der Laufschaufel wird Totalenergie htot, die sich unter anderem aus Druckenergie
+p
+ρ·g
+und Geschwindigkeitsenergie c2
+2·g zusammensetzt, abgebaut. Die Francis - Turbine gehört
+somit zu den Reaktionsturbinen bei denen sich der Druck im Laufrad ändert.
+Um eine möglichste hohe Umsetzung der Energie zu realisieren, ist es von zentraler Be-
+deutung, die Kanalform zwischen Innen- und Außenkranz, sowie die Schaufelform zu
+optimieren. Die wichtigste Kennzahl hierfür wurde bereits in Kapitel 2.1 erwähnt, die spezi-
+ﬁsche Drehzahl nq bzw. ns. Bei der Neuauslegung einer Hydraulik wird grundsätzlich auf
+bereits realisierte Projekte zurückgegriffen, welche z.B. in Auslegungsanhalten ausgewertet
+19
+
+=== S36 ===
+2.3 Francis-Turbine im Detail
+sind. Dadurch liegt bei bekannter Durchﬂussmenge Q, Fallhöhe H und Drehzahl nsync die
+speziﬁsche Drehzahl nq vor und somit auch die Form des Laufrades. Nachfolgende Abbil-
+dung 13 zeigt graﬁsch den Meridianschnitt von Francis-Laufrädern in Abhängigkeit von
+nq.
+Abbildung 13: Änderung der Laufradform als Funktion der speziﬁschen Schnellläuﬁgkeit nq [9]
+Die Auslegung der Winkel an der Ein- und Austrittskante der Schaufel und die Krümmung
+dazwischen kann in erster Näherung über die eindimensionale Stromfadentheorie und den
+Geschwindigkeitsdreiecken erfolgen (siehe Kapitel 2.2.2 & 2.2.3).
+Saugrohr: Das Saugrohr stellt die in der Auslegung letzte verbleibende Komponente einer Francis-
+Turbine dar. Es sichert die Verbindung zwischen Laufrad und Unterwasser und erfüllt zwei
+wesentliche Zwecke (vgl. [5]). Zum Einen sichert es die Ausnutzung des Höhenunterschiedes
+zwischen dem Austritt aus dem Laufrad und dem Unterwasserspiegel und zum anderen dient
+es einer teilweisen Rückgewinnung der Geschwindigkeitsenergie in Druckenergie.
+Bei sehr schnellläuﬁgen Maschinen und Niederdruckanlagen spielt die Energierückgewin-
+nung eine besondere Rolle, so kann durch Änderung des Querschnittsﬂächenverlaufes
+entlang des Saugrohres eine Beeinﬂussung des Gesamtwirkungsgrades von bis zu 5% er-
+folgen. Die Form des Austrittsquerschnittes variiert je nach Leistung und Aufstellung der
+Turbine. So kann bei Kleinwasserkraftanlagen der Austrittsquerschnitt kreisförmig, bei
+mittleren Turbinengrößen ovale Form und bei besonders großen Anlagen rechteckig sein.
+Bei letzterer Ausführung spielen die Fertigbarkeit und die Festigkeit des Saugrohres eine
+übergeordnete Rolle bei der Formgebung.
+20
+
+=== S37 ===
+2.3 Francis-Turbine im Detail
+2.3.2 Wirkungsgrad und Teillastbetrieb
+Bei der Francis-Turbine handelt es sich, wie in Kapitel 2.1 erwähnt, um eine Turbine, bei der
+die Anströmung radial und die Abströmung axial erfolgt. Diese Turbine ist einfach geregelt, da
+lediglich der Leitapparat verstellbar ist. Die Laufschaufeln sind starr mit dem Laufradmantel
+verbunden. Aufgrund dieser Einfachregelung fällt der Wirkungsgrad der Francis-Turbine speziell
+im Teillastbereich stärker ab als bei anderen Turbinentypen.
+Nachfolgende Abbildung 14 zeigt die Wirkungsgradverläufe verschiedener Turbinentypen im
+Teillast- und Überlastbetrieb. Auf der Abszisse ist ist das Verhältnis von der Beaufschlagung Q
+zur maximalen Wassermenge Qmax aufgetragen. Der Verlauf des Wirkungsgrades bei Kaplan-
+Turbinen ist im Vergleich zu Francis-Turbinen in Teillast besser, weil die Kaplan Maschine durch
+die verstellbaren Leit- und Laufschaufeln doppelt geregelt ist. Bei der Pelton-Turbine ist der
+Teillastwirkungsgrad ebenfalls hervorragend. Dies ist auf den Umstand zurückzuführen, dass zwar
+die Wassermenge abnimmt, wenn die Düsennadel den Austrittsquerschnitt des Strahles verkleinert,
+jedoch die Austrittsgeschwindigkeit dieselbe bleibt. Des Weiteren ist es bei mehrdüsigen Maschinen
+möglich einzelne Düsen abzuschalten und die Turbine mit weniger Düsen, sprich noch geringerer
+Wassermenge zu betrieben.
+0
+1/4
+1/2
+3/4
+Beaufschlagung Q
+1/1
+10
+20
+30
+40
+K
+a
+p
+l
+a
+n
+50
+60
+70
+Propell
+er (nq =
+200)
+Prope
+ller (n
+q =1
+50)
+Franci
+s (n
+q =
+10
+5)
+Fr
+an
+cis (nq =
+37
+,5
+)
+Fran
+cis
+(n
+q =7
+5)
+Di
+ag
+on
+al
+tu
+rb
+in
+e
+P
+e
+l
+t
+o
+n
+80
+90
+
+[%]
+a
+ 
+Abbildung 14: Wirkungsgradverläufe verschiedener Turbinentypen [5]
+Wie bereits angesprochen, ist der Teillastwirkungsgrad bei Francis-Turbine schlechter. Da die
+Laufschaufeln nicht verstellbar sind, kommt es abseits des Auslegungspunktes zu einer nicht
+kongruenten Anströmung der Schaufel-Eintrittskante. In weiterer Folge ändert sich auch das
+Geschwindigkeitsdreieck am Laufradaustritt.
+Abbildung 15 zeigt die Geschwindigkeitsdreiecke im Auslegungspunkt der Maschine. Der Winkel
+βe entspricht dem Schaufeleintrittswinkel und somit liegt ein idealer stoßfreier Eintritt in das
+Laufrad vor. Im Auslegungspunkt der Maschine gilt für die Berechnung der Leistung die Turboma-
+21
+
+=== S38 ===
+2.3 Francis-Turbine im Detail
+schinenhauptgleichung (siehe Gl. (2.8)). Diese vereinfacht sich jedoch, da am Austritt drallfreie
+Abströmung mit αa = 90◦angenommen wird. Folglich wird die Geschwindigkeitskomponente cua
+gleich Null und das Produkt aus ua ·cua kürzt sich weg, damit erhält man für die Turbinenleistung
+folgende Gleichung:
+Pturb = ˙m·
+⎛
+⎝ue ·cue −ua ·cua
+ 	
+ 
+0
+⎞
+⎠
+(2.19)
+Abbildung 15: Geschwindigkeitsdreieck im Auslegungspunkt am Eintritt (links) & Austritt (rechts)
+Bei der Teil- und Überlastbetrachtung wird nur der Durchﬂuss Q variiert, die Fallhöhe wird als
+konstant angenommen da die Schwankung des Oberwasserspiegels bezogen auf die gesamte
+Fallhöhe bei Francis - Turbinen meist vernachlässigbar klein ist.
+Kommt es zu einer Änderung des Durchﬂusses in Richtung Teillast (Q < Qopt), so muss der
+Winkel α des Leitapparates (entspricht dem Winkel αe des Geschwindigkeitsdreieckes am Eintritt)
+verkleinert werden. Der Durchﬂuss Q sinkt, es wird also die meridionale Komponente cme kleiner.
+Daraus resultiert eine Änderung des Anströmwinkels βe, sodass die ideale schaufelkongruente
+Anströmung nicht mehr gegeben ist und folglich Stoßverluste an der Eintrittskante auftreten.
+Abbildung 16 zeigt diese Veränderung des Geschwindigkeitsdreieckes. Die strich - punktiert
+hinterlegten Linien stellen das Geschwindigkeitsdreieck im Auslegungspunkt dar.
+Am Austritt der Schaufel bleibt der Austrittswinkel βa derselbe da er von der Schaufel vorgegeben
+wird. Nachdem der Durchﬂuss Q jedoch kleiner geworden ist, ändert sich der Winkel αa am
+Austritt und es liegt keine drallfreie Abströmung (αa̸ = 90◦) mehr vor, somit bleibt der Term in
+der Turbomaschinenhauptgleichung (vgl. Gl. (2.8)) erhalten und die Leistung, welche die Turbine
+abgibt, sinkt.
+Ähnliches passiert bei Betrieb im Überlastbereich (Q > Qopt), der Winkel des Leitapparates muss
+vergrößert werden (αa wird größer), es ändert sich also die Richtung der Geschwindigkeit c am
+Eintritt. Mit einher geht auch die Vergrößerung der meridionalen Komponente cme aufgrund der
+22
+
+=== S39 ===
+2.3 Francis-Turbine im Detail
+Abbildung 16: Geschwindigkeitsdreieck in Teillast am Eintritt (links) & Austritt (rechts)
+Durchﬂusssteigerung. Resultat ist eine Verkleinerung des Anströmwinkels βe, und somit wiederum
+keine schaufelkongruente Anströmung (siehe Abbildung 17).
+Am Austritt ist der Winkel βa durch die Schaufelform vorgegeben, die meridiane Komponente
+cma ist größer geworden, somit wird der Winkel αa größer und es kommt wiederum zu keiner
+drallfreien Abströmung (αa̸ = 90◦) , damit ist folglich laut Gleichung (2.19) die Leistung, welche
+die Maschine abgibt, geringer als im Auslegungszustand.
+Abbildung 17: Geschwindigkeitsdreiecke in Überlast am Eintritt (links) & Austritt (rechts)
+Anzumerken ist hier, dass die Aussage wonach, Francis-Turbinen nur einfach regelbar sind, nur
+teilweise richtig. Zählt man den Generator ebenfalls zur Turbine und den Regelmechanismen
+hinzu, gilt die Aussage nicht mehr. Bei herkömmlichen Drehstrom - Synchrongeneratoren ist die
+Drehzahl durch die Netzfrequenz vorgegeben und die Turbinendrehzahl kann nur mit der Anzahl der
+Polpaare variiert werden. Verwendet man aber anstelle des Synchrongenerators einen Drehstrom -
+Ansynchrongenerator, so stehen für die Regelung der Drehzahl nicht nur die Polpaarzahl sondern
+auch die Frequenz und der Schlupf zur Verfügung. Somit lassen sich Dank der immer besser
+werdenden Leistungselektronikkomponenten wie Frequenzumrichter Turbinen und vor allem
+Pumpturbinen regeln, welche im dreistelligen Megawatt-Bereich operieren. Der Hauptvorteil der
+Drehzahlvariabilität bei Francis-Turbinen besteht im Pumpbetrieb, da damit die Leistungsaufnahme
+der Pumpe geregelt werden kann. Die Regelung der Drehzahl in gewissen Schranken eröffnet ganz
+23
+
+=== S40 ===
+2.3 Francis-Turbine im Detail
+neue Wege und Möglichkeiten, den Turbinenwirkungsgrad außerhalb des Designpunktes positiv
+zu beeinﬂussen.
+Eine Referenzanlage mit zwei Drehstrom - Asynchrongeneratoren beﬁndet sich in Deutschland in
+Thüringen. Die Daten der zwei Pumpturbinen sind in nachfolgender Tabelle 1 kurz angeführt, man
+sieht, dass die Drehzahlregelung nur in einem gewissen Drehzahlbereich möglich ist.
+Daten
+Pumpspeicherwerk Goldisthal
+Leistung
+2x 300 [MW] / 351 [MVA]
+Drehzahlbereich
+300 - 346,6 [rpm]
+Laufraddurchmesser
+4,593 [m]
+Tabelle 1: Daten Pumpspeicherkraftwerk Goldisthal [21]
+24
+
+=== S41 ===
+3 Auslegung von Francis-Turbinen
+3.1 Auslegungsanhalte
+Zu Beginn dieser Diplomarbeit werden Anhalte aus der Literaturrecherche aufgearbeitet und
+digitalisiert. Mithilfe dieser Anhalte ist es möglich, in einem ersten Schritt die Grobabmessungen
+eines Meridianschnittes zu erhalten.
+Solche Anhalte sind auf Basis der Hauptabmessungen bereits realisierten Turbinen erstellt und
+statistisch ausgewertet worden. Es wurden Interpolationskurven bzw. Gleichungen erstellt welche
+Abmessungen und Kennzahlen der Turbine in Abhängigkeit zweier Parameter beschreiben. Am
+gebräuchlichsten ist die Darstellung verschiedener Abmessungsverhältnisse als Funktion der
+speziﬁsche Schnellläuﬁgkeit ns und nq. Ein Beispiel solcher Anhalte ist in Abbildung 18 zu sehen.
+Diese stammen aus einer Veröffentlichung von F. de Siervo und F. de Leva aus dem Jahre 1976.
+(vgl. [10])
+Abbildung 18: Beispiel für Ausgleichskurven von Turbinenabmessungen (aus [10])
+Das Problem bei Anhalten, welche die speziﬁsche Schnellläuﬁgkeit ns verwenden, besteht in der
+Deﬁnition dieser Größe. Im Gegensatz zur eindeutigen Deﬁnition von nq steckt in jener von ns die
+25
+
+=== S42 ===
+3.1 Auslegungsanhalte
+Turbinenleistung PTu, in welcher der Wirkungsgrad der Turbine berücksichtigt wird. Dieser ist für
+jede Turbine unterschiedlich, somit gilt streng genommen die Umrechnung von ns in nq immer nur
+für die jeweilige Turbine.
+Es zeigt sich, dass die Berechnung von D1, D2, H1 und H2 für ein auf Basis der Projektdaten bekann-
+tes ns mit Hilfe des Durchmessers D3 erfolgt. Der Durchmesser D3 ist der Bezugsdurchmesser oder
+auch Referenzdurchmesser des Laufrades, auf den alle Abmessungen bezogen werden. Die Bestim-
+mung des Referenzdurchmesser erfolgt dabei entweder über die dimensionslose Geschwindigkeit
+Ku oder über die Druckziffer ψ.
+Folgender Aspekt bezüglich der Verwendung von Anhalten soll hier erwähnt werden: Wie der
+Anhalt von Siervo und F. de Leva, welche einige Jahrzehnte alt sind, sind ebenso andere öffent-
+lich zugängliche Anhalte nicht auf aktuellstem Stand der Technik. Würde man sich also bei der
+Neuentwicklung immer nur auf Anhalte beziehen, welche Jahrzehnte alt sind, ohne diese während
+der Entwicklung anzupassen und zu verbessern, würde man die Turbinen hinsichtlich des Meri-
+dianschnittes niemals weiterentwickeln. Somit ist es bei Neuentwicklungen wichtig, auch die aus
+den alten Anhalten bezogenen Parameter zu verbessern und zu optimieren und diese wiederum bei
+neuen Entwicklungen mit einzubeziehen.
+Im nachfolgenden Teil wird auf die verwendeten Anhalte und deren Digitalisierung näher einge-
+gangen. Die Gegenüberstellung der Anhalte mit konkreten Zahlenwerten erfolgt in Kapitel 6.2 am
+Beispiel der Referenzhydraulik.
+3.1.1 Anhalte nach Siervo und Leva
+Die Grundlage für die Anhalte von Siervo und Leva, welche in die vorliegende Diplomarbeit
+einﬂießen, bildet die Veröffentlichung im Water Power & Dam Construktion Magazin (vgl.[10]).
+Diese Anhalte wurden durch Analyse von Daten aus bereits ausgeführten Hydrauliken in den Jahren
+1960 - 1975 erstellt. Es wurden hierbei ausschließlich Hydrauliken herangezogen, welche der
+vertikalen Bauweise entsprechen und keinerlei Besonderheiten aufweisen wie z.B. eine Anbindung
+einer Pumpe an die Turbinenhauptwelle.
+Die Auswertungen von Siervo und Leva sind hinsichtlich des Umfanges sehr detailliert und
+beinhalten Anhalte für Laufrad (Abb. 19), Einlaufspirale und Saugohr (Abb. 20). Dies stellt
+somit eine breite Basis für die Erzeugung der Hydraulik dar, weshalb diese Anhalte auch als die
+Hauptanhalte für die Auslegung in dieser Diplomarbeit ausgewählt wurden.
+26
+
+=== S43 ===
+3.1 Auslegungsanhalte
+Abbildung 19: Meridianschnitt und Abmaße des Laufrades aus Anhalten nach Siervo [10]
+Abbildung 20: Abmaße des Saugrohres aus Anhalten nach Siervo [10]
+27
+
+=== S44 ===
+3.1 Auslegungsanhalte
+Ein wichtiger Punkt, der bei der Verwendung dieser Anhalte zu berücksichtigen ist, ist jener der
+speziﬁschen Drehzahl ns, denn die Auswertung wurde mit der Turbinenleistung durchgeführt, in
+welcher der Turbinenwirkungsgrad ηT steckt. Wie bereits in Kapitel 2.2.4 erläutert wurde, ist
+eine Umrechnung in die speziﬁsche Drehzahl nq nicht exakt, da der verwendete Wirkungsgrad
+der Turbinen nicht in den Anhalten angeführt ist. Ein weiterer Unsicherheitsfaktor steckt in
+der Durchﬂussmenge Q. Bei der Umrechnung, aus den Anhalten geht nicht hervor, ob sich die
+angegebene Turbinenleistung auf den maximalen Durchﬂuss Qmax oder auf den Durchﬂuss im
+Optimalpunkt Qopt bezieht.
+Es wurde für die Berechnung angenommen, dass die Angabe von ns bei Qopt vorliegt. Des weiteren
+wurde vorsichtigerweise ein Turbinenwirkungsgrad von η = 0,90 angenommen. Die Annahme
+beruht unter anderem auf dem Alter der Anhalte (1976). Da der geringere Wirkungsgrad ein
+kleineres ns zur Folge hat, baut die Turbine kleiner und kompakter. In der heutigen Zeit geht der
+Trend zu kleineren Turbinen, um kompaktere und kostengünstigere Bauformen zu erhalten.
+Der Umrechnungsfaktor zwischen nq und ns (nach Siervo und Leva) berechnet sich aus den drei
+Formeln für ns, nq und der Turbinenleistung PT:
+ns = nsync ·
+√PT
+H
+5
+4
+;
+nq = nsync ·
+√Q
+H
+3
+4 ;
+PT = Q·H ·ρ ·g·ηT
+Setzt man nun die Drehzahl nsync gleich und ersetzt die Turbinenleistung (in [kW]) so erhält man
+folgende Gleichung für ns:
+ns = H
+3
+4
+H
+5
+4
+·
+√PT
+√Q ·nq =
+√Q·H ·ρ ·g
+√Q·
+√
+H
+·√ηT ·nq = √ρ ·g√ηT ·nq
+Setzt man den Turbinenwirkungsgrad von η = 90% erhält man folgende Umrechnungsformel für
+ns und nq bei Siervo und Leva:
+ns = 2,971·nq
+(3.1)
+Im Laufe weiterer Recherchearbeiten bestätigte sich diese Umrechnung für Siervo und Leva. Im
+Paper von Lugaresi [29] für Francis-Turbinenanhalte werden die Anhalte von Siervo und Leva als
+Vergleich zitiert, jedoch bereits in nq umgerechnet. Die Gegenüberstellung der beiden Notationen
+liefert folgende Umrechnung der speziﬁschen Drehzahl: ns = 2,97089·nq. Diese deckt sich somit
+mit der obigen Berechnung. Die Notationen aus beiden Anhalten für die Auslegungsfallhöhe Hnenn
+lauten:
+Lugaresi :
+nq = 1168
+Hn0,625
+Siervo :
+ns = 3470
+Hn0,625
+28
+
+=== S45 ===
+3.1 Auslegungsanhalte
+Bei F. de Siervo und F. de Leva stellt der Bezugsdurchmesser den Austrittsdurchmesser aus dem
+Laufrad dar und berechnet sich aus der dimensionslosen Geschwindigkeit Ku (vgl. Kapitel 2.2.4).
+Der Durchmesser D3 bzw. die dimensionslose Geschwindigkeit Ku ist von ns abhängig, somit lässt
+sich die Durchmesser D3 laut Siervo und F. de Leva wie folgt berechnen:
+D3 = 84,5·Ku ·
+√Hn
+n
+mit Ku = f (ns)
+Die Berechnung des Referenzdurchmessers D3 bei Siervo und Leva erfolgt über die dimensionslose
+Geschwindigkeit Ku:
+Ku =
+u
+√2·g·H = π ·D3 ·nsync
+60·√2·g·H
+Die Geschwindigkeit Ku ist durch eine Interpolationsfunktion gegeben, somit ist es möglich aus
+obenstehender Gleichung den Durchmesser D3 zu errechnen.
+Ku = 0,31+2,5·10−3 ·ns
+D3 = 60·√2·g·H
+π ·nsync
+·Ku = 60·√2·g·H
+π ·nsync
+·
+
+0,31+2,5·10−3 ·ns
+
+(3.2)
+Es ist zu erkennen, dass der Durchmesser D3 der Turbine und damit die gesamte Geometriebeschrei-
+bung des Anhaltes nur abhängig von den Größen Q, H und der gewählten Synchrondrehzahl nsync
+ist. Alle weiteren Abmessungen der Geometrie sind im Verhältnis zu diesem Referenzdurchmesser
+D3 und der Abhängigkeit von ns beschrieben.
+Die Digitalisierung der Anhalte nach Siervo und Leva ist mit den gegebenen Formeln sehr einfach
+und bedarf deshalb keiner weiteren Auswertung und Aufbereitung für Verwendung in der Voraus-
+legung. Ein großer Vorteil ist, dass dem Paper ebenfalls die Datensätze beiliegen, mit welchen die
+Analyse und Auswertung durchgeführt wurde.
+29
+
+=== S46 ===
+3.1 Auslegungsanhalte
+3.1.2 Anhalte nach Thomann
+Der zweite wichtige Anhalt, der in die vorliegenden Arbeit eingeht, ist jener von R. Thomann (aus
+[11]). Dieser behandelt ausschließlich die Abmaße für das Laufrad, jedoch wesentlich detaillierter,
+als dies bei Siervo und Leva der Fall ist. Abbildung 21 zeigt die Geometriedaten, die zur Erstellung
+der Anhalte aufgenommen wurden.
+Abbildung 21: Meridianschnitt und Abmaße aus Anhalten nach Thomann (aus [11])
+Bei der Umrechnung der speziﬁschen Schnellläuﬁgkeit ns in nq gibt Thomann folgende Gleichun-
+gen an:
+ns = 3,652·nsync ·
+
+Qηmax·Hηmax
+−3
+4
+nq = nsync ·
+
+Qηmax·Hηmax
+−3
+4
+Somit lautet die exakte Umrechnung für die Thomann Anhalte:
+ns = 3,652·nq
+(3.3)
+Als Bezugsdurchmesser dient bei Thomann der Eintrittsdurchmesser der Laufschaufel am Au-
+ßenkranz, dieser wird in den Anhalten als D2a bezeichnet. Die Berechnung dieses Durchmessers
+erfolgt bei Thomann über die Druckziffer ψ (siehe Gleichung (2.14)), welche in Abbildung 22 als
+30
+
+=== S47 ===
+3.1 Auslegungsanhalte
+Funktion von ns angegeben ist. Die Umfangsgeschwindigkeit ua lässt sich wie folgt berechnen:
+u2a = ω ·r2a = 2·π ·nsync ·r2a = D2a ·π ·nsync
+Durch Einsetzten in die Druckziffer erhält man folgende Form der Gleichung:
+ψ =
+2·g·H
+(D2a ·π ·nsync)2
+Formt man die Gleichung auf den Durchmesser D2a um und verwendet für die Drehzahl die Einheit
+[U/min], erhält man schließlich folgende Gleichung für den Bezugsdurchmesser bei Thomann:
+Da =
+60
+π ·nsync
+·
+
+2·g·H
+ψ
+mit ψ = f(ns)
+(3.4)
+Alle weiteren Abmessungen sind auf diesen Durchmesser bezogen und können aus den Anhalten
+abgelesen werden (siehe Abb. 22). Da die Anhalte von Thomann lediglich als Graphen vorliegen, ist
+eine Digitalisierung erforderlich, damit diese in weiterer Folge als Formeln in Excel eingebunden
+werden können. Dazu wurden einzelne Punkte der Kurven im Abstand von Δns = 50 händisch
+heraus gemessen und in Tabellen eingetragen. Im Anschluss wurden mit diesen Datenpunkten
+Ausgleichskurven mit Polynomfunktionen höherer Ordnung erstellt.
+Abbildung 22 zeigt die Datenpunkte der Druckziffer ψ, die Verhältnisse der Abmaße und die
+darüber gelegten Ausgleichspolynomfunktionen. Teilweise mussten Polynome 4-ter Ordnung zur
+Erstellung der Ausgleichsfunktion herangezogen werden, um eine maximale Deckung (R2 max.)
+zu den Datenpunkten zu gewährleisten.
+Die Polynomfunktionen für die Abmaße in den Anhalten nach Thomann lauten in Matrizen -
+Schreibweise:
+⎡
+⎢⎢⎢⎢⎢⎢⎢⎢⎢⎢⎢⎢⎢⎣
+ψ
+Ds
+D2a
+D4
+D2a
+D2i
+D2a
+b4
+D2a
+la
+D2a
+li
+D2a
+ρa
+D2a
+⎤
+⎥⎥⎥⎥⎥⎥⎥⎥⎥⎥⎥⎥⎥⎦
+=
+⎡
+⎢⎢⎢⎢⎢⎢⎢⎢⎢⎢⎢⎢⎣
+2,12
+5,34·10−3
+−7,51·10−5
+2,03·10−7
+−1,77·10−10
+0,151
+8,51·10−3
+−2,91·10−5
+5,41·10−8
+−4,88·10−11
+1,054
+−6,48·10−5
+−4,66·10−7
+0
+0
+0,926
+2,30·10−3
+−1,88·10−5
+2,70·10−8
+0
+−0,062
+2,42·10−3
+−3,64·10−6
+0
+0
+0,413
+−3,87·10−3
+1,89·10−5
+−4,01·10−8
+3,28·10−11
+0,387
+−2,05·10−3
+8,5·10−6
+−1,37·10−8
+8,9·10−12
+1,071
+−1,57·10−2
+9,05·10−5
+−2,31·10−7
+2,19·10−10
+⎤
+⎥⎥⎥⎥⎥⎥⎥⎥⎥⎥⎥⎥⎦
+·
+⎡
+⎢⎢⎢⎢⎢⎣
+1
+nq
+nq2
+nq3
+nq4
+⎤
+⎥⎥⎥⎥⎥⎦
+Die Datensätze, mit welchen Thomann die Auswertung durchgeführt hat, liegen leider nicht vor,
+31
+
+=== S48 ===
+3.1 Auslegungsanhalte
+sodass es nicht nachvollziehbar ist, welche Annahmen und Schlüsse er aus diesen gezogen hat.
+Auch ist es somit schwierig weiterführende Auswertungen durchzuführen, um die erhobenen Daten
+mit anderen Anhalten zu vergleichen.
+Hmax
+ψ
+Ds
+D2a
+D4
+D2a
+D2i
+D2a
+b4
+D2a
+li
+D2a
+la
+D2a
+ρa
+D2a
+H [m]
+0
+20
+40
+60
+80
+100
+120
+140
+160
+180
+200
+220
+240
+Verhältnis [-], ψ [-]
+0
+0.2
+0.4
+0.6
+0.8
+1.0
+1.2
+1.4
+1.6
+1.8
+2.0
+2.2
+2.4
+ns [min-1]
+50
+100
+150
+200
+250
+300
+350
+400
+Abbildung 22: Ausgleichskurven der Anhalte nach Thomann
+32
+
+=== S49 ===
+3.1 Auslegungsanhalte
+3.1.3 Anhalte nach Akgün
+Die Anhalte nach Akgün beruhen auf einer Diplomarbeit (vgl. [12]) die am Institut für Hydrauli-
+sche Strömungsmaschinen an der TU Graz erarbeitet wurde. Diese Diplomarbeit enthält neben
+Optimierungsempfehlungen für Francis-Turbinen auch jene für Francis-Pumpturbinen und Kaplan-
+Turbinen. Akgün behandelt gleichfalls nur die Abmaße des Laufrades. Da diese an jene von
+Thomann anknüpfen, sind sie ebenfalls sehr detailliert.
+Ein Vorteil bei der Datenaufbereitung von Akgün ist die Darstellung der Maschinendaten in
+Tabellenform. Die Berechnungen sind somit nachvollziehbar und die Ausgleichskurven können
+direkt aus den Daten der Turbinen erstellt werden. Dies schließt die Ungenauigkeit der händischen
+Datenerfassung aus. Der große Vorteil ist erneut, dass die Datensätze weiter analysiert werden
+können.
+Abbildung 23 zeigt die Laufradabmessungen im Meridianschnitt, welche aus den Anhalten von
+Akgün hervorgehen.
+
+Abbildung 23: Meridianschnitt und Abmaße der Anhalte nach Akgün [12]
+Die Berechnung der speziﬁschen Schnellläuﬁgkeit ns erfolgt bei Akgün ebenfalls über die Turbi-
+nenleistung, jedoch gibt er die Umrechnung detaillierter an und die Leistung Pturb wird bereits in
+kW eingesetzt. Die Umrechnung zwischen speziﬁscher Schnellläuﬁgkeit ns und nq ist wie folgt
+deﬁniert:
+ns = nsync ·
+√
+P·H−1,25
+mit P =
+
+ρ ·g· ˙Q·H
+1000
+(in kW)
+ns = nsync ·
+
+ρ ·g
+1000 ·
+√Q·H
+H1,25
+33
+
+=== S50 ===
+3.1 Auslegungsanhalte
+Durch Kürzen und Einsetzten von nq kommt man zu folgender Umrechnung in den Anhalten von
+Akgün:
+ns = 3,1209·nq
+(3.5)
+Die Berechnung des Bezugsdurchmessers bei Akgün erfolgt über die Druckziffer ψ. Akgün benutzt
+eine weitere Deﬁnition der Gleichung für ψ. Die Aussage ist die selbe und die beiden Schreibweisen
+für ψ können einfach in einander übergeführt werden. Die Deﬁnition, die Akgün verwendet,
+beinhaltet Ku und lautet wie folgt:
+ψ =
+1
+Ku2 =
+1
+(D2a·π·nsync)2
+2·g·H
+=
+2·g·H
+(D2a ·π ·nsync)
+
+	
+
+u2
+2
+mit
+Ku2 =
+ua2
+2·g·H = (D2a ·π ·nsync)2
+2·g·H
+Nach dem Umformen auf den Bezugsdurchmesser D2a und der Umrechnung der Drehzahl nsync in
+U/min erhält man dieselbe Gleichung wie bei Thomann:
+D2a =
+60
+π ·nsync
+·
+
+2·g·H
+ψ
+mit
+ψ = f (ns)
+(3.6)
+Für die Auswertung wurden die Datensätze in Microsoft Excel übertragen, die Auswertung und das
+Erstellen der Graphen, sowie der Ausgleichskurven wurden mit dem kommerziellen Softwarepaket
+DataGraph [30] realisiert, da dieses bessere Einstellmöglichkeiten für die Ausgleichspolyno-
+merstellung bietet. Als Beispiel mussten bei der Auswertung von ψ über ns Schranken für die
+Erstellung der Polynome gesetzt werden, da in diesem speziellen Fall ein Datenpunkt eine große
+Abweichung zeigt und mit den Schranken dieser Datenpunkt bei der Erstellung der Polynome
+nicht berücksichtigt wird.
+Die Auswertung der ψ-Datenpunkte ist in Abbildung 24 dargestellt. Die Grenzen der Standardab-
+weichung wurden bei σ = 1,5 gesetzt. In Abbildung 24 ist auch ein Datenpunkt ersichtlich, der
+mit ψ ∼2,75 aus dem Rest der Datenpunkte heraussticht, mit dem Setzten der σ-Schranken wird
+dieser Punkt aus der Auswertung ausgeschlossen. Somit hat dieser keinen negativen Einﬂuss auf
+den Verlauf der Ausgleichspolynomkurven.
+34
+
+=== S51 ===
+3.1 Auslegungsanhalte
+Abbildung 24: Einstellungen bei Auswertung der Datenpunkte für ψ
+Die Auswertung und Erstellung eines Diagrammes für ψ als Funktion von ns nach Akgün liefert
+Abbildung 25. Die einzelnen Datenpunkte entsprechen den einzelnen Turbinen, welche in der
+Arbeit von Akgün berücksichtigt wurden. Die Funktion, die zum Errechnen der Druckziffer ψ
+erstellt wurde, lautet:
+ψ = 1,386+0,029·ns +
+
+−3,45·10−4
+·ns2 +1,59·10−6 ·ns3
++
+
+−3,59·10−9
+·ns4 +3,23·10−12 ·ns5
+ψ vs ns
+Fit of ψ(ns) = 1.386 + 0.029107*x + (-0.00034529)*x2 + 1.5921e-6*x3 + (-3.592e-9)*x4 + 3.2277e-12*x5
+ψ [-]
+0
+0.5
+1.0
+1.5
+2.0
+2.5
+ns [min-1]
+50
+100
+150
+200
+250
+300
+350
+Abbildung 25: ψ-Verlauf aus den Anhalten nach Akgün
+35
+
+=== S52 ===
+3.1 Auslegungsanhalte
+Auf die selbe Art und Weise erfolgte die Auswertung der einzelnen Verhältnisse der Abmessun-
+gen mit den Datensätzen der Akgün-Anhalte. Die Ergebnisse der Auswertungen in Form von
+Polynomfunktionen der gesamten Geometrieverhältnisse lauten:
+⎡
+⎢⎢⎢⎢⎢⎢⎢⎢⎣
+D2i
+D2a
+Ds
+D2a
+b4
+D2a
+li
+D2a
+la
+D2a
+ρa
+D2a
+⎤
+⎥⎥⎥⎥⎥⎥⎥⎥⎦
+=
+⎡
+⎢⎢⎢⎢⎢⎢⎢⎣
+1,004
+4,78·10−4
+−5,295·10−6
+0,239
+6,25·10−3
+−1,27·10−5
+−0,078
+2,46·10−3
+−4,31·10−6
+0,363
+−1,32·10−3
+2,98·10−6
+0,338
+−1,73·10−3
+3,62·10−6
+0,514
+−3,83·10−3
+7,36·10−6
+⎤
+⎥⎥⎥⎥⎥⎥⎥⎦
+·
+⎡
+⎢⎣
+1
+nq
+nq2
+⎤
+⎥⎦
+Abbildung 26 zeigt die Kurvenverläufe der Auswertung aller Verhältnisses nach Akgün.
+D2i
+D2a
+Ds
+D2a
+b4
+D2a
+li
+D2a
+la
+D2a ρa
+D2a
+Hmax
+Verhältnis [-]
+0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1.0
+1.1
+1.2
+H [m]
+0
+100
+200
+300
+400
+500
+600
+700
+800
+ns [min-1]
+50
+100
+150
+200
+250
+300
+350
+Abbildung 26: Ausgleichskurven der Anhalte nach Akgün
+36
+
+=== S53 ===
+3.1 Auslegungsanhalte
+3.1.4 Anhalte nach Giesecke
+Die Grundlagen für die Auslegungsanhalte nach Giesecke stammen aus dem Buch Wasserkraftan-
+lagen [5] und behandeln neben den Abmaßen für das Laufrad auch jene für Spirale und Saugrohr.
+Die Berechnung der Geometrieparameter wird bei diesen Anhalten mit der speziﬁschen Schnell-
+läuﬁgkeit nq durchgeführt, somit ist keine Umrechnung von ns auf nq nötig.
+Giesecke geht bei der Bestimmung des Referenzdurchmessers ebenfalls den Weg über die di-
+mensionslose Geschwindigkeit Ku. Die Gleichung zur Berechnung des Referenzdurchmessers
+lautet:
+Ku = 0,293+0,0081·nq
+D3 = 60·√2·g·H
+π ·nsync
+·Ku = 60·√2·g·H
+π ·nsync
+·(0,293+0,0081·nq)
+(3.7)
+Anders als bei den bisherigen Anhalten, ist der Referenzdurchmesser bei Giesecke auf den Außen-
+kranz am Laufradaustritt bezogen. Abbildungen 27 und 28 zeigen das Laufrad, sowie die Spirale
+und das Saugrohr mit den Abmessungen, welche aus den Anhalten von Giesecke hervorgehen.
+D = D
+2
+2a
+DSaugrohr
+D3
+D2i
+D3i
+b0
+SH
+Abbildung 27: Abmaße des Meridianschnittes nach Anhalten von Giesecke [5]
+37
+
+=== S54 ===
+3.1 Auslegungsanhalte
+b =
+b =
+b =
+1
+2
+3
+q
+3
+3
+q
+(-0,0813 + 0,773 · D ) · n
+3
+q
+0,1
+(0,3617 + 1,8885 · D ) · n
+(0,1619 + 2,2875 · D ) · n
+0,1
+0,1
+b2
+D3
+R90
+R180
+R210
+-0,5679 + 2,7409 · D3
+1,6·D3
+0,4278 + 2,8124 · D3
+D2a
+D3
+b0
+0,2729 + 0,67 · D3
+ · D3
+b3
+b1
+SH
+ 
+Abbildung 28: Abmaße der Spirale und des Saugrohres nach Anhalten von Giesecke [5]
+Während die Anhalte für Spirale und Saugrohr als Formeln gegeben sind, handelt es sich bei den
+Abmaßen des Laufrades um ein Diagramm, aus welchem die Verhältniswerte abgelesen werden
+müssen. Daher wurden die Verhältniszahlen digitalisiert, um die Ausgleichskurven für die Vorausle-
+gung in Form von Ausgleichspolynome vorliegend zu haben. Die mittels der Ausgleichspolynome
+erhaltenen Gleichungen für die Verhältnisse der Abmaße für das Laufrad sind nachfolgend in
+Matrizen-Schreibweise angeführt:
+⎡
+⎢⎢⎢⎢⎢⎢⎢⎢⎢⎢⎣
+Ku
+D3
+D2a
+D2i
+D2a
+D3i
+D2a
+la
+D2a
+li
+D2a
+b0
+D2a
+⎤
+⎥⎥⎥⎥⎥⎥⎥⎥⎥⎥⎦
+=
+⎡
+⎢⎢⎢⎢⎢⎢⎢⎢⎢⎢⎣
+0,293
+8,10·10−3
+0
+0
+0
+0,341
+1,68·10−2
+−1,17·10−4
+2,12·10−7
+0
+1,24
+−5,25·10−3
+0
+0
+0
+0,248
+1,60·10−2
+−2,78·10−4
+1,88·10−6
+−4,98·10−9
+0,249
+1,33·10−3
+5,46·10−5
+−5,33·10−7
+−5,66·10−10
+0,313
+4,87·10−3
+−1,48·10−4
+1,92·10−6
+−9,77·10−9
+−0,136
+1,07·10−2
+−7,57·10−5
+1,71·10−7
+0
+⎤
+⎥⎥⎥⎥⎥⎥⎥⎥⎥⎥⎦
+·
+⎡
+⎢⎢⎢⎢⎢⎣
+1
+nq
+nq2
+nq3
+nq4
+⎤
+⎥⎥⎥⎥⎥⎦
+Abbildung 29 zeigt alle Ausgleichskurven, die Punkte stellen dabei die gemessenen Werte aus dem
+Diagramm nach Giesecke dar.
+38
+
+=== S55 ===
+3.1 Auslegungsanhalte
+D3
+D2a
+D2i
+D2a
+D3i
+D2a
+la
+D2a
+li
+D2a
+bo
+D2a
+Hmax
+Ku
+Verhältnis [-], Ku [-]
+0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1.0
+1.1
+1.2
+1.3
+1.4
+H [m]
+0
+100
+200
+300
+400
+500
+600
+700
+800
+900
+nq [min-1]
+10
+20
+30
+40
+50
+60
+70
+80
+90
+100
+110
+120
+130
+Abbildung 29: Ausgleichskurven der Anhalte nach Giesecke
+39
+
+=== S56 ===
+3.1 Auslegungsanhalte
+3.1.5 Weitere Anhalte
+Neben den bisher genauer angeführten Anhalten, welche in der Vorauslegung der Diplomarbeit
+Anwendung ﬁnden, sind weitere Konstruktionsanhalte gesammelt und archiviert worden. Einige
+dieser Anhalte behandeln nicht die Abmessungen der Turbine, sondern befassen sich mit Turbinen-
+parametern wie Geschwindigkeitsverteilungen und Druckverteilungen in den einzelnen Bauteilen
+oder liefern Informationen hinsichtlich dimensionsloser Kennziffern in Abhängigkeit der speziﬁ-
+schen Schnellläuﬁgkeit. Die nachfolgende Tabelle 2 zeigt eine kleine Übersicht über diese weiteren
+Anhalte.
+Anhalt nach
+Literatur
+Parametrisierung
+Spirale
+Laufrad
+Saugrohr
+Parameter
+Lugaresi & Massa
+[29]
+ja
+ja
+ja
+ja
+Schweiger & Gregori
+[31]
+-
+ja
+-
+ja
+Schweiger & Gregori
+[32]
+-
+-
+-
+ja
+Schweiger & Gregori
+[33]
+-
+-
+-
+ja
+Gordon
+[34]
+-
+ja
+-
+ja
+HFM-Team TU Graz
+ja
+ja
+ja
+ja
+Tabelle 2: Vergleich der Informationen weiterer Anhalte
+3.1.6 Gegenüberstellung der verwendeten Anhalte
+Aus den genannten Anhalten ist erkennbar, dass jeder Anhalt seine eigenen Bezeichnungen für die
+Durchmesser sowie übrigen Abmessungen benützt. Daher ist es unverzichtbar, eine einheitliche
+Benennung der Abmessungen einzuführen. Als Grundlagen für die Benennung wurde dabei der
+Meridianschnitt von Thomann herangezogen und nach außen hin bezüglich der Abmessungen
+erweitert. Abbildung 30 zeigt die einheitlichen Bezeichnungen der Abmessungen, welche in der
+gesamten Phase der Auslegung als Grundlage gilt. Die Deﬁnitionen der Durchmesser nach Abb.
+30 lauten:
+Ds
+...
+Austrittsdurchmesser am Laufrad und Eintrittsdurchmesser des Saugrohres
+D1a
+...
+Außendurchmesser der Austrittskante der Laufschaufel
+D1i
+...
+Innendurchmesser der Austrittskante der Laufschaufel
+D2as
+...
+kleinster Durchmesser an der Laufradaußenkontur
+D2a
+...
+Außendurchmesser der Eintrittskante der Laufschaufel
+D2i
+...
+Innendurchmesser der Eintrittskante der Laufschaufel
+D2m
+...
+Durchmesser der Eintrittskante an der Symmetrieebene bei b4
+2
+D3
+...
+Laufraddurchmesser am Außenkranz
+D4
+...
+Durchmesser der Leitschaufelaustrittskante bei Qηopt
+D5
+...
+Durchmesser des Leitschaufelzapfens
+D6
+...
+Durchmesser der Leitschaufelspitze bei Qηopt
+D7
+...
+Durchmesser der Stützschaufelaustrittskante
+40
+
+=== S57 ===
+3.1 Auslegungsanhalte
+D8
+...
+Durchmesser der Stützschaufelspitze
+la
+...
+meridionale Länge der Schaufel am Außenkranz
+li
+...
+meridionale Länge der Schaufel am Innenkranz
+b4
+...
+Höhe der Leitschaufel bzw. des Leitschaufelkanales
+ρa
+...
+Radius am Außenkranz
+H1
+...
+Höhe des Laufrades oberhalb der Symmetrieebene bei b4
+2
+H2
+...
+Höhe des Laufrades unterhalb der Symmetrieebene bei b4
+2
+Abbildung 30: Meridianschnitt mit festgelegten Benennungen der Abmaße
+Die einzelnen Anhalte liefern nicht immer alle Abmessungen bzw. unterschiedliche Abmessungen
+der einzelnen Bauteile. In der nachfolgenden Tabelle 3 sind die Anhalte und deren Abmessungen
+bezogen auf Abbildung 30 zusammengefasst. Dabei sind die Durchmesser D3 und D6 nicht
+berücksichtigt, da keine der Anhalte diese Abmessungen beinhaltet.
+Anhalte
+Abmessungen am Laufrad
+Ds
+D1i
+D2a
+D2as
+D2i
+D2m
+D4
+D5
+D7
+D8
+la
+li
+b4
+ρa
+H1
+H2
+Siervo
+x
+-
+-
+x
+-
+x
+-
+x
+x
+x
+-
+-
+x
+-
+x
+x
+Thomann
+x
+-
+x
+-
+x
+-
+x
+-
+-
+-
+x
+x
+x
+x
+-
+-
+Akgün
+x
+-
+x
+-
+x
+-
+-
+-
+-
+-
+x
+x
+x
+x
+-
+-
+Giesecke
+x
+x
+x
+-
+x
+-
+-
+-
+-
+x
+x
+x
+x
+-
+-
+-
+Tabelle 3: Abmaße der einzelnen Anhalte für das Laufrad
+Es zeigt sich, dass für eine vollständige Parametrisierung einer Francis-Turbinenhydraulik eine
+Vernetzung der Anhalte notwendig ist.
+41
+
+=== S58 ===
+3.2 Vorauslegung
+3.2 Vorauslegung
+Als Software für die Umsetzung des Modelles wird das Softwarepaket ANSYS Workbench [35]
+verwendet, welches eine graﬁsche Bedienoberﬂäche zur Verfügung stellt, in der alle gängigen
+Softwarepakete der Firma ANSYS zusammengeführt werden. Diese Plattform vereinfacht die
+Handhabung der unterschiedlichen Programme, indem diese mittels Baukastensystem in die gra-
+ﬁschen Oberﬂäche gereiht werden. Die Schnittstellen zwischen den einzelnen Softwarepaketen
+werden als Pfeile auf der graﬁschen Oberﬂäche angezeigt und stellen den Datenaustausch bzw. Da-
+tenﬂuss zwischen den Einzelkomponenten dar. Die verfügbaren Programme decken den gesamten
+Entwicklungsprozess von der Erstellung der Geometrie bis hin zur Aufbereitung der Lösungen ab.
+Für diese Diplomarbeit sind hauptsächlich die Programme Excel-Einbindung, DesignModeler,
+TurboGrid und CFX von Bedeutung. Der DesignModeler dient dabei zur Erstellung der gesamten
+parametrisierten Geometrie unter Zuhilfenahme von Excel für die Berechnung der Geometrie-
+parameter. TurboGrid wird dazu verwendet, die einzelnen Geometrien zu vernetzen, um sie
+anschließend in CFX-Pre zusammenzubauen und letztlich mit dem CFX-Solver zu Berechnen. Zur
+Auswertung und Analyse der Simulationsergebnisse wird anschließend CFX-Post verwendet.
+Abbildung 31: Arbeitsumgebung ANSYS Workbench [13]
+Für die gesamte Vorauslegung und Berechnungen wird Microsoft Excel herangezogen. Der Haupt-
+grund dafür ist die Integration von Excel in die ANSYS Workbench. Diese Schnittstelle erlaubt eine
+Parameterzuweisung in der Workbench über Excel. Abbildung 32 zeigt die graﬁsche Oberﬂäche
+der Workbench und die Integration von Excel. Für die Parameterübergabe muss den Zellen in der
+Excel-Tabelle ein Name zugewiesen werden, um anschließend in den Parameterpool der Workbench
+eingelesen werden zu können. Auf diesen Pool können dann alle weiteren Programme zugreifen
+42
+
+=== S59 ===
+3.2 Vorauslegung
+und Datensätze entnehmen und schreiben.
+Abbildung 32: Excel Integration in ANSYS Workbench
+Excel stellt insofern eine ideale Plattform für die Berechnungen zur Verfügung, da Daten mittels
+Diagrammen sehr gut veranschaulicht werden können und somit bereits bei der Vorauslegung eine
+erste Darstellung des Meridianschnittes erfolgen kann.
+Der grundsätzliche Aufbau in Excel wurde so gestaltet, dass je eine Tabelle für Eingaben und für
+die Zusammenfassung der berechneten Ergebnisse zur Verfügung steht. Die Berechnungen der
+einzelnen Komponenten und der Anhalte wurden ebenfalls in eigene Tabellen implementiert. Um
+den Überblick über die vielen Tabellen nicht zu verlieren, wurden in der Haupttabelle Buttons
+integriert mit denen man auf die einzelnen Tabellenblätter gelangt. In den einzelnen Tabellenblättern
+wiederum wurde ein Home Button eingefügt, welcher den Sprung zur Haupttabelle ermöglicht.
+Die Tabellenblätter lassen sich in zwei Gruppen (siehe Abbildung 33) einteilen, eine Gruppe stellt
+die Anhalte dar und die zweite Gruppe stellt die einzelnen Bauteile der Turbine dar.
+Abbildung 33: Struktur der Tabellenblätter in Excel
+Die Haupttabelle (Eingabe) ist folglich jene Tabelle, in der alle Untertabellen zusammenlaufen und
+die eigentliche Auslegung mit den wichtigsten Informationen auf einem Blick zusammengefasst
+werden.
+43
+
+=== S60 ===
+3.2 Vorauslegung
+Der Ablauf der Vorauslegen in Excel ist in Abbildung 34 anhand eines Flussdiagramms graﬁsch
+dargestellt. Die Anpassung der Parameter der Nabe und des Saugrohres ist grundsätzlich nicht
+nötig, diese können bei Bedarf aber verändert werden. Zur ersten Beurteilung des Meridianschnittes
+wurde eine Voransicht, welche aus den aktuellen Parametern der Berechnung erstellt wird in die
+Eingabe-Tabelle integriert. Der Winkel für li und der Abstand der Nabe sind in Kapitel 4.2.1 bzw.
+4.1.2 erläutert.
+Abbildung 34: Flussdiagramm der Vorauslegung
+44
+
+=== S61 ===
+4 Parametrisches Modell der
+Francis-Turbine
+Der Ausgangspunkt des geometrischen Aufbaus eines Francis-Turbinenmodelles stellt der ANSYS-
+DesignModeler dar, in welchem im ersten Schritt der Meridianschnitt des Laufrades mit dem
+Leitapparat erstellt wurde. Auf diesem Meridianschnitt bauen alle weiteren Bauteile wie Lauf-
+schaufel und Leitschaufel sowie die nachfolgende Vernetzung der Komponenten bis hin zum
+CFX-Pre Setup auf. Daher ist es von entscheidender Bedeutung, diese Basis nach Möglichkeit
+optimal aufzubauen. Zusätzlich soll die Option gegeben sein, immer wieder Änderungen durch-
+führen zu können, ohne dass das Modell von Grund auf überarbeitet werden muss bzw. ohne dass
+nachfolgende Arbeitsschritte erneut durchgeführt oder abgeändert werden müssen.
+Es handelt im Gegensatz zu der herkömmlichen Herangehensweise bei der Realisierung einer
+Turbinensimulation um ein dynamisches Modell. Dies bedeutet, dass sich bei Änderung der
+Eingabeparameter Q, H, nsync in der Excel-Vorauslegung in weiterer Folge alle Parameter des
+Meridianschnittes verändern und somit dessen gesamter Aufbau.
+4.1 Meridianschnitt
+Die Meridianschnitte lassen sich in zwei unterschiedliche Modellreihen einteilen. Die Einteilung
+basiert auf den beiden Herangehensweisen, welche den beiden Modellreihen zugrunde liegen.
+In den nachfolgenden Kapiteln werden diese beiden Modellreihen beschrieben, wobei auf die
+Modellreihe II näher eingegangen wird, da diese schlussendlich im Auslegungstool Verwendung
+ﬁndet.
+4.1.1 Meridianschnitte der Modellreihe I
+Der Grundgedanke der Versionen v1.0 bis v2.4 des Meridianschnittes war, so wenig wie möglich
+in Excel zu berechnen und viele Probleme der Geometrieerstellung direkt im DesignModeler
+über Zwangsbedingungen zu lösen. Zwangsbedingungen bzw. Bedingungen sind geometrische
+45
+
+=== S62 ===
+4.1 Meridianschnitt
+Vorgaben, wie z.B. Linien zueinander stehen oder ein Punkt, welcher sich per Deﬁnition auf einer
+Linie beﬁnden soll.
+Der Vorteil dabei ist, dass die relativ umfangreichen Berechnungen der Geometrieformen nicht in
+Excel erfolgen, sondern einfach über die Bedingungen gelöst werden können. Damit ist nur die
+Übertragung der Abmaße aus den Anhalten erforderlich und die Parameterzuweisung ist einfach
+zu gestalten, sodass die Umsetzung in der Workbench übersichtlicher wird.
+Für die Erstellung des vollständigen Meridianschnittes sind neben den Geometrieabmessungen,
+welche Siervo in seinen Anhalten liefert, weitere Abmessungen nötig. So wurde für die Konstruk-
+tion der Laufschaufel die Abmessungen aus Anhalten nach Thomann und Akgün herangezogen.
+Da die Abmaße jedoch voneinander abweichen, sind diese Durchmesser gemittelt worden. Die
+Variablen D2i, Ds und D2i−mittel beziehen sich dabei auf Abbildung 30.
+D2i−mittel = D2i−Tho +D2i−Akg
+2
+Ds−mittel = Ds−Tho +Ds−Akg
+2
+D2i = D2i−mittel ·
+D2i−mittel
+Ds−Siervo
+
+(4.1)
+Diese Mittlung der Abmaße geschah ebenfalls für die meridionalen Längen der Laufschaufel la
+und li. Somit war es schließlich möglich, die Ein- und Austrittspunkte der Laufschaufel am Innen-
+und Außenkranz in das parametrische Modell zu konstruieren.
+Das Vorhaben in Modellreihe I, dass möglichst wenig in Excel berechnet werden sollte, erwies
+sich nachträglich als Fehlentscheidung. Je umfangreicher das Modell wurde, desto komplexer
+und verschachtelter sind die Bedingungen der einzelnen Elemente im Meridianschnitt und somit
+steigt die Fehleranfälligkeit dieser Modellreihe. Angesichts dessen, dass bei weitem noch nicht
+alle Parameter aus den Anhalten umgesetzt wurden und das bisher Umgesetzte bei weitem nicht
+dem Umfang eines kompletten Laufrades, noch einer fertigen Turbine entspricht, kommt man um
+einen Neuaufbau des Modelles mit anderer Herangehensweise nicht herum.
+46
+
+=== S63 ===
+4.1 Meridianschnitt
+4.1.2 Meridianschnitte der Modellreihe II
+Der Neuaufbau in Modellreihe II folgte den entgegengesetzten Prinzipien der Modellreihe I. Es
+sollten möglichst viele Hilfs- und Stützpunkte in Excel berechnet werden, um auf komplexe Be-
+dingungen im DesignModeler weitestgehend zu verzichten. Die Berechnung sollte idealerweise
+Koordinaten des Meridianschnittes liefern und diese sollten anschließend als Parameter überge-
+ben werden. Somit erhält man nicht wie in Modellreihe I Punkte durch Verschneiden einzelner
+Konstruktions-Elemente, sondern die Punkte sind vorgegeben und man verbindet die Punkte mit
+den gewünschten Elementen, wie Geraden, Splines und Ellipsen.
+Die Erstellung des ﬁnalen Meridianschnittes, welcher in das Auslegungstool integriert worden
+ist, geschah unter vielen Annahmen und Variationen von Abmaßen und Deﬁnitionen in der
+Vorauslegung. Auf alle Schritte vom Erstentwurf bis zur ﬁnalen Version des Meridianschnittes
+der Modellreihe II wird hier nicht eingegangen. Die nachfolgende Beschreibung behandelt die
+wichtigsten konstruktiven Details der ﬁnalen Ausführung:
+Hub-Kontur:
+Die Innenkontur wurde mittels einer Ellipse umgesetzt, dies stellt im gesamten nq-Bereich von
+Francis-Turbinen eine sehr gute Näherung dar. Der Mittelpunkt der Ellipse wurde mit den Parame-
+tern M_El_h und M_El_d, welche aus der Vorauslegung stammen, deﬁniert (siehe Abb. 39). Die
+Festlegung der beiden Schenkel der Ellipse erfolgt einerseits über den Nabendurchmesser D_Nabe
+und anderseits über die Innenkontur der Leitschaufel.
+Eine Anpassung an der Nabe ist in Abbildung 35 zu sehen, diesen zeigt den Ausschnitt des
+Meridianschnittes im Nabenbereich. Die grün hinterlegten Kanten stellen dabei die Innenkontur
+dar, die restlichen Konstruktionselemente dienen nur der Deﬁnition der Ellipse. Die Einführung
+eines Nabenabstandes (AbstandNabe) erfolgte zum einen, weil die Nabe bei verschiedenen nq-
+Werten nicht immer an der gleichen Stelle sitzt (am Schenkel der Ellipse) und zum anderen mit
+dem Gedanken einer Optimierungsoption für die Nabengestaltung.
+Abbildung 35: Gestaltung der Nabe an der Innenkontur
+47
+
+=== S64 ===
+4.1 Meridianschnitt
+Ein Problem trat beim Setzten des Austrittspunktes der Laufschaufel an der Innenkontur auf. Dieser
+Punkt sollte ursprünglich mit Zwangsbedingungen im DesignModeler bestimmt werden, doch
+dieser unterscheidet nicht zwischen einer Teil-Ellipse (wie Innenkontur) und einer ganzen Ellipse
+(2π), dies machte eine aufwendige Berechnung des Austrittspunktes in Excel notwendig. Um
+diesen Punkt zu berechnen, ist es nötig die Ellipse in Koordinaten zu beschreiben. Die Gleichungen
+für die Parameterform einer Ellipse mit Haupt- und Nebenachse parallel zu den Koordinatenachsen
+(keine Drehung) lauten:
+
+x
+y
+
+=
+
+x0 +a·cosϕ
+y0 +b·sinϕ
+
+mit
+0 ≤ϕ ≤2π
+(4.2)
+Die Abbildung 36 zeigt die Abmessungen, welche benötigt werden, um den Ein- und Austrittspunkt
+zu berechnen.
+Scheitel A - kl.
+Scheitel A - gr.D
+x - Mittelpunkt Ellipse[
+Scheitel B - gr.E
+Scheitel B - kl. * % Scheitel
+R - Nabe
+phi 1 - hub
+phi 2 - hub
+y - Mittelpunkt Ellipse\
+li
+x
+y
+Δx
+Δy
+x\
+Abbildung 36: Berechnung der Ein- und Austrittskante an der Hub-Kontur
+48
+
+=== S65 ===
+4.1 Meridianschnitt
+Schreibt man die Gleichungen für den Ein- und Austrittspunkt und die meridionale Länge li an, so
+erhält man folgenden Satz an Gleichungen:
+⎡
+⎢⎢⎢⎢⎢⎢⎢⎢⎢⎢⎣
+xein
+yein
+xaus
+yaus
+Δx
+Δy
+li
+⎤
+⎥⎥⎥⎥⎥⎥⎥⎥⎥⎥⎦
+=
+⎡
+⎢⎢⎢⎢⎢⎢⎢⎢⎢⎢⎣
+x0 +(x0 −a)·cos(ϕein)
+y0 +(y0 −b)·sin(ϕein)
+x0 +(x0 −a)·cos(ϕaus)
+y0 +(y0 −b)·sin(ϕaus)
+xein −xaus
+yein −yaus
+
+(xein −xaus)2 +(yein −yaus)2
+⎤
+⎥⎥⎥⎥⎥⎥⎥⎥⎥⎥⎦
+(4.3)
+Um eine Lösung zu erhalten, wurde zuerst der Winkel ϕ1 am Eintritt berechnet. Anschließend kann
+mit der Beziehung über li der Winkel am Austritt ϕ2 berechnet werden. Setzt man die Gleichungen
+der beiden Punkte in die Gleichung für li ein erhält man folgendes Ergebnis:
+li2 = xein2 −2·xein ·(x0 +a·cos(ϕaus))+(x0 +a·cos(ϕaus))2
++(y0 +b·sin(ϕaus))2 −2·yein ·(y0 +b·sin(ϕaus))2
+Die Berechnung des Winkels ϕ2 erfolgt mit Zuhilfenahme eines Makros in Excel, welches eine
+Zielwertsuche durchführt, sobald sich die Eingabe von Q, H oder nsync ändert.
+Shroud-Kontur:
+Die Konstruktion der Außenkontur erfolgte mit einem Spline. Dieser Spline wird über zwei
+sogenannte Fit Points und aus drei Control Points deﬁniert. Die Festlegung dieser Punkte erfolgt
+einerseits mit Zwangsbedingungen im DesignModeler und andererseits über Parameter, welche in
+Excel berechnet werden. Die Abbildung 37 zeigt den Ausschnitt im Bereich der Außenkontur mit
+den Deﬁnitionspunkten des Splines welche in Excel berechnet worden sind. Der Anfangspunkt
+des Splines (HPkt_1, HPkt_2) ist dabei mittels Bedingungen an den Mittelpunkt der Ellipse der
+Innenkontur geknüpft.
+Abbildung 37: Deﬁnition des Splines an der Außenkontur
+49
+
+=== S66 ===
+4.1 Meridianschnitt
+Das Festlegen der Ein- und Austrittspunkte an der Shroud-Kontur verursachte wiederum Probleme.
+Der DesignModeler erlaubt es nicht, Punkte an einen Spline mit Zwangsbedingungen zu binden,
+ohne dass dies einen Widerspruch in der Deﬁnition des Splines selbst hervorruft. Die Gleichungen
+des Splines sind um einiges komplexer als jene der Ellipse, des Weiteren ist nicht bekannt, welche
+Art von Spline der DesignModeler verwendet.
+Aus diesem Grund sind die beiden Punkte unter Zuhilfenahme einer Hilfskonstruktion an der
+Außenkontur festgelegt worden. Diese Hilfskonstruktion (grün markiert) ist in Abbildung 38 zu
+sehen. Dabei wurde der Eintrittspunkt nicht auf den Spline gesetzt, sondern im Abstand von ρa
+vom Mittelpunkt der Ellipse der Innenkontur ausgehend erstellt. Der Austrittspunkt wurde an-
+schließend mittels Verbindungsgerade zwischen Eintrittspunkt und Laufradaustritt (Ds) umgesetzt.
+Der Abstand zwischen Ein- und Austrittspunkt ist dabei die Länge la aus der Vorauslegung in
+Excel.
+Abbildung 38: Hilfskonstruktion an der Außenkontur
+Die Abbildung 39 zeigt abschließend den ﬁnalen Meridianschnitt, welcher im Auslegungstool
+Verwendung ﬁndet. Dabei sind alle Parameter für die Erstellung ersichtlich. Die rot hinterlegten
+Bemaßungen sind jene aus der Vorauslegung in Excel und die grün hinterlegten stellen diejenigen
+dar, welche direkt im DesignModeler deﬁnierten wurden.
+50
+
+=== S67 ===
+4.2 Laufschaufel
+Abbildung 39: Finaler Meridianschnitt
+4.2 Laufschaufel
+Nachdem die meridionale Kontur mit Festlegung der Ein- und Austrittspunkte der Laufschaufel an
+der Innen- und Außenkontur erstellt wurde, folgte die Implementierung der Laufschaufeln. Die
+Erstellung der Laufschaufelkontur erfolgte mit dem BladeGen AddIn im DesignModeler selbst. Da
+der Sketch (Bezeichnung eines Schnittes im DesignModeler) für den Meridianschnitt bereits sehr
+komplex ist und sehr viele Parameter und Bedingungen enthält, wurde die Konstruktion der Ein-
+und Austrittskanten in einem neuen Sketch realisiert. Dies hat den großen Vorteil, dass die bisher
+erstellte Geometrie nicht durch die neuen Deﬁnitionen beeinﬂusst werden kann. Des Weiteren
+ermöglicht der DesignModeler einzelne Elemente aus anderen Sketches zu referenzieren bzw. in
+den neuen Sketch zu kopieren, jedoch sind die Elemente auf den Referenzsketch bezogen.
+51
+
+=== S68 ===
+4.2 Laufschaufel
+4.2.1 Ein- und Austrittskante
+Da die Form der Ein- und Austrittskante der Laufschaufel im Meridianschnitt je nach Größe
+der speziﬁschen Schnellläuﬁgkeit stark unterschiedlich sein kann, wurden zur Deﬁnition Splines
+verwendet. In Abbildung 40 zeigt den Spline der Eintrittskante mit den Deﬁnitionspunkten.
+Abbildung 40: Geometrische Deﬁnition der Eintrittskante
+Die Bemaßungen in der Abbildung 40 sind mit Parametern hinterlegt, diese können in weiterer
+Folge zur Optimierung genutzt werden. Der Fit-Point ganz rechts an der Hub-Kontur stammt aus
+den gemittelten und bezogenen Durchmessern aus Akgün und Thomann. Weiters ist der rechte
+Control-Point durch den Parameter H125 und einer Tangential-Bedingung an die Linie rechts
+bestimmt. Der linke Control-Point wurde mit der Länge L129 und ebenfalls einer Tangential-
+Bedingung an die Linien L67 gebunden. Der Winkel A68 ist mit einer Funktion in Excel hinterlegt,
+wobei diese nur einen Startwert liefern soll. Die Feinabstimmung erfolgt mit Faktoren in der
+Parameterliste des DesignModelers. Somit stehen zur Optimierung der Eintrittskante 4 Parameter
+zur Verfügung. Die Grundeinstellungen ohne spezieller Optimierung lauten:
+Parameter
+Grundzuweisung
+Anmerkung
+A68
+Plane4.A68_WD2a
+Berechnet in Excel
+H125
+(Plane4.b4/2)*0.3
+L67
+Plane4.L67*0.6
+hinterlegt mit ρa
+L129
+(Plane4.L67/0.8)*1.0
+Tabelle 4: Parameterliste der Eintrittskante
+Bei der Austrittskante zeigt sich ein etwas anderes Bild. Hier liegt bis auf die beiden Punkte an Hub
+und Shroud keine Information für die Deﬁnition des Splines vor, somit wurden mehrere Optimie-
+rungsoptionen eingeführt. Die Deﬁnition erfolgte über 3 Control-Points, wobei die Bedingungen
+für diese im Parameterset des DesignModelers in Abhängigkeit anderer Abmessungen gesetzt
+wurden. Die Abbildung 41 zeigt die Deﬁnition des Splines der Austrittskante.
+52
+
+=== S69 ===
+4.2 Laufschaufel
+Abbildung 41: Geometrische Deﬁnition der Austrittskante
+An den beiden Endpunkten des Austritts-Splines stehen zwei Hilfslinien zur Verfügung, mit
+diesen ist es möglich den Winkel des Splines an diesen Punkten festzulegen. Dies geschieht mit
+Tangential-Bedingungen der beiden Control-Points an den Enden. Die Deﬁnition des mittleren
+Control-Point wurde so gewählt, dass er immer zwischen den beiden Punkten des Austrittspunktes
+des Laufrades und des Austrittspunktes der D1i liegt. Wie bei der Eintrittskante stehen hier
+die einzelnen Parameter zur Optimierung zur Verfügung, die mittels Faktoren im Parameterset
+angepasst werden. Die Tabelle 5 zeigt die Parameter mit den Grundeinstellungen der Austrittskante.
+Parameter
+Grundzuweisung
+Anmerkung
+A99
+80◦
+händische Eingabe
+A115
+80◦
+händische Eingabe
+H117
+Plane4.D1i_H*1.25
+H120
+((Plane4.Ds_h+Plane4.D1i_H)/2)*1.1
+L88
+Plane4.L88_la
+V118
+Plane4.Ds_d*0.9
+V119
+((Plane4.D1i_d+Plane4.Ds_d)/2)*0.9
+Tabelle 5: Parameterliste der Austrittskante
+53
+
+=== S70 ===
+4.2 Laufschaufel
+4.2.2 Deﬁnition des Schaufelwinkels
+Eine erste Aussage über den Schaufelwinkel erhält man über die Turbinenhauptgleichung un-
+ter Annahme der drallfreien Abströmung (siehe Kapitel 2.3.2) für den optimalen Betriebspunkt
+der Turbine. Aus der Gleichung (2.7) und den Geschwindigkeitsdreiecken im Auslegungspunkt
+(Abbildung 15) können folgende Beziehungen zwischen der Fallhöhe und den Geschwindigkeits-
+komponenten hergestellt werden:
+ue = re ·ω = re ·2·π ·n = π ·nsync ·De
+cme = Qopt
+Ae
+und
+cue = He f f ·g
+ue
+= Hopt ·ηT ·g
+ue
+βe = arctan
+
+cme
+ue −cue
+
+Obenstehende Gleichungen gelten im Allgemeinen zur Berechnung der Eintrittswinkel am mittle-
+ren Stromfaden bei 50% Schaufelhöhe. Die Querschnittsﬂäche Ae stellt dabei die Mantelﬂäche
+eines Kegelstumpfes dar.
+Die Berechnung der Winkel βe an der Laufschaufeleintrittskante ist also so theoretisch möglich.
+Das weit größere Problem stellt die Berechnung der Winkel βa an der Schaufelaustrittskante dar,
+diese wurden nicht in der Vorauslegung berechnet. Die Berechnung dieser Winkel am Austritt
+wäre mit einigem Aufwand möglich gewesen. Der Hauptgrund, warum schlussendlich die eindi-
+mensionale Schaufelauslegung nicht zur Bestimmung der Schaufelwinkel herangezogen wurde, ist
+dem Umstand geschuldet, dass die reine Hinterlegung von Ein- und Austrittswinkel im DesignMo-
+deler eine sehr grobe Annäherung an eine 3D Laufschaufelkontur liefert. Die grobe Näherung
+müsste während der Optimierung einer Hydraulik mühevoll iterativ mit neuen Winkeldeﬁnitionen
+hinterlegt werden.
+Die Lösung dieses Problems stellte die Auswertung einer Francis-Turbinenserie dar, welche am
+am Institut für Hydraulische Strömungsmaschinen entwickelt wurde. Die Turbinenserie beinhaltet
+sechs verschiedene Turbinenentwürfe, welche einen nq-Bericht von nq = 26 bis nq = 80 abdecken.
+Zu jeder dieser Hydrauliken existiert ein Berechnungsmodell in der ANSYS Workbench, aus diesen
+Berechnungsmodellen wurden die Datensätze der Laufschaufeln ausgeschrieben und im Anschluss
+für jede Hydraulik ausgewertet. Die Daten sind in Tabelle 6 angeführt, sie zeigt die Hydrauliken
+mit den jeweiligen Ein- und Austrittswinkeln.
+54
+
+=== S71 ===
+4.2 Laufschaufel
+nq = 26
+nq = 32
+nq = 42
+nq = 50
+nq = 66
+nq = 80
+βe
+βa
+βe
+βa
+βe
+βa
+βe
+βa
+βe
+βa
+βe
+βa
+Hub
+89,7
+22,6
+85,2
+19,9
+73,3
+22,0
+73,5
+31,0
+65,0
+23,9
+57,5
+29,8
+Mitte
+92,0
+17,5
+87,1
+17,0
+74,3
+17,6
+72,8
+22,5
+67,0
+19,1
+56,9
+21,6
+Shroud
+95,7
+10,9
+89,1
+11,7
+77,1
+14,6
+73,7
+14,9
+69,3
+15,6
+56,9
+17,4
+Tabelle 6: Schaufelwinkel βe und βa der HFM-Francis-Turbinenserie
+Um nun nicht nur die Schaufelwinkel bei den nq-Werten der HFM-Francis-Turbinenserie zur
+Verfügung zu haben, mussten die Zwischenbereiche mit Ausgleichskurven beschrieben werden.
+Die Abbildung 42 veranschaulicht die Zusammenhänge der Schaufelwinkel mittels einer Flächen-
+ausgleichskurve für den Stromfaden an der Shroud-Kontur (Span 0.0).
+Abbildung 42: Flächenausgleichskurven bei Span 0.0 (Shroud)
+Bevor jedoch eine Auswertung der exportierten Schaufeldaten erfolgen konnte, musste festgelegt
+werden, wie diese Winkel in den DesignModeler hinterlegt werden sollten. Erst im Anschluss
+können die Datensätze hinsichtlich dieser Hinterlegung ausgewertet und aufbereitet werden.
+Die gewählte Art der Hinterlegung der Schaufelwinkel im DesignModeler ist in Abbildung 43
+dargestellt. Die grüne Linie stellt den Schaufelwinkel mittels eines Splines mit FitPoints dar. Die
+Bestimmung des Splines erfolgt mit 5 Punkten, wobei diese mit Daten aus Excel hinterlegt werden.
+Um den Aufwand des Datenimportes gering zu halten, wurden jeweils nur die Schaufelwinkel
+β eingelesen und die Punkte entlang der Schaufel direkt festgelegt. Die blaue Linie stellt die
+55
+
+=== S72 ===
+4.2 Laufschaufel
+Umschlingung dar. Diese kann wie bei Deﬁnition über den Schaufelwinkel β nicht angegeben
+werden.
+Ϡ7FSMBVG
+UIFUB7FSMBVG
+Abbildung 43: Deﬁnition der Schaufelwinkel im DesignModeler eines Stromfadens
+Die Anzahl der zu deﬁnierenden Stromfäden wurde auf n = 5 festgelegt, da dies die Genauig-
+keitsanforderungen hinreichend erfüllt. Die Daten aus der HFM-Francis-Turbinenserie mussten
+also so aufbereitet werden, dass eine Auswertung hinsichtlich der 5 Stromfäden möglich ist. Die
+Auswertung erfolgte mit der Gegenüberstellung der Winkel in Abhängigkeit von nq. Eine dieser
+Auswertungen ist in Abbildung 44 zu sehen: Diese stellt die Schaufelwinkel an der Eintrittkante
+(relative Schaufellänge L=0%) dar. Bei jedem nq in dieser Abbildung werden die Schaufelwinkel
+an den 5 Stellen der Stromfäden ausgewertet, diese beﬁnden sich bei 0%, 25%, 50%, 75% und
+100% der Schaufelhöhe.
+Bei der Auswertung der Schaufelwinkel an der relativen Schaufellänge bei L=0% (Abb. 44) erhält
+man somit für jeden Stromfaden eine Ausgleichskurve. Damit sind alle Winkel am Schaufeleintritt
+bestimmt. Wie die Abbildung 43 zeigt, ist für die vollständige Deﬁnition des β-Verlaufes an einem
+Stromfaden die Bestimmung des Winkels an 5 Punkten nötig, bei 0%, 22,5%, 50% 77,5% und
+100% relativer Schaufellänge.
+Die gesamte Auswertung der Schaufelwinkel lieferte insgesamt 25 Polynomgleichungen. Erst
+durch diese 25 Gleichungen ist eine vollständige Winkeldeﬁnition einer Laufschaufel möglich.
+Der einzige Nachteil dieser Hinterlegung ist, dass die Winkel für Schaufelgeometrien nur bis
+zu eienr speziﬁschen Schnellläuﬁgkeit von nq = 80 abgedeckt werden. Darüber hinaus liefern
+die im ersten Schritt berechneten Kurven keine zufriedenstellenden Ergebnisse. Aus Abbildung
+44 ist klar ersichtlich, dass die Polynomgleichungen bei nq > 80 steil abfallen, richtigerweise
+56
+
+=== S73 ===
+4.2 Laufschaufel
+müsste die negative Steigung der Polynomkurven allerdings abﬂachen. Die Lücke bei nq > 80 kann
+jedoch durch neu entwickelte Hydrauliken oder in erster Näherung durch händische Anpassung
+der Gleichungen korrigiert werden.
+Span 0,0 - 0 (Shroud)
+Span 0,25 - 0
+Span 0,5 - 0 (Hub)
+Span 0,75 - 0 (Hub)
+Span 1,0 - 0 (Hub)
+Span 0,0 - 0:  y = 150.53 + (-3.5813)*x + 0.056401*x2 + (-0.00032746)*x3; R2=0.9878
+Span 0,25 - 0:  y = 158.44 + (-4.0961)*x + 0.066982*x2 + (-0.00039502)*x3; R2=0.9858
+Span 0,5 - 0:  y = 173.67 + (-4.9021)*x + 0.081427*x2 + (-0.00047974)*x3; R2=0.99
+Span 0,75 - 0:  y = 192.04 + (-5.9846)*x + 0.10233*x2 + (-0.00060891)*x3; R2=0.991
+Span 1,0 - 0:  y = 189.38 + (-5.6837)*x + 0.096295*x2 + (-0.00057406)*x3; R2=0.9947
+Schaufelwinkel β [°]
+60
+70
+80
+90
+100
+nq [min-1]
+20
+25
+30
+35
+40
+45
+50
+55
+60
+65
+70
+75
+80
+85
+Abbildung 44: Winkelauswertung der HFM-Francis-Turbinenserie bei Schaufellänge L=0% (Lea-
+ding Edge)
+4.2.3 Schaufelproﬁl
+Für die Schaufelproﬁle war aus der HFM-Francis-Turbinenserie bekannt, dass sich 4-ziffrige
+NACA-Proﬁle hervorragend für Francis Turbinenschaufeln eignen. Daher wurde entschieden diese
+auch im Auslegungstool der Diplomarbeit zu verwenden. In der Standalone-Version von BladeGen
+sind diese Proﬁle bereits hinterlegt, dies trifft jedoch nicht auf das AddIn im DesignModeler zu.
+Die Deﬁnition der Dicke der Schaufel erfolgt ähnlich zu jener des Schaufelwinkels, nur dass
+anstatt diesem die Dicke über die relative Schaufellänge aufgetragen wird. Ein großer Nachteil
+der Deﬁnition der Dicke ist jener, dass diese nicht in % der Schaufellänge hinterlegt werden kann,
+sondern immer in der Einheit Millimeter angegeben werden muss, ohne aber einen direkten Bezug
+auf die Länge der Schaufel zu haben. Aus diesem Grund wurde entschieden, das Schaufelproﬁl in
+die Vorauslegung mit einzubeziehen und die 4-Ziffrigen NACA-Proﬁle in einer eigenen Tabelle zu
+berechnen.
+57
+
+=== S74 ===
+4.2 Laufschaufel
+Abbildung 45: Beispiel eines NACA-Proﬁles 6321 (aus [14] & [15])
+Die zur Berechnung herangezogenen Deﬁnitionsformeln der Saug- und Druckseitenkontur für ein
+4-ziffriges NACA Proﬁl lauten (vgl. [36]):
+±yt =
+t
+0,2 ·
+
+0,2969·√x−0,1260·x−0,3516·x2 +0,2846·x3 −0,1015·x4
+für
+0 ≤x ≤p
+gilt:
+yc = m
+p2 ·
+
+2px−x2
+für
+p ≤x ≤c
+gilt:
+yc =
+m
+(1−p)2 ·
+
+(1−2p)+2px−x2
+xU = x−yt ·sin(θ)
+yU = yc +yt ·cos(θ)
+(4.4)
+xL = x+yt ·sin(θ)
+yL = yc −yt ·cos(θ)
+mit:
+θ = arctan
+dyc
+dx
+
+(4.5)
+Für die gesamte Abbildung eines Proﬁls des Typs mit Camberline/Thickness Deﬁnition im Desi-
+gnModeler ist nur der Spline an der Oberkante zu deﬁnieren, die Unterseite des Proﬁls wird durch
+Spiegeln erzeugt. Damit ist auch die Mittellinie gleich der Spiegelachse und der Parameter m in
+den Formeln bedarf keiner Deﬁnition, bzw. ist 0 zu setzten. Da ein NACA-Proﬁl an der Spitze
+eine höhere Krümmung des Splines aufweist, ist es nötig bei der Berechnung die Spitze besser
+nachzubilden, sprich mehr Punkte zu setzen als am restlichen Teil des Proﬁls. Insgesamt wurden 30
+Punkte entlang des Schaufelproﬁls berechnet und die Verdichtung an der Spitze mittels Einbindung
+einer Kosinusfunktion in der x-Koordinate realisiert, die wie folgt lautet:
+x(n) = 1−cos
+  π
+180
+
+·
+ 
+(n−1)·
+
+90
+30−1
+!!
+mit:
+1 ≤n ≤30
+(4.6)
+Die Abbildung 46 zeigt das Laufschaufelproﬁl aus der Excel-Berechnung mit der Punkteverdich-
+58
+
+=== S75 ===
+4.2 Laufschaufel
+tung an der Spitze der Schaufel. Die Mittellinie beﬁndet sich wie erwähnt an der Symmetrieachse
+(entspricht x-Achse), da der Parameter m = 0 gesetzt wurde.
+Abbildung 46: Schaufelproﬁl der Berechnung in Excel
+Nach der Erstellung der Berechnung der Proﬁldicke stellte sich jedoch heraus, dass das auto-
+matisierte Einlesen von Datenﬁles nicht ohne erhebliche Eingriffe in den Programmcode der
+automatischen Regenerierung möglich ist. Ein noch größeres Problem stellt aber wie bereits
+erwähnt die Deﬁnition der Proﬁldicke in Abhängigkeit der Länge in % der Schaufel im Desi-
+gnModeler dar. Somit ist es nicht möglich die Laufschaufel in einem Regenerationsdurchlauf
+festzulegen. Bei der Neuerstellung einer Hydraulik muss daher zuerst der Meridianschnitt erstellt
+werden, anschließend ist die Länge der Schaufel in mm bekannt. Diese Länge muss wiederum in
+die Excel-Auslegung eingetragen werden, um dann die richtige Proﬁldicke zu erhalten.
+Nach Angaben des Softwareherstellers sollte in der nächsten Version der Workbench das AddIn im
+DesignModeler überarbeitet werden und weitere Features der Stand-Alone Version von BladeGen
+eingebaut werden. Da die Einspielung von Datensätzen kompliziert ist und bald eine überarbeitete
+Version erscheinen soll, wurde die Deﬁntion des Schaufelproﬁles mit einer Bezier-Kurve mittels
+Punkten im DesignModeler umgesetzt.
+Abbildung 47: Deﬁnition der Schaufeldicke im DesignModeler
+Abbildung 47 zeigt die Deﬁnition mittels Bezier-Kurven im DesignModeler und die 4 Stützpunkte.
+Die Punkte sind vorerst nur in der Workbench im Parameterpool hinterlegt und müssen manuell
+geändert werden. Aus der Graﬁk ist zu erkennen, dass die Start- und Endpunkte der Schaufel nicht
+59
+
+=== S76 ===
+4.2 Laufschaufel
+bei y = 0 liegen. Setzt man die Punkte an die Symmetrieachse, so ist eine Regeneration nicht
+möglich. Das liegt einerseits an der Rundung der Schaufelspitze die im DesignModeler vorgegeben
+werden muss und andererseits im Abschluss der Austrittskante. Sind diese zwei Parameter nicht
+im richtigen Verhältnis zur Schaufeldicke und Schaufellänge, so kann keine Laufschaufel erzeugt
+werden. Dies ist auch einer der Gründe, warum die Parameter der Dickendeﬁnition vorerst manuell
+zu ändern sind.
+Zusammenfassend sind in Tabelle 7 die wichtigsten Einstellungen zur Erstellung der Laufschaufel
+aufgelistet.
+Detail FlowPath
+Anmerkungen
+Bezeichnung
+gewählte Def.
+Flow Path
+FlowPath_Runner
+Name des Flowpath der erstellt wird.
+Machine Type
+Hydraulic Turbine
+Art des Maschinentyps
+Theta Direction
+Left Handed
+links oder rechtsläuﬁge Maschine
+Number of Layers
+5
+Anzahl der Teilﬂuten
+Detail Blade
+Anmerkungen
+Bezeichnung
+gewählte Def.
+Blade Design Mode
+Camberline/Thickness
+Art der Deﬁnition der Schaufel
+Type
+Rotor
+Laufad also rotierend
+Number of Blade Sets
+FD1
+Hinterlegter Parameter aus Excel
+Surface Construction
+General
+Blade Extension (%)
+2
+Verlängerung der Schaufel in %
+Shroud Tip Clearance
+None
+Leading Edge - Type
+Ellipse
+Rundung an der Eintrittskante
+Ellipse Ratio at Hub
+2
+Fest hinterlegter Wert
+Ellipse Ratio at Shroud
+2
+Fest hinterlegter Wert
+Trailing Edge - Type
+Square
+Gestaltung der Austrittskante
+Tabelle 7: Einstellungen der Laufschaufel
+60
+
+=== S77 ===
+4.3 Leitschaufel
+4.3 Leitschaufel
+Die Implementierung bzw. die Deﬁnitionen für die Leitschaufel erfolgen im DesignModeler analog
+zu jenen der Laufschaufel, jedoch mit einigen Vereinfachungen. Leitschaufeln besitzen eine weitaus
+einfachere Kontur, weshalb die Deﬁnition des Winkels und der Dicke der Schaufel nur an Hub-
+und Shroud durchgeführt wird. Der sogenannte FlowPath ist demnach einﬂutig. Weiters wird bei
+der Deﬁnition vorausgesetzt, dass die Leitschaufel den selben Ein- und Austrittswinkel an Hub
+und Shroud besitzt. Um die Leitschaufel später in Turbogrid überhaupt vollständig vernetzten zu
+können, ist ein Abstand Abst_Leit zwischen Inlet und Eintrittskante bzw. Outlet und Austrittskante
+notwendig. Nur so kann das Rechennetz die Leitschaufel vollständig umgeben. Somit wird der
+Durchmesser D5 um den Abstand Abst_Leit und alle Durchmesser ab D6 mit dem doppelten
+Abstand Abst_Leit vergrößert (siehe Abb. 48).
+Die komplette Berechnung der Leitschaufel wurde an die Bedingung geknüpft, dass sich die
+Leitschaufeln bei geschlossenem Leitapparat überdecken. Die Umsetzung gestaltete sich schwierig,
+da bei der Erzeugung des Flowpath die Sektionen Inlet, Outlet, Hub, Shoud, Eintritts- und Aus-
+trittskante zu deﬁnieren sind (siehe Abb. 48). Dabei sind Inlet und Outlet sowie Hub und Shroud
+durch die Anhalte deﬁniert und sollten nicht verändert werden, da das Modell möglichst nach den
+Anhalten erstellt werden sollte.
+Abbildung 48: Deﬁnition des Leitschaufelkanales
+Der Trick um eine Schaufelüberdeckung zu erreichen war es, den Ein- und Austrittswinkel der
+Schaufel im DesignModeler so zu hinterlegen, dass die Schaufel bei ihrer Erzeugung genau jene
+Länge aufweist, welche es erlaubt bei geschlossenem Leitapparat eine bestimmte Überdeckung
+(in %) zu erreichen. Die nötige Schaufellänge errechnet sich aus der Schaufelanzahl und aus dem
+61
+
+=== S78 ===
+4.3 Leitschaufel
+Durchmesser des Leitschaufelzapfens. Die Abbildung 49 zeigt die notwendigen Zusammenhänge,
+um die Länge der Schaufel zu bestimmen.
+alpha
+D5_ab
+Länge
+R
+Abbildung 49: Bestimmung der Leitschaufellänge
+Die Berechnung der Länge erfolgt über nachfolgende Beziehungen, wobei zuerst der Radius
+der Schaufelspitzen bestimmt werden muss. Anschließend kann man die benötigte Länge bei
+gegebener Schaufelanzahl berechnen. Bei der Länge der Schaufel ist noch die Überdeckung (Δl%)
+in Prozent der Schaufellänge anzugeben.
+α = 360
+zLe
+;
+D5+Ab = D5
+2 +Abst
+;
+D6+Ab = D6
+2 +2·Abst
+RSpitzen = D5+Ab
+cos
+ α
+2
+ =
+D5+Ab
+cos
+ zLe
+180
+
+(4.7)
+lLe = 2·R·sin
+α
+2
+
+·(1+Δl%) = 2·R·sin
+ zLe
+180
+
+·(1+Δl%)
+(4.8)
+Auf Basis dieser Berechnung in der Vorauslegung, steht die benötigte Länge lLe der Leitschaufel
+um die angegebene Überdeckung zu erreichen fest.
+Für die Erzeugung der Leitschaufel im DesignModeler sind jeweils die Ein- und Austrittswinkel
+an Hub und Shroud zu hinterlegen. Der Abstand zwischen Leitschaufeleintrittskante (Durchmesser
+D6) und Leitschaufelaustrittskante (Durchmesser D4) ist durch die Anhalte festgelegt und kann
+nicht verändert werden. Aus diesem Grund muss der der Schaufelwinkel βLe so bestimmt und
+hinterlegt werden, dass die eben berechnete Schaufellänge lLe erreicht wird. Dies geschieht über
+folgende Gleichungen:
+62
+
+=== S79 ===
+4.4 Saugrohr
+βLe = 90−arccos
+"
+D6+Ab −D4
+2 −2·Abst
+lLe
+#
+(4.9)
+βLe = 90−arccos
+"
+D6+Ab −D4
+2 −2·Abst
+2·R·sin
+ zLe
+180
+
+·(1+Δl%)
+#
+(4.10)
+Dieser Winkel βLe wird anschließend für die Deﬁnitionspunkte der Ein- und Austrittswinkel im
+DesignModeler hinterlegt.
+Die Dicke-Deﬁnition der Leitschaufel im DesignModeler erfolgt analog zu jener der Laufschaufel.
+4.4 Saugrohr
+Die Auslegung des Saugrohres wurde mit den Anhalten nach Siervo durchgeführt, wobei die
+Erstellung wieder direkt an die Anhalte geknüpft ist. Die Anhalte liefern ein sehr detailliertes
+Grundgerüst hinsichtlich der Abmessungen und den Querschnitten des Saugrohres. Für die Kon-
+struktion wurden lediglich drei weitere Hilfs-Querschnitte eingeführt, um das Modell geometrisch
+aufbauen zu können. Abbildung 50 zeigt das Saugrohr, welches strikt nach den Anhalten umgesetzt
+wurde. Einzige Änderung betrifft den Austrittsquerschnitt, dieser wurde aus Deﬁnitionsgründen
+hinsichtlich der Parameter nicht als Rechteck ausgeführt. Die Querschnittsﬂächen A1, A4 und A5
+sind durch die Anhalte vorgegeben und die Querschnitte A2, A2s und A3 sind so angepasst, dass
+sich der Flächenverlauf entlang der Saugrohrlänge mit jenem der Anhalte deckt. Als Richtwerte
+für die Gestaltung des Flächenverlaufs diente die Arbeit von Y. Mochkaai (vgl. [37]).
+Die Berechnung der Flächen erfolgt vollständig in Excel. Die Übergabeparameter für die einzelnen
+Querschnitte an die Workbench sind lediglich der Radius R und die dazugehörige Breite H des
+Rechteckes. Die Lage der Querschnitte ist mittels Parametern aus den Anhalten hinterlegt. Bei der
+Deﬁnition des Saugrohres war darauf zu achten, dass der Startpunkt am Saugrohreintritt gleich dem
+Austrittspunkt des Laufrades ist. Es wurde also der Startpunkt des Saugrohreintrittsquerschnittes
+mit Hilfe der Parameter aus der Laufradauslegung deﬁniert. Es ist von zentraler Bedeutung, immer
+dasselbe Hauptachsensystem zu verwenden, da es später im CFX-Pre Setup sonst zu Problemen
+beim Zusammenbau der einzelnen Komponenten kommen kann.
+Die Tabelle 8 zeigt den grundsätzlichen Aufbau zur Berechnung des Saugrohres in Excel, welches
+strikt nach den Anhalten von Siervo erstellt wurde. Die eingetragenen Werte stellen einen beliebigen
+Auslegungspunkt dar und sollen nur der Verdeutlichung der Vorauslegung des Saugrohres dienen.
+63
+
+=== S80 ===
+4.4 Saugrohr
+Bez.
+Fläche
+Geschw.
+Verhältnis
+R
+H
+A1
+0,12
+m2
+6,30
+m/s
+1
+194,7
+mm
+0,0
+mm
+A2
+0,22
+m2
+3,34
+m/s
+1,1
+214,2
+mm
+187,6
+mm
+A2s
+0,32
+m2
+2,37
+m/s
+0,95
+185,0
+mm
+565,4
+mm
+A3
+0,32
+m2
+2,37
+m/s
+0,74
+144,5
+mm
+869,3
+mm
+A4
+0,32
+m2
+2,32
+m/s
+0,74
+144,5
+mm
+891,6
+mm
+A5
+0,72
+m2
+1,04
+m/s
+1,60
+311,6
+mm
+666,9
+mm
+Tabelle 8: Berechnung Saugrohres strikt nach Siervo-Anhalten in einem Auslegungspunkt in Excel
+Die einzigen Parameter, welche in der Tabelle 8 verändert werden sollten, sind jene des Verhältnis-
+ses. Dieses stellt den aktuellen Radius Rx jenem am Saugrohreintritt Rs gegenüber.
+Abbildung 50: Deﬁnition des Saugrohres strikt nach Siervo-Anhalten
+Neben dem eben besprochenen Saugrohr wurde ein weiteres Saugrohr mit durchgehend rundem
+Querschnitt erstellt. Zum einen ist bei Kleinwasserkraftanlagen, für welche das Tool hauptsächlich
+verwendet werden soll, keine derart komplizierte Saugrohrgeometrie gefragt, und zum anderen
+ist die Vernetzung eines Saugrohres mit immer gleichbleibender Querschnittsgeometrie einfacher
+durchzuführen. Näheres dazu in Kapitel 5.
+Die Berechnung eines Saugrohres mit durchgehender kreisförmiger Querschnittsﬂäche vereinfacht
+sich deutlich, da der Stützquerschnitt D2s wegfällt, ebenso der Parameter H der Rechtecke.
+Eine getroffene Annahme des runden Saugrohres ist die konstante Querschnittsﬂäche des Krüm-
+mers, welcher die Querschnitte A2 und A3 verbindet. Unter Berücksichtigung aller Vereinfachungen
+gegenüber dem Saugrohr strikt nach den Ahalten von Siervo, bleiben nur die Querschnitte A1,
+A2, A3 und A5 erhalten. Die Querschnitte A1 und A5 sind aus den Anhalten nach Siervo und der
+64
+
+=== S81 ===
+4.4 Saugrohr
+Querschnitt A3 ist gleich dem Querschnitt A2, somit ist der einzige Freiheitsgrad der festgelegt
+werden muss, die Ausdehnung des Querschnittes A2. Die Ausdehnung ist das Verhältnis der
+Querschnittsﬂäche A2 zur Querschnittsﬂäche A1 am Saugrohreintritt.
+Die Tabelle 9 zeigt den grundsätzlichen Aufbau der Auslegung des Saugrohres mit kreisför-
+miger Querschnittsﬂäche in Excel. Die eingetragenen Werte stellen wiederum einen beliebigen
+Auslegungspunkt dar und sollen nur der Verdeutlichung der Vorauslegung dienen.
+Bez.
+Fläche
+Geschw.
+Ausdehnung
+R
+A1
+0,12
+m2
+6,30
+m/s
+1
+194,7
+mm
+A2
+0,15
+m2
+4,84
+m/s
+1,3
+222,0
+mm
+A3
+0,15
+m2
+4,84
+m/s
+0,74
+222,0
+mm
+A5
+0,72
+m2
+1,04
+m/s
+1,60
+478,9
+mm
+Tabelle 9: Berechnung des Saugrohres mit kreisförmigen Querschnitten in einem beispielhaften
+Auslegungspunkt
+Um das Bestimmen des Ausdehnungsparameters des Querschnittes A2 zu erleichtern, ist in der
+Vorauslegung in Excel der aktuelle Flächenverlauf und der Geschwindigkeitsverlauf über die
+Saugrohrlänge, sowie der Öffnungswinkel des Saugrohrkonuses zwischen A1 und A2 ausgewertet
+und graﬁsch aufbereitet worden.
+Abbildung 51: Deﬁnition des Saugrohres mit kreisförmigen Querschnitten
+65
+
+=== S82 ===
+5 CFD - Rechenmodell
+5.1 CFD Simulationen Theorie
+Unter CFD (Computational Fluid Dynamics) versteht man die Berechnung von Strömungs- und
+Wärmeleitungsvorgängen mit der Verwendung von Computern. Strömungen und Wärmeleitungs-
+vorgänge an einem Volumenelement werden mit Differenzialgleichungen beschrieben, wobei die
+Gleichungen analytisch meist nicht lösbar sind. Dank der Rechenleistung moderner Computer ist
+es seit einiger Zeit möglich diese Gleichungen numerisch zu lösen.
+5.1.1 Mathematische Beschreibung von Strömungen
+Wie in Kapitel 2.2.2 kurz angesprochen, werden Strömungsmaschinen bzw. Strömungen an sich
+mit sogenannten Erhaltungssätzen (Masse-, Impuls- Energieerhaltungssatz) beschrieben. Die
+allgemeine Form eines Erhaltungssatzes in kartesischen Koordinaten kann man nach Schwarze
+[22] wie folgt anschreiben:
+∂
+∂t (ρφ)+⃗∇·(ρ⃗uφ)
+
+	
+
+Fφ
+=⃗∇·
+
+Γ⃗∇φ
+
+
+	
+
+Dφ
++Qφ
+(5.1)
+In dieser allgemeinen Gleichung stellt φ eine physikalische Strömungsgröße (z.B. Temperatur T
+oder Strömungsgeschwindigkeit⃗u) dar, der Term Fφ beinhaltet den konvektiven Fluss der Größe φ
+und der Term Dφ beschreibt den diffusen Fluss der Größe φ. Der konvektive Term berücksichtigt
+den Transport der physikalischen Größe φ mit der Strömungsgeschwindigkeit⃗u und der diffuse
+Term beschreibt die Änderung von φ aufgrund der räumlichen Verteilung von φ, dabei stellt
+Γ den Diffusionskoefﬁzienten dar. Der letzte Term Qφ beschreibt alle Quellen und Senken der
+physikalischen Größe φ.
+Möchte man nun aus der allgemeinen Gleichung für Erhaltungssätze die speziﬁzierten Gleichungen
+(Kontinuität- Impuls- und Energiegleichung) erhalten, müssen für die Terme φ, Dφ und Qφ
+die Ausdrücke aus Tabelle 10 eingesetzt werden. Zur Veranschaulichung der Erhaltungssätze
+66
+
+=== S83 ===
+5.1 CFD Simulationen Theorie
+sind neben den Erhaltungsgleichungen ebenfalls deren graﬁsche Darstellung an einem ﬁniten
+Kontrollvolumen dargestellt.
+Gleichung
+φ
+Dφ
+Qφ
+Kontinuitätsgleichung
+1
+0
+0
+Impulserhaltungssatz⃗
+u⃗
+∇·⃗τ
+−⃗∇· p+ρ⃗f
+Energieerhaltungssatz
+h
+−⃗∇·⃗q
+∂p
+∂t +⃗∇·(⃗τ ·⃗u)
+Tabelle 10: Speziﬁzierung der allgemeinen Erhaltungsgleichung (aus [22])
+Kontinuitätsgleichung: Durch ersetzen der Terme φ, Dφ und Qφ mit den Werten aus Tabelle 10
+erhält man die differenzielle Schreibweise für die Kontinuitätsgleichung:
+∂ρ
+∂t +
+⃗
+∇·ρ⃗u
+
+= 0
+(5.2)
+dx
+y 
+x 
+z 
+dz 
+V 
+dy 
+(
+)
+dz
+dy
+u
+⋅
+⋅
+⋅
+ρ
+ 
+(
+)
+(
+)
+dz
+dy
+dx
+u
+x
+u
+⋅
+⋅»¼
+º
+«¬
+ª
+⋅
+⋅
+∂
+∂
++
+⋅
+ρ
+ρ
+ 
+(
+)
+dz
+dx
+v
+⋅
+⋅
+⋅
+ρ
+(
+)
+(
+)
+dz
+dx
+dy
+v
+y
+v
+⋅
+⋅»¼
+º
+«¬
+ª
+⋅
+⋅
+∂
+∂
++
+⋅
+ρ
+ρ
+(
+)
+dy
+dx
+w
+⋅
+⋅
+⋅
+ρ
+ 
+(
+)
+(
+)
+dy
+dx
+dz
+w
+z
+w
+⋅
+⋅»¼
+º
+«¬
+ª
+⋅
+⋅
+∂
+∂
++
+⋅
+ρ
+ρ
+Abbildung 52: Massenströme an einem Volumenelement [16]
+Impulserhaltungssatz: Zur Impulsgleichung kommt man durch Einsetzen der in Tabelle 10
+angeführten Terme und erhält:
+∂
+∂t (ρ ·⃗u)+⃗∇·(ρ ·⃗u·⃗u) = −⃗∇p+⃗∇·⃗τ +ρ ·⃗f
+(5.3)
+Dabei beschreibt der Term ρ ·⃗f die Volumskräfte, zu welchen beispielsweise die Schwerkraft
+oder die Corioliskraft zählen. Der Ausdruck⃗∇·τ beschreibt die Kräfte aufgrund der viskosen
+Normal- und Schubspannungen. Für Newtonsche Fluide gilt, dass die dynamische Viskosität
+67
+
+=== S84 ===
+5.1 CFD Simulationen Theorie
+oder auch Zähigkeit μ = const. ist, der Spannungstensor lässt sich dann durch den soge-
+nannten Stokes’schen Reibungsansatz deﬁnieren. Für reibungsfreie Fluide (Spannungstensor⃗
+τ = 0), ergibt sich aus der Impulsgleichung die Eulergleichung.
+Der Spannungstensor allgemein ist wie folgt deﬁniert:⃗
+τ =
+⎛
+⎜
+⎝
+τxx
+τyx
+τzx
+τxy
+τyy
+τzy
+τxz
+τyz
+τzz
+⎞
+⎟
+⎠·
+⎛
+⎜
+⎝
+nx
+ny
+nz
+⎞
+⎟
+⎠
+dx
+y 
+x 
+z 
+dz 
+V 
+dy 
+dz
+dy
+p
+⋅
+⋅
+ 
+( )
+dz
+dy
+dx
+p
+x
+p
+⋅
+⋅»¼
+º
+«¬
+ª
+⋅
+∂
+∂
++
+ 
+dz
+dy
+xx
+⋅
+⋅
+τ
+(
+)
+dz
+dy
+dx
+x
+xx
+xx
+⋅
+⋅»¼
+º
+«¬
+ª
+⋅
+∂
+∂
++
+τ
+τ
+ 
+dz
+dx
+yx
+⋅
+⋅
+τ
+(
+)
+dz
+dx
+dy
+y
+yx
+yx
+⋅
+⋅»¼
+º
+«¬
+ª
+⋅
+∂
+∂
++
+τ
+τ
+ 
+dy
+dx
+zx
+⋅
+⋅
+τ
+ 
+(
+)
+dy
+dx
+dz
+z
+zx
+zx
+⋅
+⋅»¼
+º
+«¬
+ª
+⋅
+∂
+∂
++
+τ
+τ
+ 
+Abbildung 53: Kräfte an einem Volumenelement [16]
+Energieerhaltungssatz: Der Energieerhaltungssatz lautet nach dem Einsetzen der Terme für φ,
+Dφ und Qφ folglich:
+∂
+∂t (ρh)+⃗∇·(ρ⃗uh) = −⃗∇·⃗q+ ∂p
+∂t +⃗∇·(⃗τ ·⃗u)
+bzw. eine etwas allgemeinere Schreibweise der Energiegleichung liefert:
+∂e
+∂t +⃗∇[⃗u(e+ p)] = ∂Q
+∂t +ρ ·⃗f ·⃗u−⃗∇·⃗q+⃗∇·(⃗τ ·⃗u)
+(5.4)
+Die linke Seite der Gleichung beschreibt die zeitliche Energieänderung im Kontrollvolumen,
+die Energieströme über die Grenzen des Kontrollvolumens, sowie die Energie der Oberﬂä-
+chenkräfte. Die rechte Seite der Gleichung beschreibt (von links nach rechts gehend) den
+Einﬂuss von inneren Wärmequellen, den Einﬂuss der Volumskräfte, den Energieverlust durch
+Wärmeleitung (Fourier’sche Wärmeleitung) und der letzte Term beschreibt den Einﬂuss
+der inneren Reibung (Dissipation). Bei hydraulischen Strömungsmaschinen können sowohl
+innere Wärmequellen, als auch der Wärmeverluste durch Wärmeleitung vernachlässigt
+68
+
+=== S85 ===
+5.1 CFD Simulationen Theorie
+werden.
+dx
+y 
+x 
+z 
+dz
+V 
+dy 
+dz
+dy
+p
+u
+⋅
+⋅
+⋅
+ 
+(
+)
+dz
+dy
+dx
+p
+u
+x
+p
+u
+⋅
+⋅»¼
+º
+«¬
+ª
+⋅
+⋅
+∂
+∂
++
+⋅
+ 
+dz
+dy
+u
+xx
+⋅
+⋅
+⋅τ
+ 
+(
+)
+dz
+dy
+dx
+u
+x
+u
+xx
+xx
+⋅
+⋅»¼
+º
+«¬
+ª
+⋅
+⋅
+∂
+∂
++
+⋅
+τ
+τ
+ 
+dz
+dx
+u
+yx
+⋅
+⋅
+⋅τ
+(
+)
+dz
+dx
+dy
+u
+y
+u
+yx
+yx
+⋅
+⋅»¼
+º
+«¬
+ª
+⋅
+⋅
+∂
+∂
++
+⋅
+τ
+τ
+dy
+dx
+u
+zx
+⋅
+⋅
+⋅τ
+(
+)
+dy
+dx
+dz
+u
+z
+u
+zx
+zx
+⋅
+⋅»¼
+º
+«¬
+ª
+⋅
+⋅
+∂
+∂
++
+⋅
+τ
+τ
+ 
+dz
+dy
+qx
+⋅
+⋅
+
+ 
+(
+)
+dz
+dy
+dx
+q
+x
+q
+x
+x
+⋅
+⋅
+»¼
+º
+«¬
+ª
+⋅
+∂
+∂
++
+
+
+ 
+Abbildung 54: Leistungs- und Wärmeﬂüsse an einem Volumenelement in x-Richtung ([16])
+Das bisherige Differentialgleichungssystem besteht aus 5 Gleichungen, aber 17 Unbekannten, somit
+ist es nicht lösbar. Um das Gleichungssystem zu schließen sind demnach 12 weitere Gleichungen
+notwendig. Diese zusätzlichen Gleichungen erhalten wir aus 3 Zustandsgleichungen des Fluids und
+den Beziehungen für die Normal- und Schubspannungen (Stokes’schen Reibungsansatz), wobei
+der Spannungstensor bekanntlich symmetrisch ist.
+5.1.2 Lösung des Gleichungssystems
+Um die Grundgleichungen lösen zu können, ist es oft sinnvoll, diese in Vektor-Schreibweise anzu-
+setzen. Die Gleichung lautet dann für ein kartesisches Koordinatensystem unter Vernachlässigung
+der Volumskräfte und externer Wärmequellen:
+∂⃗U
+∂t + ∂⃗E
+∂x + ∂⃗F
+∂y + ∂⃗G
+∂z = 0
+(5.5)
+Diese Schreibweise wird auch als konservative Form der Differenzialgleichung bezeichnet. Eine
+konservative Form einer Differenzialgleichung bedeutet, dass in den Ableitungstermen keine
+Koefﬁzienten auftreten, wobei⃗U,⃗E,⃗F und⃗G fünf-dimensionale Vektoren darstellen welche wie
+folgt deﬁniert sind:
+69
+
+=== S86 ===
+5.1 CFD Simulationen Theorie⃗
+U =
+⎡
+⎢⎢⎢⎢⎢⎣
+ρ
+ρu
+ρv
+ρw
+e
+⎤
+⎥⎥⎥⎥⎥⎦
+;⃗
+E =
+⎡
+⎢⎢⎢⎢⎢⎣
+ρu
+ρu2 + p−τxx
+ρuv−τxy
+ρuw−τxz
+(e+ p)u−uτxx −vτxy −wτxz +qx
+⎤
+⎥⎥⎥⎥⎥⎦⃗
+F =
+⎡
+⎢⎢⎢⎢⎢⎣
+ρv
+ρuv−τxy
+ρv2 + p−τyy
+ρvw−τyz
+(e+ p)v−uτxy −vτyy −wτyz +qy
+⎤
+⎥⎥⎥⎥⎥⎦
+;⃗
+G =
+⎡
+⎢⎢⎢⎢⎢⎣
+ρw
+ρuw−τxz
+ρvw−τyz
+ρw2 + p−τzz
+(e+ p)w−uτxz −vτyz −wτzz +qz
+⎤
+⎥⎥⎥⎥⎥⎦
+Die einzelnen Zeilen der Vektoren entsprechen der Kontinuitätsgleichung, der Impulsgleichung in
+den 3-Raumrichtungen (x,y,z) und der Energiegleichung.
+Die Gleichungen zur Beschreibung der Strömung sind kontinuierlich, d.h. sie beschreiben das
+Rechengebiet nicht nur in bestimmten Punkten. Die numerische Integration der Gleichungen
+erfordert eine Diskretisierung des Rechengebietes. Bei der Diskretisierung der PDG liegen die Zah-
+lenwerte der Größen auf sogenannten Netzpunkten. Für diese Diskretisierung gibt es verschiedene
+Methoden, wobei folgende die weiteste Verbreitung ﬁnden (vgl. [38]):
+Finite Elemente Methode: Bei dieser Methode wird das Rechengebiet in ﬁnite Elemente unter-
+teilt. Die Gleichungen, die zur Lösung des Problems verwendet werden, nennt man schwache
+Integralform.
+Finite Volumen Methode: Bei dieser Diskretisierungsmethode wird das Rechengebiet in ﬁnite
+Volumina unterteilt. Diese Methode stellt die gängigste in der Strömungsberechnung dar,
+sie eignet sich für komplexe Abbildungen von Konturen und Geometrien und funktioniert
+unabhängig vom gewählten Gittertyp (siehe 5.1.4). Auch das in dieser Diplomarbeit benutzte
+Softwarepaket ANSYS CFX verwendet zur Lösung der Gleichungen die Finite Volumen
+Methode (vgl. [35]).
+Finite Diﬀerenzen Methode: Bei dieser Methode wird das Rechengebiet mit einem Gitternetz
+überzogen und die Gleichungen durch eine Taylor-Reihe approximiert. Diese stellt die
+einfachste der drei Methoden zur Lösung von PDG dar und kann nur mit strukturierten
+Gittern erfolgen.
+Für die Diskretisierung wird das Rechengebiet wie bereits erwähnt mit einem Netz überzogen (siehe
+Abbildung 55), der Abstand der einzelnen Netzlinien wird als Schrittweite (Δx,Δy) bezeichnet.
+70
+
+=== S87 ===
+5.1 CFD Simulationen Theorie
+Das Ziel jeder numerischen Berechnung ist die Bestimmung der einzelnen Variablen (z.B. Ge-
+schwindigkeiten, Druck,...) im Rechengebiet. Da das Rechengebiet nun aber diskretisiert werden
+muss, können nur die Variablen genau im Schnittpunkt der Gitterlinien berechnet werden. Es muss
+also die Gleichung (5.5) in eine diskontinuierliche Form übergeführt werden, was durch Überfüh-
+rung der Differenzialgleichungen in eine Differenzengleichung geschieht. Die Differentialglei-
+chung wird durch eine Differenzengleichung angenähert, was zwangsweise zu Diskretierungsfehler
+führt. Wichtig bei einem Netz im Rechengebiet ist die Indizierung der einzelnen Schnittpunkte, die
+Abbildung 55 (links) zeigt diese Indexvergabe. Die zeitliche Diskretisierung der Gleichung (5.5)
+liefert:
+Un+1
+i,j
+−Un
+i, j = −Δt
+"
+∂⃗E
+∂x + ∂⃗F
+∂y + ∂⃗G
+∂z
+#n
+i, j
+mit
+∂⃗U
+∂t →
+ΔUn
+i, j
+Δt
+Un+1
+i, j
+= Ui, j +ΔUi, j
+Abbildung 55: Gitternetz im Rechengebiet und Indizierung der Punkte [17]
+Neben der in Abbildung 55 gezeigten zeitlichen Diskretisierung (∂⃗U/∂t) gibt es auch die räumli-
+chen Diskretisierungen (∂⃗E/∂x). Die räumliche Diskretisierung für partielle Ableitungen kann
+grundsätzlich durch drei Arten der Differenzenbildung erfolgen:
+• Vorwärtsdifferenz:
+"
+∂⃗E
+∂x
+#
+i, j
+→
+En
+i+1, j −En
+i, j
+xn
+i+1, j −xn
+i, j
+=
+En
+i+1, j −En
+i, j
+Δx
+• Rückwärtsdifferenz:
+"
+∂⃗E
+∂x
+#
+i, j
+→
+En
+i, j −En
+i−1, j
+xn
+i, j −xn
+i−1, j
+=
+En
+i, j −En
+i−1, j
+Δx
+71
+
+=== S88 ===
+5.1 CFD Simulationen Theorie
+• Zentrale Differenz:
+"
+∂⃗E
+∂x
+#
+i, j
+→
+En
+i+1, j −En
+i−1, j
+xn
+i+1, j −xn
+i−1, j
+=
+En
+i+1, j −En
+i−1, j
+Δx
+Die Abbildung 56 zeigt graﬁsch die einzelnen räumlichen Differenzenbildungen.
+( 
+x 
+P 
+i-1 
+i+1 
+i 
+(
+x
+P
+i-1
+i+1
+i
+(
+x 
+P
+i-1
+i+1 
+i
+Abbildung 56: Vorwärts-, Rückwärts und zentrale Differenzenbildung (aus [16])
+Bei der Berechnung der Flussterme (⃗E,⃗F und⃗G) in Abhängigkeit des Zeitpunktes n (zeitliche
+Diskretisierung) kann zwischen dem expliziten und dem impliziten Verfahren unterschieden werden.
+Der Unterschied zwischen beiden besteht aus der Berechnung des jeweiligen Zeitpunktes n +
+1 und den zur Berechnung herangezogenen Informationsﬂusses aus den anderen Zeitebenen.
+Die Abbildung 57 zeigt den Unterschied beider Verfahren an einem Netz, wobei die Pfeile den
+Informationsﬂuss darstellen, der zur Berechnung des Punktes n+1 nötig ist.
+Abbildung 57: Unterschied zwischen explizitem und implizitem Verfahren (aus [16])
+Beim expliziten Verfahren wird der gesuchte Zustand im Punkt (n+1) lediglich aus den bereits
+bekannten Werten zum Zeitpunkt n berechnet. Dieser Vorgang wird für jede einzelne Zelle zum
+Zeitpunkt (n+1) separat durchgeführt. Explizite Verfahren sind leicht und einfach implementierbar,
+jedoch muss bei diesen Verfahren ein Stabilitätskriterium eingehalten werden. Das bedeutet, man
+kann die Schrittweiten Δn der Berechnung nicht frei wählen, denn sie sind über ein Stabilitäts-
+kriterium miteinander verknüpft. Dieses Stabilitätskriterium wird mit der sogenannten CFL-Zahl
+beschrieben welche wie folgt deﬁniert ist (vgl. [16])):
+72
+
+=== S89 ===
+5.1 CFD Simulationen Theorie
+CFL = c· Δt
+Δx
+(5.6)
+In dieser Gleichung stellt Δt den Zeitschritt, Δx die Maschenweite des Rechennetzes und c die
+Schallgeschwindigkeit dar (vgl. Abb. 57). Das Stabilitätskriterium expliziter Verfahren lautet:
+CFL<1
+Den Gegensatz dazu bildet das implizite Verfahren, bei dem der gesuchte Zustand im Punkt (n+1)
+aus dem bekannten Zustand im Punkt (n) und aus den zwei benachbarten Punkten im Zeitpunkt
+(n+1) berechnet wird. Dies bedeutet, dass alle Punkte im Zeitpunkt (n+1) simultan gelöst werden
+müssen, was den rechnerischen Aufwand erhöht. Implizite Verfahren sind aber im Gegensatz zu
+den expliziten Verfahren unbegrenzt stabil, auch bei verhältnismäßig großen CFL-Zahlen.
+Neben dem expliziten und impliziten Verfahren gibt es Mischformen aus beiden, z.B. das Crank-
+Nicolson Verfahren, ein Lösungsverfahren das die Einschränkung hinsichtlich des Stabilitätskriteri-
+ums umgeht, indem es bei der Differenzenbildung nicht nur die Werte der Nachbarpunkte zum
+Zeitpunkt (n) sondern auch die benachbarten Punkte bei (n+1) heranzieht.
+5.1.3 Turbulenzmodellierung
+Turbulente Strömungen weisen eine sehr komplexe Struktur aufgrund starker Schwankungen von
+Geschwindigkeit und Druck auf, es kommt infolge der Mischung zu starken Querströmungen.
+Folglich bilden sich Wirbel aus, wobei die Größe der großen Wirbel von der Geometrie bestimmt
+werden und die Größe der kleinsten Wirbel durch die viskosen Reibungskräfte vorgegeben ist.
+Die Reynoldszahl beschreibt das Verhältnis von Trägheitskräften zu Reibungskräften und lautet:
+Re = ρ ·v·d
+η
+= v·d
+ν
+mit
+η = ν ·ρ
+(5.7)
+Um nun auch die kleinsten Wirbel auﬂösen zu können sind extrem kleine Gitterweiten und
+Zeitschritte bei der Lösung erforderlich. Dadurch erhöht sich der Rechenaufwand enorm. Eine
+direkte numerische Simulation (DNS) ist zur Zeit nur für einfachste Problemstellungen und bei
+niedrigen Reynoldszahlen möglich.
+Zum einen ist es bei vielen Berechnungen nicht erforderlich die Wirbel derart fein aufzulösen, und
+zum anderen sind für praktische Problemstellungen möglichst kurze Rechenzeiten erwünscht. Aus
+diesen Gründen verwenden die heutigen CFD-Programme die sogenannten Reynolds-gemittelten
+Navier-Stokes Gleichungen (RANS-Gleichungen). Bei dieser Form der Navier-Stokes Gleichungen
+werden die einzelnen Strömungsgrößen in einen zeitlichen Mittelwert und eine Schwankungsbreite
+73
+
+=== S90 ===
+5.1 CFD Simulationen Theorie
+aufgeteilt. Beispielsweise wird die Geschwindigkeit u somit in den Mittelwert U und in die
+Schwankungsgröße u′ aufgeteilt. Die Abbildung 58 zeigt die Grenzschicht an einer Wand und die
+Schwankungen der Geschwindigkeit u im Bereich der turbulenten - Schicht.
+Abbildung 58: Grenzschicht mit Zerlegung der Geschwindigkeit u (vgl. [18])
+Bei diesen RANS-Gleichungen werden also kleine Wirbel nicht aufgelöst sondern mittels unter-
+schiedlicher Methoden modelliert. Jene Methoden werden als die sogenannten Turbulenzmodelle
+bezeichnet. Es gibt eine Fülle von Methoden für die Turbulenzmodellierung, wobei die wichtigsten
+Modelle die Wirbelviskositätsmodelle sind. Hierbei werden die Reynolds-Spannungen durch eine
+turbulente Zähigkeit oder Wirbelviskosität ersetzt. Neben diesen Wirbelviskositätsmodellen spielen
+noch die Reynolds-Spannungsmodelle eine Rolle. Diese berechnen die einzelnen Komponenten
+des Spannungstensors und berücksichtigen dabei die Richtungsabhängigkeit der Turbulenz.
+Die in der Praxis am häuﬁgsten verwendeten Turbulenzmodelle lassen sich wie folgt zusammen-
+fassen (vgl. [16]):
+k −ε - Modell: Dieses Modell verwendet zwei zusätzliche Transportgleichungen: Eine für die
+turbulente kinetische Energie k und die andere Gleichung für die turbulente Dissipation ε.
+Es eignet sich sehr gut für die Beschreibung der Strömung im inneren des Strömungsfeldes,
+hat aber Schwächen in Wandnähe, wenn es aufgrund der Druckgradienten zu Ablösungen
+kommt. Dieses Modell ist zur Zeit das Standardmodell für viele in der Industrie verwendeten
+Berechnungen.
+k −ω - Modell: Dieses Modell zählt wie das k−ε - Modell zu den sogenannten Zweigleichungs-
+modellen. Im Unterschied zum k −ε - Modell wird anstatt der turbulenten Dissipation ε
+die turbulente Frequenz ω verwendet wird. Somit liefert dieses Modell wesentlich bessere
+Ergebnisse hinsichtlich der Grenzschichtberechnung bei Ablösungen. Im Strömungsinneren
+liefert es aber schlechtere Eigenschaften hinsichtlich der Turbulenzmodellierung als das
+k −ε - Modell.
+SST - Modell: Das SST (Shear-Stress-Transport) Modell verbindet die Stärken des k−ε und des
+k −ω Modells. In Wandnähe liefert es die Eigenschaften des k −ω Modells und im Inneren
+74
+
+=== S91 ===
+5.1 CFD Simulationen Theorie
+des Strömungsfeldes die des k −ε Modells, es liefert über das gesamte Strömungsfeld sehr
+gute Ergebnisse hinsichtlich der Turbulenzmodellierung.
+Reynolds-Stress - Modell: Das Reynolds-Stress Modell wird dann eingesetzt, wenn die Tur-
+bulenzen stark richtungsabhängig sind. Dabei wird der Reynolds-Spannungstensor direkt
+algebraisch oder über Transportgleichungsmodelle berechnet. Somit ist es möglich, sehr
+komplexe Strömungen hinsichtlich der Sekundärströmungen sehr genau zu berechnen. Der
+große Nachteil gegenüber den Wirbelviskositätsmodellen ist jedoch der hohe Rechenauf-
+wand.
+5.1.4 Rechengitter
+Das Differentialgleichungssystem (ﬁnite Volumen Methode) gilt wie erwähnt für ein Kontrollvolu-
+men. Möchte man nun komplexe Geometrien berechnen, wie jene einer Francis - Turbine, ist es
+erforderlich, über das komplette Rechengebiet (vom Eintritt in die Spirale bis zum Austritt aus
+dem Saugrohr) ein Rechengitter zu legen, welches aus vielen Kontrollvolumen oder Gitterzellen
+besteht, die lückenlos aneinandergereiht sind. In jedem dieser Kontrollvolumen treten über die
+Systemgrenzen Volumen- und Energieströme aus und ein.
+Der Aufbau der Rechengitter ist also von entscheidender Bedeutung. Sie bestimmen damit maßgeb-
+lich das Berechnungsverfahren und die Art der Diskretisierung der Gleichungen. Ebenso spielt die
+Gestaltung der Gitter eine entscheidende Rolle bei der Konvergenz der gesamten Berechnung. Ein
+speziell an die Geometrie angepasstes Gitter liefert ein schnelleres Konvergenzverhalten, als ein
+nicht speziell angepasstes Gitter. Bei sehr schlecht an die Kontur angepassten Gittern kann es auch
+vorkommen, dass das Lösungsverfahren der Strömungsberechnung nicht konvergiert. Des Weiteren
+beeinﬂusst die Art des Gitters die Berechnungszeit, je nachdem welche Informationen zusammen
+mit dem erzeugten Gitter abgespeichert werden. Grundsätzlich kann bei der Gittergenerierung
+zwischen strukturierten Gittern und unstrukturierten Gittern unterschieden werden.
+strukturierte Gitter: Bei strukturierten Gittern ist die Elementenanordnung immer dieselbe,
+es müssen also keine zusätzlichen Informationen darüber gespeichert werden, welche Zel-
+len miteinander benachbart sind. Bei 2D-Problemen werden diese aus Vierecken und bei
+3D-Geometrien aus Hexaedern aufgebaut. Die Erstellung solcher Gitter gestaltet sich sehr
+einfach, jedoch ist man bei der Vernetzung auf einfache Geometrien beschränkt. Nachfol-
+gende Abbildung 59 zeigt die Indizierung eines strukturierten Gitters.
+75
+
+=== S92 ===
+5.1 CFD Simulationen Theorie
+Δy
+Δx
+i,j
+i+1,j
+i-1,j
+i,j-1
+i,j+1
+Δyj
+Δxi
+i,j
+i+1,j
+i-1,j
+i,j-1
+i,j+1
+Δxi+1
+Δyj+1
+äquidistant, Δx,Δy=const. 
+nicht-äquidistant, gesteckt
+x, i
+y, j
+x, i
+y, j
+Abbildung 59: Aufbau eines strukturierten Gitters (vgl. [19])
+unstrukturierte Gitter: Bei unstrukturierten Gittern können die Nachbarzellen immer wieder
+anders angeordnet werden, somit muss zusätzlich bei jeder Zelle eine sogenannte Nach-
+barschaftsinformationen in Form eines Pointers abgespeichert werden. Dies stellt einen
+zusätzlichen Speicheraufwand bei der Berechnung dar, ist speicherintensiver und zeitauf-
+wändiger. Vorteil dieser Art des Netzes ist die automatisierte Erstellung und darauf folgend
+der geringere Zeitaufwand bei der Vernetzung komplexer Geometrien.
+1
+2
+3
+4
+5
+6
+7
+Abbildung 60: Aufbau eines unstrukturierten Gitters (vgl. [19])
+Grundsätzlich ist also die Vernetzung mit strukturierten Gittern jenen der unstrukturierten vorzu-
+ziehen. Um mit strukturierten Netzen nicht nur eben Konturen abbilden zu können, gibt es weitere
+Unterscheidungen bzw. für strukturierte Gitter auch spezielle Gitterstrukturen wie Abbildung 61
+zeigt.
+ 
+Abbildung 61: Unterteilung der strukturierten Netze (vgl. [20])
+76
+
+=== S93 ===
+5.1 CFD Simulationen Theorie
+Bei komplexeren Geometrien ist es auch möglich strukturierte Netz in mehrere Blöcke zu untertei-
+len, dabei können die einzelnen Blöcke aus H-, C- oder O-Netzen bestehen. Ein Beispiel hierfür
+zeigt Abbildung 62, diese stellt ein Rechennetz um eine Turbinenschaufel dar.
+ 
+ 
+ 
+Abbildung 62: Blockstrukturiertes Netz um eine Turbinenschaufel (vgl. [20])
+Einen wichtigen Aspekt bei der Vernetzung eines Rechengebietes bilden die rand-angepassten
+Gitter. Diese spielen bei reibungsbehafteter Strömung eine Rolle. Da die Geschwindigkeit an
+der Wand gleich Null ist und folglich einen steilen Geschwindigkeitsgradienten in Richtung der
+Strömung im Inneren des Rechengebietes aufweist, ist es wichtig die viskosen Scherschichten der
+Grenzschicht genügend genau aufzulösen. Eine weit verbreitete Deﬁnition für den Abstand der ers-
+ten Netzreihe zur Wand bildet dabei die Deﬁnition für den dimensionslosen Wandabstand y+. Dabei
+ist anzumerken, dass unterschiedliche Möglichkeiten der Wandbehandlung (z.B. Wandfunktionen
+vgl. [39]) unterschiedliche Anforderungen an den y+-Wert an den Wänden stellen.
+Die Zellenabstände in x-Richtung der Strömung entsprechen jener der reibungsfreien Strömung
+und nur die Zellenabstände in y-Richtung werden durch diese Funktion angepasst. Abbildung 63
+zeigt den Unterschied zwischen reibungsfreier Strömung (links) und reibungsbehafteter Strömung
+mit einem randangepassten Gitter (rechts). Die Deﬁnitinsgleichung für y+ lautet (vgl. [39]):
+y+ = y· uτ
+μ
+mit
+uτ =
+τwall
+ρ
+(5.8)
+bzw. mit Angabe der Reynoldszahl Reτ:
+y+ = η ·Reτ
+(5.9)
+77
+
+=== S94 ===
+5.1 CFD Simulationen Theorie
+Abbildung 63: Unterschied der Gitterzeugung für reibungsfreie (links) und reibungsbehaftete
+Strömungen (rechts) [17]
+Da, wie bereits erwähnt, die Gitterqualität einen entscheidenden Einﬂuss auf die Berechnung
+hinsichtlich Genauigkeit und Stabilität und daher auf die Lösung selbst nimmt, gibt es Kennziffern,
+welche eine Aussage über die Qualität des erzeugten Gitters liefern.
+Eine dieser Kennziffer wird als Skewness bezeichnet. Sie gibt Auskunft über die Verzerrtheit
+einer Zelle, indem der minimale und maximale Winkel zwischen den Kanten einer Zelle dem
+charakteristischen Winkel Θeq (unverzerrt) gegenübergestellt wird (vgl. [40]). Die Qualität reicht
+dabei vom Idealfall von QEAS = 0 (unverzerrt), bis hin zu QEAS = 1, einer komplett degenerierten
+Zelle, also dem schlechtesten Fall.
+QEAS = max
+&Θmax −Θeq
+180−Θeq
+, Θeq −Θmin
+Θeq
+'
+0 ≤QEAS ≤1
+(5.10)
+Eine anderer Kennziffer namens Aspect Ratio (AR) beschreibt das Verhältnis vom maximalen
+und minimalen Abstand vom Mittelpunkt der Zelle zum Mittelpunkt der Seitenﬂäche und vom
+Mittelpunkt der Zelle zu den Eckpunkten der Zelle. Bei stark richtungsabhängigen Strömungen
+sind sehr hohe Werte für AR möglich, trotzdem sollte versucht werden diese in einem gewissen
+Rahmen zu halten.
+Weitere Kennwerte sind noch die sogenannte Orthogonal Quality und die Size Ratio. Auf diese
+wird hier allerdings nicht näher eingegangen.
+78
+
+=== S95 ===
+5.2 Rechengitter der Komponenten
+5.2 Rechengitter der Komponenten
+Die Gittererstellung hat wie erwähnt einen großen Einﬂuss auf die Berechnungsergebnisse. Sie ist
+nicht nur von der Feinheit des Gitters abhängig, sondern in größerem Maße auch von der Art der
+verwendeten Gitter selbst. Die Vergitterung einer Geometrie kann sehr individuell ausfallen, so
+müssen je nach erstellter Hydraulik die Gitter in den einzelnen Komponenten angepasst werden.
+Selbst bei gleichem nq zweier Maschinen und unterschiedlichen Größen muss das Gitter an die
+Größe der Hydraulik angepasst werden. Aus diesen Gründen erfolgte die automatische Vergitterung
+zwar mit der Integration der Methoden, zur Vergitterung der Bauteile einer Francis-Turbinen. Die
+Detaillierung bzw. die qualitative Anpassung dieser Methoden mittels speziell auf die Hydraulik
+angepassten Einstellungen, muss bei jeder Neuauslegung nachgebessert werden um gute Ergebnisse
+bei der Berechnung zu erzielen.
+Im nachfolgenden sind die einzelnen Bauteile und deren Methoden, mit denen die Gitter erstellt
+werden angeführt.
+5.2.1 Rechengitter Leitschaufel
+Die Vernetzung der Leitschaufel erfolgt über das Programm TurboGrid, dabei erfolgte die Über-
+tragung der Geometriedaten aus dem DesignModeler über ExportPoints. Die Funktion übergibt
+alle wichtigen Daten der Leitschaufel und des Schaufelkanales, wobei die Vergitterung jeweils nur
+für einen Schaufelkanal mit Leitschaufel erfolgt. Die Kontur der Leitschaufel ist einfach gehalten,
+somit genügt die Deﬁnition der Layer an Hub und Shroud für das zu erzeugende Gitter.
+Die Abbildung der Topologie und die Erstellung der Gitterebenen erfolgt mit der ATM Optimized
+Funktion im TurboGrid. Diese ist speziell für Turbinenschaufeln konzipiert und liefert automatisch
+ein sehr gut angepasstes Gitter für Laufschaufeln aller Art. Die Abbildung 64 zeigt die Kontur
+des Schaufelkanales (in grau) und die beiden Layer an Hub und Shroud, mit dem automatisch
+erstellten blockstruktutierten Gittern.
+Bei den Einstellungen der Mesh-Daten wurde als Methode für die Größe des Netzes Target Passage
+Mesh Size eingestellt und die Anzahl der Knoten auf n = 20.000 gesetzt. Für die Wandelemente
+wird die Methode für y+ verwendet, bei der die Reynoldszahl mit Re = 5·106 angegeben wurde.
+Für alle übrigen Optionen wurden die Default-Einstellungen verwendet.
+Auf die Einführung eines In- und Outletmeshes wird bewusst verzichtet, da zum einen die Deﬁnitio-
+nen in CFX-Pre komplexer werden und zum anderen die Interfaces bei bestimmten Laufradformen
+zu nahe an den Schaufelkanten liegen und die Verbindungsnetze somit überﬂüssig werden. Das
+Weglassen dieser Verbindungsnetze macht es aber erforderlich, die LowHub und LowShroud Points
+79
+
+=== S96 ===
+5.2 Rechengitter der Komponenten
+bis an die Grenzen des Schaufelkanales zu setzen, damit das Mesh das gesamte Rechengebiet
+abdeckt. Anderenfalls entstehen Lücken zwischen Leitschaufel- und Laufschaufelkanal.
+Abbildung 64: Deﬁnition und Mesh der Leitschaufel
+5.2.2 Rechengitter Laufschaufel
+Das Rechengitter der Laufschaufel wird ebenfalls mit TurboGrid und den selben Methoden für
+die Erstellung durchgeführt, jedoch ist die Laufschaufel von der Kontur her wesentlich komplexer.
+Aus diesem Grund müssen mehrere Layer zwischen Hub und Shroud eingeführt werden, um die
+Kontur der Schaufel gut abbilden zu können.
+Für die Anzahl der Knotenpunkte wurde bei der Methode Target Passage Mesh Size n = 200000
+gesetzt. Für den Boundary Layer dient diesmal die Methode First Element Offset wobei y+ auf
+100 gesetzt wurde. Bei der Methode für die Wandelemente wurde wieder die y+-Methode mit
+einer Reynoldszahl von Re = 5·106 gewählt. Auch bei der Abbildung der Laufschaufel sind Inlet-
+und Outlet Netze nicht vorgesehen worden. Stattdessen wurden die Punkte zur Bestimmung des
+Vernetzungsgebietes bis an den Rand des Schaufelkanales gezogen.
+Die Abbildung 65 zeigt die Gitterlayer an Hub, Shroud und einem Stützlayer dazwischen. Die
+Erstellung der benötigten Zwischenlayer erfolgt bei der ATM Optimized Topology Deﬁnition
+ebenfalls automatisch.
+80
+
+=== S97 ===
+5.2 Rechengitter der Komponenten
+Abbildung 65: Deﬁnitionen und Mesh der Laufschaufel
+5.2.3 Rechengitter Connector Block
+Um die Verbindung zwischen dem Laufrad und dem Saugrohr herzustellen, ist ein Connector-
+Block eingefügt worden. Die Geometrie wurde zusammen mit dem Laufrad im DesignModeler
+erstellt. Dabei ist die Geometrie bewusst als Rotationskörper mit einem Öffnungswinkel von
+αrot = π
+2 ausgeführt, um das Gitter mit der SweepMesh - Methode erstellen zu können. Diese
+Methode verbindet zwei geometrisch ähnliche Flächen mit einem Mesh, das von einem Querschnitt
+bis zum anderen gezogen wird. Die Anzahl der 2D Zellen auf den Flächen sind identisch und
+es entsteht ein strukturiertes Gitter, welches gute Eigenschaften hinsichtlich der numerischen
+Strömungsberechnung liefert.
+Die Abbildung 66 zeigt das Rechennetz den Connector-Blocks. An der linken Kante (Rotati-
+onsachse) des Bauteiles ist dabei festgelegt worden, wie viele Layer in z-Richtung aufgebaut
+werden sollen. Diese Festlegung bestimmt die Anzahl der Layer der SweepMesh - Methode an der
+Rotationsachse. Da der Connector-Block am äußeren Radius eine Wand besitzt müssen die Zellen
+dort verdichtet werden. Die Methode Inﬂation erlaubt eine Randanpassung der Gitter, in dem die
+Anzahl der Randlayer angegeben werden kann.
+81
+
+=== S98 ===
+5.2 Rechengitter der Komponenten
+Abbildung 66: Mesh des Connector Blockes
+5.2.4 Rechengitter Saugrohr
+Für das erste Rechenmodell wird nur das Saugrohr mit runder Querschnittsﬂäche herangezogen.
+Der Grund dafür ist vor allem die einfache automatisierte Vernetzung. Wie bereits beim Connector-
+Block wird auch hier die SweepMesh - Methode eingesetzt. Das Gitter zieht sich dabei vom Eintritt
+des Saugrohres bis zu dessen Austrittsquerschnitt. Es kann ebenfalls wieder Edge Sizing angewen-
+det werden, diesmal am Außenkreis. Dabei wird wiederum die Anzahl der Layer vorgegeben. Das
+rand-angepasste Gitter wird wieder mit der Methode Inﬂation umgesetzt. Abbildung 67 zeigt das
+Rechengitter am Eintritt in das Saugrohr. Wie erwähnt bleibt die Anzahl der Zellen am Ein- und
+Austritt identisch, ebenso deren Orientierung, lediglich eine Skalierung des Gitters geschieht dabei
+aufgrund der unterschiedlich großen Querschnitte.
+Abbildung 67: Mesh des Saugrohres am Eintritt
+82
+
+=== S99 ===
+5.3 CFX Setup
+5.3 CFX Setup
+5.3.1 Zusammenbau der Einzelkomponenten
+Beim Setup für die numerische Strömungssimulation mittels ANSYS-CFX ﬁel die Wahl auf ein
+vereinfachtes Rechenmodell, was bedeutet, dass jeweils nur eine Leitschaufel, eine Laufschaufel
+und das komplette Saugrohr in die Berechnung eingebunden werden, wobei für die Leit- und
+Laufschaufel periodische Randbedingungen verwendet werden. Trotz dieser Vereinfachung können
+bei der Berechnung aussagekräftige Ergebnisse erzielt werden.
+Die Abbildung 68 zeigt das vereinfachte Setup des sogenannten 1-Kanal-Rechenmodells. Für die
+Komponenten Guidevane, Runner und Connector sind periodische Interfaces eingeführt worden.
+Die Verbindung zwischen den einzelnen Komponenten erfordert die Deﬁnition von Interfaces,
+wobei zwischen Guidevane und Runner sowie Runner und Connector darauf geachtet werden muss,
+dass ein Übergang von einem stehenden auf ein rotierendes Berechnungsgebiet und umgekehrt
+auftritt.
+Abbildung 68: Überblick über das CFX-Pre Setup des vereinfachten Rechenmodells
+Bei einer stationären Berechnung, wie in vorliegendem Fall, stehen folgende zwei Möglichkeiten
+für das Interface zwischen Bauteilen zur Verfügung (vgl. [41]):
+Stage Interface: Bei einem Stage Interface werden die Strömungsgrößen in Umfangsrichtung
+gemittelt und dann über das Interface an den nächsten Bauteil übergeben.
+83
+
+=== S100 ===
+5.3 CFX Setup
+Frozen Rotor Interface: Bei diesem Interface erfolgt keine Mittelung der Strömungsgrößen in
+Umfangsrichtung und diese werden lokal an das andere Bauteil weitergegeben. Dieses Art
+des Interfaces erfasst auch örtliche Wechselwirkungen bzw. Rotor-Stator Interaktionen.
+In vorliegendem Berechnungsmodell wurde zwischen Guidevane und Runner ein Stage Interface
+(StI) und zwischen Runner und Connector ein Frozen Rotor Interface (FRI) gewählt. Beim Interface
+zwischen Connector und Drafttube wurde ebenfalls ein Frozen Rotor Interface ausgewählt. Hier
+war es zwar nicht zwingend nötig, aber um den Übergang besser abbilden zu können wurde
+darauf zurück gegriffen. Wichtig ist bei diesem Interface noch die Einstellung hinsichtlich des
+Connector Blockes, da dieser nur 1/4 der Fläche des Saugrohres besitzt, musste dieser noch mit
+der Option Pitch Change (PC) angepasst werden. Bei den einzelnen Bauteilen (Guidevane, Runner
+und Connector) selbst wurde jeweils ein Interface Rotational Periodicity gesetzt.
+Die Tabelle 11 zeigt die Zusammenfassung der Domains des Rechenmodells.
+Interface Name
+Domain 1
+Domain 2
+Interface Model
+Option
+Guidevane Runner
+Guidevane Outlet
+Runner Inlet
+StI
+Automatic
+Guidevane Periodic
+Guidevane Side1
+Guidevane Side2
+RP
+1/zLE
+Runner Connector
+Runner Outlet
+Connector Inlet
+FRI
+Automatic
+Runner Periodic
+Runner Side1
+Runner Side2
+RP
+1/zLS
+Connector Drafttubr
+Connector Outlet
+Draftube Inlet
+FRI
+PC 90-360◦
+Connector Periodic
+Connector Side1
+Connector Side2
+RP
+4
+Tabelle 11: Zusammenfassung der Domain-Infos
+Abbildung 69: CFX-Pre Interfaces nach Bauteilen, Deﬁnitionen der Bauteile
+84
+
+=== S101 ===
+5.3 CFX Setup
+Als Randbedingungen wurden am Eintritt in die Leitschaufel der Totaldruck ptot_ein vorgegeben,
+welcher in der Vorauslegung in Excel aus der Fallhöhe berechnet wird und der Winkel am Eintritt
+ist so gewählt, dass die Leitschaufel immer optimal angeströmt wird. Die Hinterlegung des
+Anströmwinkels in radialer- sowie in theta-Richtung im CFX-Pre Setup erfolge mit Zuhilfenahme
+des Schaufelwinkels und der Drehung um die Leitschaufelachse im DesignModeler. Am Austritt
+aus dem Saugrohr wurde der statische Atmosphärendruck von patm_aus = 1bar vorgegeben.
+Mit diesen Randbedingungen stellt sich je nach Leitschaufelöffnung der resultierende Durchﬂuss
+im Zuge der numerischen Strömungsberechnung ein.
+Das Setup von CFX erlaubt es, neben der Deﬁnition von Output Controls im Solver auch die
+generelle Deﬁnition von Gleichungen, Funktionen und das Auslesen verschiedenster Variablen
+(z.B. Drücke, Geschwindigkeiten, Dichte, usw.) des Rechenmodelles. Das Einlesen bzw. Zuweisen
+von Parametern aus dem Parameterpool erfolgt in CFX über die Deﬁnition einer Variable und
+der anschließenden Zuweisung in der Workbench-Oberﬂäche. So wurden mit dieser Methode
+der Rotationswinkel der Leitschaufel (GVRotalteAngle), der Anströmwinkel (InletAngleCFX)
+am Inlet, die Drehzahl (RunnerSpeed), die Laufschaufelzahl (Schaufelzahl) und der Totaldruck
+(pTotalCFXInlet) am Inlet mit Daten aus der Excel Vorauslegung hinterlegt.
+Für die Turbulenzmodellierung wurde das SST-Modell ausgewählt, da dieses wie bereits in Kapitel
+5.1.3 erwähnt die Stärken des k −ε und des k −ω Modells verbindet.
+5.3.2 Solver - Einstellungen
+Die Solver Einstellungen sind in Tabelle 12 zusammengefasst. Das Konvergenzkriterium ist mit
+Absicht auf einen kleine Wert festgelegt worden. Somit läuft die Beendigung des Rechenvorganges
+rein über die Deﬁnition der maximalen Iterationen. Neben diesen Einstellungen wurden noch
+sogenannte Output Controls deﬁniert. Diese erlauben es, während des Berechnungsvorganges
+selbst deﬁnierte Werte wie beispielsweise Q, H, Pmech und ηT zu überwachen.
+Basic Settings
+Bezeichnung
+gewählte Option
+Advection Scheme
+High Resolution
+Turbulence Numerical
+First Order
+Convergence Control
+max. 500 Iterations
+Timescale Controle
+Physical Timescale
+Length Scale Option
+Conservative
+Timescale Factor
+1/ω
+Residual Type
+RMS
+Residual Target
+1e-05
+Tabelle 12: Solver - Grundeinstellungen
+85
+
+=== S102 ===
+5.3 CFX Setup
+5.3.3 Auswertungen bestimmter Parameter
+Neben den Variablen, die das Setup am Inlet bestimmen (vgl. 5.3.1), sind Gleichungen für die
+wichtigsten Kenngrößen einer Turbine hinzugefügt worden. Dabei stellt der Wirkungsgrad der
+Turbine die wichtigste Kenngröße dar. Zusammen mit weiteren Kenngrößen wie der tatsächlich
+umgesetzten Fallhöhe Hdef und der Wassermenge Q lässt sich das Verhalten der Turbine abbilden.
+Die implementierte Deﬁnitionsgleichung für den Wirkungsrad lautet:
+ηges = MLaufrad ·ω
+ρ ·g·Q·Hdef
+(5.11)
+Die Fallhöhe Hdef berechnet sich dabei nach folgender Gleichung:
+Hdef =
+pTotal−ein −
+
+pstatisch−aus + ρ
+2 ·
+
+Q
+Aaus
+2
+ρ ·g
+(5.12)
+Dank der Möglichkeit, Parameter in CFX aus dem Berechnungsmodell auszulesen, können neben
+den Kenngrößen wie Q und H, viele weitere Parameter wie die Leistung Pturb oder das Drehmo-
+ment Mturb einer Turbine bestimmt werden. Es ist beispielsweise auch möglich eine genauere
+Betrachtung hinsichtlich der Verluste in der Turbine aufzustellen. Mit eine anderen Deﬁnition des
+Gesamtwirkungsgrades auf Basis von Verlusthöhen lassen sich die Einzelverluste von Leitapparat,
+Laufrad und Saugrohr darstellen.
+Die mathematische Formulierung des Wirkungsgrades mit Verlusthöhen lautet:
+ηges = 1−∑HV
+Hdef
+= 1−HV−Le +HV−La +HV−Sr
+Hdef
+(5.13)
+Die Einzelverluste in der oben angeschriebenen Gleichung errechnen sich immer aus der Total-
+druckdifferenz zwischen Eintritt und Austritt des jeweiligen Bauteiles. Wobei die Drücke immer
+an den deﬁnierten Interfaces zwischen den entsprechenden Komponenten ausgelesen werden. Die
+Deﬁnitionsgleichungen für die Einzelverluste lauten:
+Leitapparat:
+HV−Le = pTotal−Le−ein −pTotal−Le−aus
+ρ ·g
+(5.14)
+Laufrad:
+HV−La = pTotal−La−ein −pTotal−La−aus
+ρ ·g
+−MLaufrad ·ω
+ρ ·g·Q
+(5.15)
+86
+
+=== S103 ===
+5.3 CFX Setup
+Saugrohr:
+HV−Sr = pTotal−Sr−ein −pTotal−Sr−aus
+ρ ·g
+(5.16)
+Diese angeführten Gleichungen mit zusätzlichen Hilfsgleichungen, wie beispielsweise die Berech-
+nung der Winkelgeschwindigkeit ω oder der Dichte ρ, sind in CFX hinterlegt und werden bei jeder
+Berechnung in den CFX-Results ausgegeben.
+Für die Berechnung des Kavitationsverhaltens der Turbine, wurde die Berechnung der Thoma-Zahl
+der Anlage σAnlage in die Tabelle der Vorauslegung integriert. Die verwendete Gleichung zur
+Berechnung der Thoma-Zahl der Anlage lautet wie folgt:
+σAnlage =
+patm−pva
+ρ·g
++Hs
+Hdef
+(5.17)
+Hs berücksichtigt dabei die Saughöhe der Turbine. Die Drücke patm und pva, sowie die Temperatur
+des Triebwassers aus der sich die Dichte mittels hinterlegter Gleichung, errechnet sind in der
+Vorauslegung in Excel anzugeben.
+Die Gleichung zur Berechnung der Thoma-Zahl der Turbinen schreibt sich wie folgt an:
+σTurbine =
+ptot−SR−aus−pSchaufel
+ρ·g
+Hdef
+(5.18)
+Normalerweise wird der Schaufeldruck pSchau fel durch Messungen an Prüfständen ermittelt, dies
+ist bei der CFX-Rechnung nicht möglich. Bei CFD-Rechenmodellen ist es durchaus üblich, dass
+Drücke negative Werte annehmen. Diese negativen Drücke liegen jedoch nur an sehr wenigen Git-
+terzellen an der Schaufel vor. Anstatt nun den kleinsten Druck in die Gleichung (5.18) einzusetzen,
+nimmt man den Druck aus einer sogenannten Histogramm-Auswertung. Dieser Druck, beispiels-
+weise phist0,005, ist jener Druck, der an 0,5% der gesamten Schaufelﬂäche angreift. Damit werden
+alle Drücke (auch die negativen) die unter diesem Druck phist0,005 liegen, nicht berücksichtigt.
+Abbildung 70 zeigt eine Histogramm-Auswertung für phist0,005, gut zu sehen ist in der Vergrößerung
+des Bereiches bei A < 0.02, dass einige Drücke einen negativen Wert aufweisen.
+Die Auswertung der Thoma-Zahl der Turbine kann nicht in das Auslegungstool integriert werden.
+Die Auswertung muss nach der Berechnung des CFD-Modells erfolgen, in dem man die Drücke
+aller Zellen an der Laufschaufel ausschreibt und diese mittels der Histogramm-Kurve auswertet.
+87
+
+=== S104 ===
+5.4 Automatisierte Berechnung
+phisto_0.005
+Druck p [Pa]
+−1×105
+0
+1
+2
+3
+4
+5
+6
+7×105
+Fläche [%]
+0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1.0
+phisto_0.005
+−50000
+0
+50000
+0
+0.005
+0.010
+0.015
+0.020
+Abbildung 70: Beispielhafte Histogramm-Auswertung
+5.4 Automatisierte Berechnung
+Für das Erstellen einer Wirkungsgradkurve (η über Q bei H = const.) ist es nötig, mehrere
+unterschiedliche Leitschaufel-Stellungen zu berechnen und auszuwerten. Um nicht für jede Leit-
+schaufelstellung eine separate Berechnung starten und die Ergebnisse für die auszuwertenden
+Parameter händisch zusammenfassen zu müssen, wird ein Modul Response Surface in das Projekt-
+schema integriert. Die Rotation der Laufschaufel im DesignModeler wurde mit einem Drehwinkel
+parametrisiert. Dieses Modul erlaubt es, verschiedene Drehwinkel in einer Tabelle anzugeben, mit
+welchen das gesamte Setup der Hydraulik berechnet wird. Zusätzlich kann man dabei auswählen,
+welche Parameter aus dem Projekt aufgezeichnet werden sollen und in einer Tabelle gespeichert
+werden (siehe Abbildung 71).
+Dies bedeutet, dass bei jeder abgeschlossenen Berechnung des gesamten Setups mit dem jeweiligen
+Vorgabewinkel, vorher deﬁnierte Werte wie Durchﬂuss Q, effektive Fallhöhe H, Turbinenleistung
+Pmech und Wirkungsgrad η gespeichert werden.
+Die Abbildung 72 zeigt abschließend das gesamte Projektschema des Auslegungstools. Wobei
+in dieser Aufnahme das Saugrohr, welches strikt nach den Anhalten von Siervo erstellt wurde,
+herausgenommen worden ist. Der Grund dafür ist, dass bei jedem Betriebspunkt der Maschine
+(Winkelvorgabe der Leitschaufel) das gesamte Projekt neu aufgebaut wird, unabhängig davon, ob
+88
+
+=== S105 ===
+5.4 Automatisierte Berechnung
+Abbildung 71: Tabelle der einzelnen Rechenpunkte im Response Surface-Modul
+sich einzelne Komponenten geändert haben oder nicht, somit stellt es nur zusätzlichen Rechen-
+und Zeitaufwand dar.
+Abbildung 72: Projektschema des Auslegungstools
+89
+
+=== S106 ===
+6 Veriﬁzierung des Auslegungstools Anhand
+einer Referenzhydraulik
+6.1 Eckdaten der Referenzhydraulik
+Die Veriﬁzierung des Auslegungstools erfolgt mit der Berechnung eines Realprojektes und der
+anschließenden Gegenüberstellung der berechneten Werte der Referenzanlage. Der Grundsatz
+bei der Berechnung ist, so wenig als möglich Veränderungen im Sinne von Nachbessern oder
+Optimieren der Grundeinstellungen aus der Vorauslegung in Excel durchzuführen. Die Turbine
+der erwähnten Referenzhydraulik liefert ein namhafter österreichischer Turbinenhersteller. Die
+Hydraulik wurde am Institut für hydraulische Strömungsmaschinen an der TU Graz nachgerechnet.
+Damit liegt eine gute Datenbasis zum Vergleich mit den Ergebnissen aus dieser Diplomarbeit vor.
+Die Eckdaten die für die Berechnung vorliegen, sind in Tabelle 13 ersichtlich.
+Benennung
+Bez.
+Wert
+Anmerkungen
+maximaler Durchﬂuss
+Qmax
+825
+l/s
+Durchﬂuss im Optimum
+Qopt
+750
+l/s
+Fallhöhe
+Hnenn1
+111,32
+m
+für Maschinenbetrieb 1
+Fallhöhe
+Hnenn2
+107,85
+m
+für Maschinenbetrieb 2
+Synchrondrehzahl
+nsync
+1500
+U/min
+Tabelle 13: Vorgaben zur Berechnung des Realprojektes
+Für die Vorauslegung in Excel wurde eine Fallhöhe von Hnenn von 110 m angenommen, um beide
+Maschinenbetriebe abzudecken.
+90
+
+=== S107 ===
+6.2 Vorauslegung der Vergleichshydraulik
+6.2 Vorauslegung der Vergleichshydraulik
+Die Vorauslegung erfolgte lediglich unter der Eingabe weniger Parameter, in erster Linie von Qopt,
+Hnenn und nsync. Damit errechnete sich die folgende speziﬁsche Drehzahl nq:
+nq = nsync ·
+Qopt
+Hnenn
+3
+4 = 1500·
+√0,75
+110
+3
+4
+=
+38,25
+min−1
+(6.1)
+Zur Veranschaulichung werden die Abmessungsvorschläge aus den Anhalten, welche in die Vor-
+auslegung integriert wurden, in Tabelle 14 gegenübergestellt. Abbildung 73 zeigt die Abmessungen
+im Meridianschnitt. Für den Aufbau des Modelles spielt nur jener Anhalt nach Siervo kombiniert
+mit den meridionalen Längen la und li aus Thomann und Akgün eine Rolle.
+Bez.
+Siervo
+Thomann
+Akgün
+Giesecke
+Referenzhydr.
+Abw. %
+Ds
+351,0
+mm
+388,2
+mm
+336,8
+mm
+365,5
+mm
+340,0
+mm
+15,26
+D1i
+-
+mm
+-
+mm
+-
+mm
+236,7
+mm
+-
+D2a
+-
+mm
+430,6
+mm
+418,5
+mm
+432,84
+mm
+456,0
+mm
+8,96
+D2as
+349,9
+mm
+-
+mm
+-
+mm
+-
+mm
+-
+D2i
+-
+mm
+410,9
+mm
+412,5
+mm
+449,8
+mm
+403,0
+mm
+11,61
+D2m
+432,3
+mm
+-
+mm
+-
+mm
+-
+mm
+-
+D4
+-
+mm
+446,2
+mm
+-
+mm
+-
+mm
+-
+D5
+529,8
+mm
+-
+mm
+-
+mm
+-
+mm
+-
+D7
+910,5
+mm
+-
+mm
+-
+mm
+-
+mm
+-
+D8
+756,9
+mm
+-
+mm
+-
+mm
+570,5
+mm
+-
+la
+-
+mm
+62,4
+mm
+76,7
+mm
+151,1
+mm
+-
+li
+-
+mm
+100,4
+mm
+103,6
+mm
+159,8
+mm
+-
+b4
+61,0
+mm
+88,3
+mm
+64,5
+mm
+74,2
+mm
+70,0
+mm
+44,75
+ρa
+-
+mm
+42,5
+mm
+54,2
+mm
+-
+mm
+-
+H1
+43,0
+mm
+-
+mm
+-
+mm
+-
+mm
+-
+H2
+116,5
+mm
+-
+mm
+-
+mm
+-
+mm
+-
+Tabelle 14: Gegenüberstellung der Turbinenabmessungen der einzelnen Anhalte
+Beim Vergleich der vorgeschlagenen Abmessungen fällt auf, dass erhebliche Abweichungen in
+den einzelnen Anhalten auftreten. Die letzte Spalte stellt zur Veranschaulichung diese Abwei-
+chungen in Prozent dar. Die signiﬁkantesten Unterschiede gibt es bei der Leitschaufelhöhe bzw.
+Laufschaufeleintrittshöhe, der maximale Wert von 88,3[mm] (Siervo) liegt demnach 44,75% über
+der minimalen Schaufelhöhe von 61,0[mm] (Thomann).
+Neben der Eingabe der Fallhöhe, Durchﬂussmenge und der Drehzahl ist noch die Festlegung
+der Anzahl an Leit- und Laufschaufel von Nöten. Die Anzahl an Leitschaufeln beträgt für diese
+Berechnung 18 Stück und die Anzahl der Laufschaufeln 15 Stück. Der Nabendurchmesser Dnabe
+wird über den Saugrohrdurchmesser Ds automatisch (Dnabe = 0,3 · Ds) berechnet und der dazu
+gehörige Abstand der Nabe beträgt 1mm (siehe Abb. 35).
+91
+
+=== S108 ===
+6.2 Vorauslegung der Vergleichshydraulik
+Abbildung 73: Laufradabmessungen
+Die Schaufelwinkel der Auslegung werden auf Basis der entwickelten HFM-Francis-Turbinenserie
+berechnet und sind in Tabelle 15 zusammengefasst.
+Teilﬂut
+Leading Edge ˆ= βe
+Trailing Edge ˆ= βa
+[◦]
+[◦]
+Span 0,0 (Shroud)
+77,7
+28,6
+Span 0,25
+77,6
+23,6
+Span 0,5
+78,4
+20,4
+Span 0,75
+78,8
+17,0
+Span 1,0 (Hub)
+80,7
+13,6
+Tabelle 15: Schaufelwinkel der Vorauslegung
+Passend für die Größe dieser Turbine (Kleinwasserkraft) wurde jenes Saugrohr mit runder Quer-
+schnittsﬂäche gewählt. Die einzelnen Abmessungen entsprechen dabei jenen aus den Siervo
+Anhalten.
+Die Schaufelproﬁle wurden bei diesem Projekt nicht in Excel berechnet, sondern wurden im
+DesignModeler und über das Parameterset direkt deﬁniert.
+92
+
+=== S109 ===
+6.3 Einstellungen des parametrischen Modelles
+6.3 Einstellungen des parametrischen Modelles
+Der Meridianschnitt aus der Vorauslegung lieferte bereits eine sehr gute Ausgangsbasis hinsichtlich
+einer ersten optischen Beurteilung des 3D Modells. Lediglich die Punkte für die Deﬁnitionen der
+Eintritts- und Austrittskante wurden leicht angepasst (siehe Kapitel 4.2.1). Das Augenmerk bei
+den kleinen Korrekturen der Laufschaufelkanten lag auf einer optischen Verbesserung, damit die
+Splines einen gleichmäßigen Verlauf aufwiesen. Da dies bei jeder Neuauslegung erforderlich ist,
+stellt es keinen Eingriff im Sinne einer Optimierung dar.
+Eine weitere optische Verbesserung erfolgte an zwei hinterlegten Parametern der Winkeldeﬁnition
+der Laufschaufel, da die hinterlegten Austrittswinkel einen leichten s-Schlag am Schaufelaustritt
+hervorriefen. Die Nachbesserung des Austrittswinkels an der Hubkontur (Camberline 1) und des
+Austrittswinkels der benachbarten Teilﬂut (Camberline 2) löste das Problem des s-Schlages.
+Die Rechengitter sind bewusst nicht weiter optimiert worden, um die Veränderungen am Aus-
+legungstool klein zu halten. Die Tabelle 16 zeigt eine Übersicht über die Rechengittergrößen
+des vereinfachten Modells. Beim Durchrechnen der einzelnen Öffnungswinkel des Leitapparates,
+werden die einzelnen Regionen immer wieder neu vergittert, somit ändert sich die Anzahl der
+Elemente und Knoten ständig. Die Anzahl der Elemente und der Knoten stellt den Mittelwert aller
+durchgerechneten Leitschaufelstellungen dar.
+Region
+Periodizität
+Knoten
+Elemente
+Leitapparat (guidevane)
+18
+54.796
+47.801
+Laufrad (runner)
+15
+214.148
+199.860
+Verbindungsblock (Connector)
+-
+34.249
+31.752
+Saugrohr (draftube)
+-
+56.875
+54.540
+Gesamt
+-
+360.068
+333.953
+Tabelle 16: Übersicht über die Rechengittergrößen
+93
+
+=== S110 ===
+6.4 Ergebnisse
+6.4 Ergebnisse
+Die Auswertung der Ergebnisse erfolgt mittels verschiedener Diagramme und Plots. Die Tabelle 17
+zeigt die Zusammenfassung der wichtigsten berechneten Größen, mit denen die Diagramme erstellt
+wurden. Der Winkel CFX −A stellt den Rotationswinkel der Leitschaufel im DesignModeler dar
+und aus diesem berechnet sich der Öffnungswinkel der Leitschaufel (WinkelGV) in Tabelle 17.
+CFX-A
+Winkel GV
+H_eff
+Q
+η
+P
+HV Le
+HV Ls
+HV Sr
+[◦]
+[◦]
+[m]
+[m3/s]
+[−]
+[W]
+[m]
+[m]
+[m]
+16
+27,7
+110,48
+1,0807
+0,90347
+1055000
+1,0753
+2,7825
+5,5901
+18
+25,7
+110,47
+1,0208
+0,9187
+1013200
+1,197
+2,5348
+4,3237
+20
+23,7
+110,44
+0,94987
+0,92842
+952570
+1,255
+2,1631
+3,8752
+22
+21,7
+110,42
+0,88334
+0,93126
+888420
+1,4837
+2,1787
+3,4986
+24
+19,7
+110,35
+0,80344
+0,92792
+804660
+1,6819
+2,1044
+3,6562
+26
+17,7
+110,3
+0,71984
+0,91708
+712160
+1,9524
+2,0059
+4,5267
+28
+15,7
+110,32
+0,63744
+0,90008
+619070
+2,4827
+2,0309
+5,5218
+30
+13,7
+110,29
+0,5411
+0,88028
+513780
+2,6017
+2,3354
+7,1521
+Tabelle 17: Ergebnisse der Berechnung des Auslegungstools
+Die wichtigste Aussage liefert der Wirkungsgradverlauf, welcher über die Durchﬂussmenge
+dargestellt wird. Abbildung 74 zeigt diesen Verlauf. Das erstellte Modell erreicht den optimalen
+Wirkungsgrad bei einer Durchﬂussmenge von Qηopt =∼0,88[m3/s], damit liegt es ca. 20% über
+dem angestrebten Optimum von Qnenn = 0,75[m3/s]. Der erreichte Wirkungsgrad im Optimum
+von über 93% ist für die erste Berechnung mit diesem Modell durchaus als positiv zu werten, vor
+allem unter dem Gesichtspunkt, dass keine Optimierungen bezüglich der Schaufelwinkel oder der
+Kontur des Meridianschnittes durchgeführt wurden.
+Der Wirkungsgradverlauf der Referenzhydraulik liegt über jenem des Berechnungstools und
+hat einen maximalen Wirkungsgrad von ηopt = 94,6%, dieser wird jedoch bei noch höherer
+Durchﬂussmenge von Qopt = 0,94[m3/s] erreicht.
+Neben der Darstellung des Gesamtwirkungsgrades über dem Durchﬂuss Q kann, wie in Kapitel
+5.3.3 erwähnt, der Wirkungsgrad in Verlusthöhen auf die Teilkomponenten aufgespalten wer-
+den. Abbildung 75 zeigt diese Aufsplittung der Verlusthöhen. Aus den Verläufen der einzelnen
+Komponenten geht hervor, dass das Saugrohr, welches im Modell verwendet wird, nicht optimal
+ausgelegt ist. Selbst im Optimum der Maschine gehen in dieser Komponente ca. 3,5 Prozentpunkte
+Wirkungsgrad verloren. Die Auslegung mit strikter Anlehnung an die Anhalte nach Siervo stellt
+nicht die ideale Lösung für diese Hydraulik dar. Mit einem speziell an diese Hydraulik angepasstem
+Saugrohr, könnte der Gesamtwirkungsgrad um etwa 2-2,5%-Punkte angehoben werden, wie dies
+aus der Aufsplittung der Verlusthöhen der Referenzauslegung hervorgeht.
+94
+
+=== S111 ===
+6.4 Ergebnisse
+η - Auslegungstool
+η - Referenzhydraulik
+GV Winkel
+Qmax - Vorgabe
+Qopt - Vorgabe
+ηTurb [-]
+0.82
+0.84
+0.86
+0.88
+0.90
+0.92
+0.94
+0.96
+0.98
+GV Winkel [°]
+10
+15
+20
+25
+30
+35
+40
+Q [m3/s]
+0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1.0
+1.1
+1.2
+1.3
+1.4
+Abbildung 74: Wirkungsgradverlauf über die Durchﬂussmenge
+HVLeit
+HVLeit + HVLauf
+HVLeit + HVLauf + HVSR
+HVLeit  (REF)
+HVLeit + HVLauf - (REF)
+HVLeit + HVLauf + HVSR (REF)
+Qmax - Vorgabe
+Qopt - Vorgabe
+Wirkungsgrad kum. [%]
+84
+86
+88
+90
+92
+94
+96
+98
+100
+Q [m3/s]
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1.0
+1.1
+Abbildung 75: Wirkungsgradaufsplittung mit Verlusthöhen
+Bei der Aufspaltung der Verlusthöhen sei angemerkt: Speziell im Teillastbereich sind die Verluste,
+welche über die Totaldrücke am Ein- und Austritt des Saugrohres ermittelt werden, nicht nur
+dem Saugrohr alleine zuzuordnen. Die nicht drallfreie Abströmung aus dem Laufrad hat einen
+großen Einﬂuss auf die Verluste im Saugrohr, welche im Teillastbereich der Turbine korrekter-
+95
+
+=== S112 ===
+6.4 Ergebnisse
+weise teilweise dem Laufrad zugeordnet werden müssen. Im Überlastbereich hingegen kommt es
+aufgrund des höheren Durchﬂusses zu Ablösungen im Saugrohr selbst und es sind die Verluste im
+Überlastbereich sehr wohl dem Saugrohr zuzuordnen.
+Eine wichtige Aussage liefern auch die BladeLoading-Diagramme, diese stellen den Druckverlauf
+entlang der Laufschaufel dar und liefern zusammen mit den 3D-Ansichten (Abb. 79 & 80) gute
+Informationen über den Druckabbau. Abbildung 76 zeigt die BladeLoading-Verläufe an der
+Laufschaufel in den Stromfäden bei 25%, 50% und 75% der Laufschaufelhöhe.
+Druckverlauf 25% Schaufelhöhe (Span 0.25)
+Druckverlauf 50% Schaufelhöhe (Span 0.5)
+Druckverlauf 75% Schaufelhöhe (Span 0.75)
+Druck [Pa]
+−2×105
+0
+2
+4
+6
+8×105
+Schaufellänge [%]
+0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1.0
+Abbildung 76: BladeLoading Laufschaufel
+Die Verläufe der Drücke entlang der Laufschaufel sowohl an der Druck-, als auch an der Saugseite
+entsprechen den Erwartungen. Die Druckabbau erfolgt nahezu linear von der Eintrittskante bis zur
+Austrittskante. Die leichten Druckschwankungen am Eintritt ist auf die absichtlich rund ausgeführte
+Eintrittskante zurückzuführen, diese bewegen sich aber in einem akzeptablen Bereich.
+96
+
+=== S113 ===
+6.4 Ergebnisse
+Die Auswertung der Sigma-Werte erfolgte mit drei unterschiedlichen Schaufeldrücken aus der
+Histogramm-Auswertung, bei phisto_0.002, phisto_0.001 und phisto_0.0005. Die Tabelle 18 zeigt die
+Berechnungsergebnisse hinsichtlich des Sigma-Verlaufes und Abbildung 77 stellt die Sigma-
+Verläufe graﬁsch dar.
+Winkel GV
+Q
+H_eff
+Sigma_ph_2%
+Sigma_ph_1%
+Sigma_ph_0,5%
+[◦]
+[m3/s]
+[m]
+[−]
+[−]
+[−]
+27,7
+1,081
+110,5
+0,096
+0,099
+0,120
+25,7
+1,021
+110,5
+0,091
+0,093
+0,108
+23,7
+0,950
+110,4
+0,078
+0,079
+0,089
+21,7
+0,883
+110,4
+0,069
+0,070
+0,076
+19,7
+0,803
+110,4
+0,058
+0,059
+0,063
+17,7
+0,720
+110,3
+0,045
+0,046
+0,050
+15,7
+0,637
+110,3
+0,037
+0,038
+0,043
+13,7
+0,541
+110,3
+0,032
+0,032
+0,038
+Tabelle 18: Berechnungsergebnisse des Sigma-Verlaufes des Auslegungstools
+σ - phisto_0.005
+σ - phisto_0.01
+σ - phisto_0.02
+σ - phisto_0.005 (REF)
+Qmax - Vorgabe
+Qopt - Vorgabe
+σAnlage
+σTh  [-]
+0.02
+0.03
+0.04
+0.05
+0.06
+0.07
+0.08
+0.09
+0.10
+0.11
+0.12
+0.13
+Q [m3/s]
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1.0
+1.1
+1.2
+Abbildung 77: Sigma-Verlauf der berechneten Hydraulik
+Das Kavitationsverhalten der berechneten Hydraulik ist bei Verwendung von phisto_0.01 zur σ-
+Berechnung in Ordnung. Wird dieses Kriterium zur Beurteilung des Kavitationsverhaltens verwen-
+det, so wäre bis Q = 880[l/s] kavitationssicherer Betrieb möglich. Die Erfahrung zeigt jedoch, dass
+für Francis-Turbinen das Kriterium phisto_0.005 zu verwenden ist. (vgl. [42]) Betrachtet man den Ver-
+lauf bei phisto_0.005, läuft die Turbine im Wirkungsgradoptimum bereits nicht mehr kavitationsfrei.
+Aus Abbildung 77 ist zu sehen, dass die Referenzhydraulik ein noch schlechteres Kavitationsverhal-
+97
+
+=== S114 ===
+6.4 Ergebnisse
+ten besitzt. Diese beginnt bereits bei einer Durchﬂussmenge von Q =∼0,78[m3/s] zu kavitieren.
+Laut Vorgabe sollte der maximale Durchﬂuss Qmax bei 825[l/s] liegen. Dies bedeutet, dass die
+Referenzhydraulik bereits vor Erreichen dieses maximalen Durchﬂusses zu kavitieren beginnt.
+Die Abbildung 78 zeigt das Geschwindigkeitsfeld der Strömung um die Laufschaufel (Span 0.5)
+bei ηmax. Es ist zu erkennen, dass die Zuströmung an der Eintrittskante stoßfrei erfolgt.
+Abbildung 78: Geschwindigkeitsfeld der Strömung um die Laufschaufel
+Abbildung 79 und 80 zeigen das vollständige Laufrad. Wie angesprochen liefert die 3D-Ansicht
+Aufschluss über den Druckabbau entlang der Laufschaufel. Man erkennt die Bereiche niedrigeren
+Druckes an der Saugseite der Laufschaufel. Erfahrungsgemäß kommt es bei Francis-Turbinen
+an der Saugseite, nahe des Schaufelaustritts zu Kavitationsproblemen, somit decken sich diese
+Erfahrungswerte (vgl. [43]) mit den Ergebnissen der Berechnung dieser Hydraulik.
+98
+
+=== S115 ===
+6.4 Ergebnisse
+Abbildung 79: 3D Ansicht des Laufrades an der Oberseite
+Abbildung 80: 3D Ansicht des Laufrades an der Unterseite
+99
+
+=== S116 ===
+6.4 Ergebnisse
+Die Abbildung 81 zeigt abschließend den direkten Vergleich der beiden Meridianschnitte. Das
+Laufrad des Auslegungstools ist dabei wesentlich kompakter in der Bauweise als jenes der Refe-
+renzhydraulik.
+Abbildung 81: Direkter Vergleich der beiden Meridianschnitte
+Die Betrachtung aller ausgewerteten Größen zeigt, dass das automatisierte Auslegungstool bei der
+ersten Berechnung bereits sehr gute Ergebnisse, hinsichtlich aller angesprochenen Kriterien wie
+Wirkungsgradverlauf, BladeLoading und Sigma liefert.
+Diese erarbeiteten Ergebnisse sind eine exzellente Ausgangsbasis für Optimierungen, sowohl
+hinsichtlich der zu berechnenden Hydraulik, als auch am Auslegungstool selbst.
+100
+
+=== S117 ===
+7 Fazit und Ausblick
+Diese Arbeit zeigt, dass es prinzipiell möglich ist ein parametrisch aufgebautes Auslegungs- und
+Berechnungstool für Francis-Turbinen mit Einbeziehung unterschiedlicher Konstruktionsanhalte
+zu realisieren. Mit diesem Auslegungstool ist es mittels Kenntnis der wichtigsten Eckdaten eines
+neuen Projektes in kürzester Zeit möglich, ein ganzheitliches Berechnungsmodell zu erstellen.
+Der Aufbau des Berechnungsmodells beinhaltet sowohl die Vorauslegung, das parametrische
+Rechenmodell und die Auswertung der berechneten Größen des Rechenmodells.
+Das komplette Auslegungstool ist variabel aufgebaut, es ist somit an jeder Stelle des Entste-
+hungsprozesses der Hydraulik möglich, externe Daten mit einzubinden. Das beginnt bei den in
+der Vorauslegung integrierten Auslegungsanhalten und geht hin bis zu nicht im Auslegungstool
+erstellten Geometrien.
+Der bisherige Aufbau des Entwicklungstools wurde mit vielen Annahmen, Hilfskonstruktionen
+und Vereinfachungen umgesetzt, die in erster Linie darauf abzielten, ein funktionierendes Modell
+zu generieren. Während des Entstehungsprozesses des parametrischen Modells kamen immer neue
+Ideen für die Verbesserung der einzelnen Konstruktionsschritte hinzu. Aufgrund des zeitlichen
+Rahmens der Diplomarbeit war es nicht möglich, alle gewonnen Erkenntnisse, insbesondere nach
+der Möglichkeit der Simulation und Auswertung der Ergebnisse, umzusetzen und in das Modell zu
+integrieren. Einige dieser neuen Ideen sind aufgrund der Grundkonstruktion des Meridianschnittes
+nach Modellreihe Version II nicht umsetzbar. Für die Zukunft würde es sich daher anbieten eine
+neue Modellreihe Version III zu implementieren und alle neuen Erkenntnisse in diese mit einﬂießen
+zu lassen.
+Der Vergleich der Berechnungsergebnisse mit der Referenzhydraulik eines namhaften Turbinenher-
+stellers zeigt, dass es ohne große Eingriffe in das entwickelte Auslegungs- und Berechnungstools
+möglich ist, auf Anhieb zufriedenstellende Werte für den ηTurbine und σTurbine zu berechnen.
+Hier sei angemerkt, dass mit weiteren Optimierungsmöglichkeiten in den Punkten
+• Abmaße des Meridianschnittes (Verwendung anderer Anhalte, Vernetzung mehrerer Anhalte)
+• Schaufelwinkel
+• Proﬁldicke und Form insbesondere bei der Laufschaufel
+101
+
+=== S118 ===
+7 Fazit und Ausblick
+• Saugrohrgeometrie
+• Schaufelanzahl
+die Auslegung dieser berechneten Hydraulik noch wesentlich verbessert werden könnte.
+Neben der Verbesserung der berechneten Hydraulik stellen die Ergebnisse einen optimalen Aus-
+gangspunkt für weiterführende Optimierungen am Auslegungstool selbst dar. Hier könnten eben-
+falls die eben genannten Punkte systematisch hinsichtlich des automatisierten Aufbaues des
+Auslegungstools verbessert werden.
+Durch die Option beispielsweise Ausgleichskurven für die Schaufelwinkel der Laufschaufel in die
+Vorauslegung neu einzuspielen, ist es möglich das Auslegungstool zu trainieren. Damit könnte die
+Qualität des Entwicklungstools hinsichtlich der Ergebnisse der Auswertung gesteigert werden.
+Der größte Vorteil dieses Entwicklungstools ist es, schnelle und systematische Untersuchungen
+der oben genannten Parameter einer Hydraulik durchzuführen. Es stellt damit eine sehr efﬁziente
+Methode bezüglich des Zeit- und Kostenfaktors bei der Entwicklung von Erstentwurfs-Hydrauliken
+dar.
+102
+
+=== S119 ===
+Quellen
+[1] BP STATISTICAL REVIEW OF WORLD ENERGY: BP Statistical Review of World Energy
+June 2012 / BP p.l.c. London, 2012. – Forschungsbericht. – 48 S.
+[2] DRTINA, P ; SALLABERGER, M: Hydraulic turbines—basic principles and state-of-the-art
+computational ﬂuid dynamics applications. In: Proceedings of the Institution of ... 213
+(1999), Nr. July 1998, S. 85–103
+[3] J.M. VOITH GMBH. HEIDENHEIM: Ausführungsbeispiele von Turbinen und Absperrorganen
+/ Voith GmbH. Heidenheim, . – Forschungsbericht. – 50 S.
+[4] PFLEIDERER, C ; PETERMANN, H: Strömungsmaschinen. 7. Auﬂage. Springer Verlag Berlin
+Heidelberg, 2004. – 582 S. – ISBN 3–540–22173–57
+[5] GIESECKE, Jn ; MOSONYI, E: Wasserkraftanlagen. 5. Auﬂage. Berlin, Heidelberg : Springer
+Berlin Heidelberg, 2009. – ISBN 978–3–540–88988–5
+[6] INTERNATIONAL ELECTROTECHNICAL COMMISSION: IEC 60193. 1999
+[7] BRUNES, BT: Increasing power output from Francis turbines, NTNU, Diss., 2009
+[8] TOSHIBA: Hydraulic Turbines / Toshiba Corporation. Tokyo, Dezember 1966 (5066). –
+Forschungsbericht. – 1031–1032 S.. – ISSN 0028–0836
+[9] MENNY, K: Hydraulische und thermische Kraft-und Arbeitsmaschinen. 5. Auﬂage. Wiesba-
+den : B.G.Teubner Verlag / GWV Fachverlage GmbH, 2006. – 334 S. – ISBN 9783519463177
+[10] SIERVO, F D. ; LEVA, F D.: Modern trends in selecting and designing Francis turbines. In:
+water power & Dam construction (1976)
+[11] JABERG, H:
+Skriptum: Hydraulische Strömungsmaschinen.
+www.hfm.tugraz.at.
+Version: 2012
+[12] AKGÜN, T: Optimierungsempfehlung, Graz University of Technology, Diplomarbeit, 1981. –
+99 S.
+[13] Creating cyclic symmetry models.
+http://blog.ansys.net/2009/08/22/
+creating-cyclic-symmetry-models/. Version: 2009
+103
+
+=== S120 ===
+Quellen
+[14] EASTMAN, J ; KENNETH, W ; ROBERT, P: Report No.460 - The characteristics of 75 related
+Airfoil sections from tests in the variable-density wind tunnel / National Advisory Committee
+for Aeronautics. Washington D.C., 1935. – Forschungsbericht. – 61 S.
+[15] CANTWELL, B:
+The NACA airfoil series / Stanford University.
+Version: 2010.
+http://www.stanford.edu/~cantwell/AA200_Course_Material/
+TheNACAairfoilseries.pdf.
+Stanford, 2010. –
+Forschungsbericht. –
+6
+S.
+[16] LECHELER, S:
+Numerische Strömungsberechnung.
+2011 http://tocs.ulb.
+tu-darmstadt.de/207758743.pdf. – ISBN 9783834815682
+[17] SANZ, W: Skriptum: Numerische Verfahren in der Energietechnik, Kapitel: Computational
+Fluid Dynamics. www.ttm.tugraz.at. Version: 2011
+[18] FREI,
+W:
+Which
+Turbulence
+Model
+Shoud
+I
+Choose
+for
+my
+CFD
+Application?
+http://www.comsol.com/blogs/
+which-turbulence-model-should-choose-cfd-application/.
+Version: 2013
+[19] HINDENLANG,
+F:
+Präsentation
+-
+Rechengitter:
+Klassiﬁzierung,
+Anwendung.
+http://www.iag.uni-stuttgart.de/IAG/institut/abteilungen/
+numerik/images/a/a3/Gitter.pdf. Version: 2011
+[20] LAURIEN, E ; OERTEL, H: Numerische Strömungsmechanik. Berlin, Heidelberg : Springer
+Berlin Heidelberg, 2008. – 310 S. – ISBN 978–3–540–67586–0
+[21] VA TECH HYDRO GMBH: Hydro News / Andritz. Vienna, 2008 (14). – Forschungsbericht.
+– 32 S.
+[22] SCHWARZE, R: CFD-Modellierung. Berlin, Heidelberg : Springer Berlin Heidelberg, 2013. –
+198 S. – ISBN 978–3–642–24377–6
+[23] PÖYRY ENERGY GMBH: VEÖ Wasserkraftpotentialstudie Österreich / Pöyry Energie GmbH.
+Wien, 2008. – Forschungsbericht
+[24] RIS: Ökostromgesetz 2012. Version: 2012. www.ris.bka.gv.at
+[25] Norm DIN 4320 . Titel: Wasserturbinen; Benennungen nach der Wirkungsweise und nach
+der Bauweise. – Deutsches Institut für Normung
+[26] JABERG, H:
+Skriptum: Strömungsmaschinen Grundlagen.
+www.hfm.tugraz.at.
+Version: 2011
+[27] SIGLOCH, H: Strömungsmaschinen: Grundlagen und Anwendungen. 5. Auﬂage. Carl Hanser
+Verlag GmbH & Co. KG, 2013. – 451 S. – ISBN 978–3–446–43242–0
+104
+
+=== S121 ===
+Quellen
+[28] HFM-TEAM: Unterlagen: Laborübung Hydraulische Strömungsmaschinen. www.hfm.
+tugraz.at. Version: 2010
+[29] LUGARESI, A ; MASSA, A: Designing Francis turbines: trends in the last decade. In:
+International Water Power and Dam Construction ... (1987), S. 23–28
+[30] ADALSTEINSSON, D:
+DataGraph.
+http://www.visualdatatools.com/.
+Version: 2013
+[31] SCHWEIGER, F ; GREGORI, J: Developments in Francis turbines. In: Water Power and
+Dam Construction (1985), 17–21. http://www.csa.com/partners/viewrecord.
+php?requester=gs&collection=TRD&recid=8510159AN
+[32] SCHWEIGER, F ; GREGORI, J: Developments in the design of water turbines. In: International
+Water Power and Dam Construction ... (1989)
+[33] SCHWEIGER, F ; GREGORI, J: Analysis of small hydro turbine design. In: International Water
+Power and Dam Construction ... (1990), 8–11. http://www.csa.com/partners/
+viewrecord.php?requester=gs&collection=ENV&recid=9008331
+[34] GORDON, JL: Francis turbine setting. In: International Water Power and Dam Construction
+... (1989). http://www.csa.com/partners/viewrecord.php?requester=
+gs&collection=ENV&recid=9002038
+[35] ANSYS, Inc.:
+ANSYS CFX-Solver Theory Guide.
+Version: 2009.
+http://www1.
+ansys.com/customer/content/documentation/120/cfx/xthry.pdf.
+2009. – Forschungsbericht. – 274 S.
+[36] AIRFOILTOOLS.COM: Airfoil Tools. http://airfoiltools.com. Version: 2013
+[37] MOCHKAAI,Y: Verlustanalyse im Saugrohr einer Kaplan-Vollspiralturbine. Herbert Utz
+Verlag, 2001. – 108 S.
+[38] MÜLLER, E:
+Skriptum: Hydrodynamik in der Astrophysik - Grundlagen , numerische
+Verfahren und Vorlesung an der TU M u Inhaltsverzeichnis. Garching, 2012
+[39] SCHLICHTING, H ; GERSTEN, K ; KRAUSE, E ; OERTEL, H: Grenzschicht-theorie. Sprin-
+ger Berlin Heidelberg, 1997. –
+804 S.
+http://tocs.ulb.tu-darmstadt.de/
+133518078.pdf. – ISBN 978–3–540–23004–5
+[40] HOCHENAUER, C: Skriptum: Numerische Verfahren in der Energietechnik, Teil 1. www.
+iwt.tugraz.at. Version: 2012
+[41] CADFEM.AT:
+Rotierende Rechengebiete in CFX.
+http://www.cadfem.at/
+fileadmin/files/9_service_newsletter/2005/0507/rotcfx.pdf.
+Version: Juli 2005
+105
+
+=== S122 ===
+Quellen
+[42] BENIGNI, H ; JABERG, H ; SCHIFFER, J: Numerical Simulation of a Francis Runner and
+Comparison With Test Rig Results. (2008), 7. http://www.hfm.tugraz.at/
+[43] KUMAR, P ; SAINI, RP: Study of cavitation in hydro turbines—A review. In: Renewable
+and Sustainable Energy Reviews 14 (2010), Januar, Nr. 1, 374–383. http://dx.doi.
+org/10.1016/j.rser.2009.07.024. – DOI 10.1016/j.rser.2009.07.024. – ISSN
+13640321
+106

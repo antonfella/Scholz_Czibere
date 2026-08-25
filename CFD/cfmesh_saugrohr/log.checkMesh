@@ -1,0 +1,179 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2406                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _1653fa08-20260127 OPENFOAM=2406 patch=260127 version=2406
+Arch   : "LSB;label=32;scalar=64"
+Exec   : checkMesh -allGeometry -allTopology
+Date   : Aug 16 2026
+Time   : 20:00:45
+Host   : DESKTOP-O6E3ITD
+PID    : 4567
+I/O    : uncollated
+Case   : /mnt/c/Users/Mr.X/Documents/GitHub/Scholz_Czibere/CFD/cfmesh_saugrohr
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+--> FOAM Warning : 
+    From static Foam::instantList Foam::timeSelector::select0(Foam::Time&, const Foam::argList&)
+    in file db/Time/timeSelector.C at line 284
+    No time specified or available, selecting 'constant'
+Create mesh for time = constant
+--> FOAM Warning : 
+    From void Foam::cyclicAMIPolyPatch::calcTransforms(const Foam::primitivePatch&, const Foam::pointField&, const Foam::vectorField&, const Foam::pointField&, const Foam::vectorField&)
+    in file AMIInterpolation/patches/cyclicAMI/cyclicAMIPolyPatch/cyclicAMIPolyPatch.C at line 159
+    Patch areas are not consistent within 0.01 % indicating a possible error in the specified angle of rotation
+    owner patch     : per1
+    neighbour patch : per2
+    angle           : -60 deg
+    area error      : 0.010097191 %    match tolerance : 0.0001
+--> FOAM Warning : 
+    From void Foam::cyclicAMIPolyPatch::calcTransforms(const Foam::primitivePatch&, const Foam::pointField&, const Foam::vectorField&, const Foam::pointField&, const Foam::vectorField&)
+    in file AMIInterpolation/patches/cyclicAMI/cyclicAMIPolyPatch/cyclicAMIPolyPatch.C at line 159
+    Patch areas are not consistent within 0.01 % indicating a possible error in the specified angle of rotation
+    owner patch     : per2
+    neighbour patch : per1
+    angle           : 60 deg
+    area error      : 0.010096398 %    match tolerance : 0.0001
+
+Check mesh...
+    Enabling all (cell, face, edge, point) topology checks.
+    Enabling all geometry checks.
+
+Time = constant
+
+Mesh stats 
+    points:           684750
+    faces:            1883849
+    internal faces:   1773253
+    cells:            599453
+    faces per cell:   6.1007318
+    boundary patches: 15
+    point zones:      0
+    face zones:       0
+    cell zones:       0
+
+Overall number of cells of each type:
+    hexahedra:     555787
+    prisms:        9489
+    wedges:        0
+    pyramids:      4851
+    tet wedges:    0
+    tetrahedra:    2925
+    polyhedra:     26401
+    Breakdown of polyhedra by number of faces:
+        faces   number of cells
+            5   4
+            6   7211
+            7   2370
+            8   1558
+            9   7987
+           10   1
+           11   1
+           12   4885
+           13   1
+           15   2268
+           17   2
+           18   107
+           20   3
+           21   3
+
+Checking topology...
+    Boundary definition OK.
+    Cell to face addressing OK.
+    Point usage OK.
+    Upper triangular ordering OK.
+    Face vertices OK.
+    Topological cell zip-up check OK.
+    Face-face connectivity OK.
+    Number of regions: 1 (OK).
+
+Checking patch topology for multiply connected surfaces...
+                   Patch    Faces   Points  Surface topology  Bounding box
+                   blade    37300    37548  ok (non-closed singly connected) (0.1613495 -0.70976009 2.7072809) (0.83999986 0.016516441 3.3058479)
+            draft_outlet     1056     1153  ok (non-closed singly connected) (-0.353322 -0.91397225 4.3839) (0.553335 -0.722997 4.4639)
+              draft_tube     7769     7938  ok (non-closed singly connected) (-0.35116 -0.90837907 3.4011585) (0.58021952 -0.60736822 4.3839)
+                     hub     5716     6014  ok (non-closed singly connected) (-0.12324624 -0.37799428 2.60708) (0.3780031 0.20663 3.406428)
+                hub_cone     9551     9766  ok (non-closed singly connected) (-0.15543137 -0.37798486 3.4049791) (0.245464 -0.0680829 4.3839)
+               hub_inlet     1518     1597  ok (non-closed singly connected) (0.310012 -0.170803 2.1968) (0.37799133 0.216279 2.60708)
+              hub_outlet      112      138  ok (non-closed singly connected) (-0.0371578 -0.080812633 4.3839) (0.0436075 -0.0476146 4.4639)
+                   inlet     1360     1461  ok (non-closed singly connected) (0.310012 -0.21350053 2.1968) (0.83998186 0.596994 2.1968)
+                  outlet     1869     1991  ok (non-closed singly connected) (-0.353322 -0.91397225 4.4638987) (0.553335 -0.0476146 4.4639001)
+                    per1     9123     9323  ok (non-closed singly connected) (0.19187 -0.671025 2.1968) (0.83998343 0.596994 3.50591)
+              per1_draft     7217     7442  ok (non-closed singly connected) (0.0304974 -0.72745 3.50591) (0.553335 -0.0476146 4.4639)
+                    per2     8479     8693  ok (non-closed singly connected) (-0.322706 -0.83996122 2.1968) (0.812477 -0.160339 3.50591)
+              per2_draft     6687     6894  ok (non-closed singly connected) (-0.353322 -0.842927 3.50591) (-0.0259867 -0.0502188 4.4639)
+                  shroud     9446     9874  ok (non-closed singly connected) (-0.21908164 -0.83999579 2.60708) (0.83999986 0.596994 3.4063635)
+            shroud_inlet     3393     3520  ok (non-closed singly connected) (0.59093 -0.213264 2.1968) (0.83998189 0.596994 2.60708)
+                    ".*"   110596   109866      ok (closed singly connected) (-0.353322 -0.91397225 2.1968) (0.83999986 0.596994 4.4639001)
+
+
+Checking faceZone topology for multiply connected surfaces...
+    No faceZones found.
+
+Checking basic cellZone addressing...
+    No cellZones found.
+
+Checking basic pointZone addressing...
+    No pointZones found.
+
+Checking geometry...
+    Overall domain bounding box (-0.353322 -0.91397225 2.1968) (0.83999986 0.596994 4.4639001)
+    Mesh has 3 geometric (non-empty/wedge) directions (1 1 1)
+    Mesh has 3 solution (non-empty) directions (1 1 1)
+    Boundary openness (2.130443e-16 -6.228413e-16 -2.0637192e-16) OK.
+    Max cell openness = 6.1197902e-16 OK.
+    Max aspect ratio = 126.79291 OK.
+    Minimum face area = 3.738431e-08. Maximum face area = 0.00077778784.  Face area magnitudes OK.
+    Min volume = 1.0377016e-10. Max volume = 1.635266e-05.  Total volume = 0.73740959.  Cell volumes OK.
+    Mesh non-orthogonality Max: 85.350394 average: 12.843746
+   *Number of severely non-orthogonal (> 70 degrees) faces: 4038.
+    Non-orthogonality check OK.
+  <<Writing 4038 non-orthogonal faces to set nonOrthoFaces
+    Face pyramids OK.
+ ***Max skewness = 12.780256, 1620 highly skew faces detected which may impair the quality of the results
+  <<Writing 1620 skew faces to set skewFaces
+    Coupled point location match (average 0) OK.
+ ***Error in face tets: 371 faces with low quality or negative volume decomposition tets.
+  <<Writing 371 faces with low quality or negative volume decomposition tets to set lowQualityTetFaces
+    Min/max edge length = 3.7240208e-05 0.025329949 OK.
+   *There are 197 faces with concave angles between consecutive edges. Max concave angle = 38.336992 degrees.
+  <<Writing 197 faces with concave angles to set concaveFaces
+    Face flatness (1 = flat, 0 = butterfly) : min = 0.81608232  average = 0.99921623
+    All face flatness OK.
+    Cell determinant (wellposedness) : minimum: 2.2778019e-07 average: 1.0688755
+ ***Cells with small determinant (< 0.001) found, number of cells: 586
+  <<Writing 586 under-determined cells to set underdeterminedCells
+ ***Concave cells (using face planes) found, number of cells: 277
+  <<Writing 277 concave cells to set concaveCells
+    Face interpolation weight : minimum: 0.02281155 average: 0.44460927
+ ***Faces with small interpolation weight (< 0.05) found, number of faces: 8
+  <<Writing 8 faces with low interpolation weights to set lowWeightFaces
+    Face volume ratio : minimum: 0.0048500995 average: 0.76989578
+ ***Faces with small volume ratio (< 0.01) found, number of faces: 12
+  <<Writing 12 faces with low volume ratio cells to set lowVolRatioFaces
+Calculating AMI weights between owner patch: per1 and neighbour patch: per2
+AMI: Creating AMI for source:per1 and target:per2
+AMI: Patch source faces: 9123
+AMI: Patch target faces: 8479
+AMI: Patch source sum(weights) min:0.97408281 max:1.0192864 average:1.0001007
+AMI: Patch target sum(weights) min:0.44257512 max:1.0056036 average:1.0000075
+Calculating AMI weights between owner patch: per1_draft and neighbour patch: per2_draft
+AMI: Creating AMI for source:per1_draft and target:per2_draft
+AMI: Patch source faces: 7217
+AMI: Patch target faces: 6687
+AMI: Patch source sum(weights) min:0.99659395 max:1.0096065 average:1.0002772
+AMI: Patch target sum(weights) min:0.99709884 max:1.0140992 average:1.0003137
+
+Failed 6 mesh checks.
+
+End
+

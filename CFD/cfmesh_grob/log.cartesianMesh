@@ -1,0 +1,622 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2406                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _1653fa08-20260127 OPENFOAM=2406 patch=260127 version=2406
+Arch   : "LSB;label=32;scalar=64"
+Exec   : cartesianMesh
+Date   : Aug 15 2026
+Time   : 22:53:36
+Host   : DESKTOP-O6E3ITD
+PID    : 66825
+I/O    : uncollated
+Case   : /mnt/c/Users/Mr.X/Documents/GitHub/Scholz_Czibere/CFD/cfmesh_grob
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Created 8 surface patches
+Setting root cube size and refinement parameters
+Root box (-1790.3615 -2169.503 1282.35) (2305.6385 1926.497 5378.35)
+Requested cell size corresponds to octree level 7
+Requested boundary cell size corresponds to octree level 7
+Refining boundary
+Refining boundary boxes to the given size
+Finished refining boundary boxes
+Performing automatic refinement
+Performing automatic refinement
+Marking inside/outside.
+Number of internal boxes is 42384
+Number of outside boxes is 39017
+Number of data boxes is 24841
+Number of unknown boxes is 40
+Refining boxes near DATA boxes
+Marking inside/outside.
+Number of internal boxes is 82643
+Number of outside boxes is 43085
+Number of data boxes is 27092
+Number of unknown boxes is 40
+Finished refining boxes near DATA boxes
+Extracting polyMesh
+Creating octree vertices
+Octree nodes 129187
+Resizing points!
+Finished creating octree vertices
+Creating polyMesh from octree
+Reordering boundary faces 
+Finished reordering boundary faces
+Finished creating polyMesh
+Mesh has :
+102641 vertices 
+239526 faces
+68802 cells
+Finished extracting polyMesh
+Checking for irregular surface connections
+Checking cells connected to surface vertices
+Found 39798 boundary faces 
+Found 52 problematic vertices
+Finished checking cells connected to surface vertices
+Checking cells connected to surface vertices
+Found 39798 boundary faces 
+Found 0 problematic vertices
+Finished checking cells connected to surface vertices
+Checking for non - manifold surface edges
+Found 0 non - manifold edges
+Finished checking for non - manifold surface edges
+Checking faces connections to surface vertices
+Found 0 invalid connections
+Finished checking faces connections to surface vertices
+Checking cells connected to surface vertices
+Found 0 problematic vertices
+Finished checking cells connected to surface vertices
+Checking for non - manifold surface edges
+Found 0 non - manifold edges
+Finished checking for non - manifold surface edges
+Checking faces connections to surface vertices
+Found 0 invalid connections
+Finished checking faces connections to surface vertices
+Finished checking for irregular surface connections
+Found 39798 boundary faces 
+Found 243 non - mappable cells
+Removing selected cells from the mesh
+New cells size 68559
+Reordering boundary faces 
+Finished reordering boundary faces
+Removing faces
+Finished removing faces
+Finished removing selected cells from the mesh
+Found 39270 boundary faces 
+Found 29 non - mappable cells
+Removing selected cells from the mesh
+New cells size 68530
+Reordering boundary faces 
+Finished reordering boundary faces
+Removing faces
+Finished removing faces
+Finished removing selected cells from the mesh
+Found 39148 boundary faces 
+Found 9 non - mappable cells
+Removing selected cells from the mesh
+New cells size 68521
+Reordering boundary faces 
+Finished reordering boundary faces
+Removing faces
+Finished removing faces
+Finished removing selected cells from the mesh
+Found 39110 boundary faces 
+Found 7 non - mappable cells
+Removing selected cells from the mesh
+New cells size 68514
+Reordering boundary faces 
+Finished reordering boundary faces
+Removing faces
+Finished removing faces
+Finished removing selected cells from the mesh
+Found 39080 boundary faces 
+Found 4 non - mappable cells
+Removing selected cells from the mesh
+New cells size 68510
+Reordering boundary faces 
+Finished reordering boundary faces
+Removing faces
+Finished removing faces
+Finished removing selected cells from the mesh
+Found 39064 boundary faces 
+Found 2 non - mappable cells
+Removing selected cells from the mesh
+New cells size 68508
+Reordering boundary faces 
+Finished reordering boundary faces
+Removing faces
+Finished removing faces
+Finished removing selected cells from the mesh
+Found 39056 boundary faces 
+Found 0 non - mappable cells
+Checking cell connections
+Finished checking cell connections
+--> FOAM Warning : Mesh has 15 unconnected regions
+Removing selected cells from the mesh
+New cells size 68494
+Reordering boundary faces 
+Finished reordering boundary faces
+Removing faces
+Finished removing faces
+Finished removing selected cells from the mesh
+Checking for irregular surface connections
+Checking cells connected to surface vertices
+Found 38972 boundary faces 
+Found 0 problematic vertices
+Finished checking cells connected to surface vertices
+Checking for non - manifold surface edges
+Found 0 non - manifold edges
+Finished checking for non - manifold surface edges
+Checking faces connections to surface vertices
+Found 0 invalid connections
+Finished checking faces connections to surface vertices
+Finished checking for irregular surface connections
+Found 38972 boundary faces 
+Found 0 non - mappable cells
+Checking cell connections
+Finished checking cell connections
+Found 38972 boundary faces 
+Marked 2 faces for decomposition
+Found 38983 boundary faces 
+Removing selected cells from the mesh
+New cells size 68494
+Reordering boundary faces 
+Finished reordering boundary faces
+Removing faces
+Finished removing faces
+Finished removing selected cells from the mesh
+Adding new cells 
+Adding 0 cells to the mesh
+Finished adding cells to the mesh
+Reordering bnd faces
+Reordering boundary faces 
+Finished reordering boundary faces
+Finding bnd faces
+Found 38983 boundary faces 
+Smoothing mesh surface before mapping.
+Found 0 corners at the surface of the volume mesh
+Found 0 edge points at the surface of the volume mesh
+Starting untangling the surface of the volume mesh
+Number of inverted boundary faces is 31
+Number of inverted boundary faces is 14
+Number of inverted boundary faces is 3
+Number of inverted boundary faces is 2
+Number of inverted boundary faces is 2
+Number of inverted boundary faces is 2
+Smoothing remaining inverted vertices 
+Number of inverted boundary faces is 2
+Number of inverted boundary faces is 1
+Number of inverted boundary faces is 0
+Finished untangling the surface of the volume mesh
+Found 0 corners at the surface of the volume mesh
+Found 0 edge points at the surface of the volume mesh
+Starting untangling the surface of the volume mesh
+Number of inverted boundary faces is 24
+Number of inverted boundary faces is 0
+Finished untangling the surface of the volume mesh
+Found 0 corners at the surface of the volume mesh
+Found 0 edge points at the surface of the volume mesh
+Starting untangling the surface of the volume mesh
+Number of inverted boundary faces is 22
+Number of inverted boundary faces is 0
+Finished untangling the surface of the volume mesh
+Finished smoothing mesh surface before mapping.
+Mapping vertices onto surface
+Finished mapping vertices onto surface
+Found 0 corners at the surface of the volume mesh
+Found 0 edge points at the surface of the volume mesh
+Starting untangling the surface of the volume mesh
+Number of inverted boundary faces is 1
+Number of inverted boundary faces is 0
+Finished untangling the surface of the volume mesh
+Found 38983 boundary faces 
+Extracting edges
+Starting topological adjustment of patches
+Finished topological adjustment of patches
+Starting geometrical adjustment of patches
+Found 8 corners at the surface of the volume mesh
+Found 1831 edge points at the surface of the volume mesh
+59 edge groups found!
+--> FOAM Warning : 
+    From bool Foam::Module::edgeExtractor::checkFacePatchesGeometry()
+    in file utilities/surfaceTools/edgeExtraction/edgeExtractor/edgeExtractor.C at line 2138
+    Found 25 points with inverted surface normals. Getting rid of them...
+Starting untangling the surface of the volume mesh
+Number of inverted boundary faces is 25
+Number of inverted boundary faces is 17
+Number of inverted boundary faces is 16
+Number of inverted boundary faces is 15
+Number of inverted boundary faces is 15
+Number of inverted boundary faces is 14
+Number of inverted boundary faces is 14
+Number of inverted boundary faces is 13
+Number of inverted boundary faces is 13
+Number of inverted boundary faces is 13
+Smoothing remaining inverted vertices 
+Number of inverted boundary faces is 0
+Finished untangling the surface of the volume mesh
+Found 8 corners at the surface of the volume mesh
+Found 1831 edge points at the surface of the volume mesh
+59 edge groups found!
+No geometrical adjustment was needed
+Found 38983 boundary faces 
+Found 8 corners at the surface of the volume mesh
+Found 1831 edge points at the surface of the volume mesh
+Performing patch correction
+Found 8 corners at the surface of the volume mesh
+Found 1831 edge points at the surface of the volume mesh
+Finished with patch correction
+Found 39695 boundary faces 
+Removing selected cells from the mesh
+New cells size 67963
+Reordering boundary faces 
+Finished reordering boundary faces
+Removing faces
+Finished removing faces
+Finished removing selected cells from the mesh
+Adding new cells 
+Adding 3918 cells to the mesh
+Finished adding cells to the mesh
+Reordering bnd faces
+Reordering boundary faces 
+Finished reordering boundary faces
+Finding bnd faces
+Found 39695 boundary faces 
+Mapping vertices with respect to surface patches
+Found 8 corners at the surface of the volume mesh
+Found 1831 edge points at the surface of the volume mesh
+59 edge groups found!
+Finished mapping vertices with respect to surface patches
+Found 39695 boundary faces 
+Found 8 corners at the surface of the volume mesh
+Found 1831 edge points at the surface of the volume mesh
+Optimizing edges. Iteration:.....
+Optimizing surface vertices. Iteration:.....
+Starting untangling the surface of the volume mesh
+Number of inverted boundary faces is 0
+Finished untangling the surface of the volume mesh
+Found 39695 boundary faces 
+Found 8 corners at the surface of the volume mesh
+Found 1831 edge points at the surface of the volume mesh
+Found 8 corners at the surface of the volume mesh
+Found 1831 edge points at the surface of the volume mesh
+Starting creating layer cells
+Adding 41546 cells to the mesh
+Resizing cells!
+Resizing faces!
+Finished adding cells to the mesh
+Reordering boundary faces 
+Finished reordering boundary faces
+Finished creating layer cells
+Found 43405 boundary faces 
+Found 8 corners at the surface of the volume mesh
+Found 1855 edge points at the surface of the volume mesh
+Optimizing edges. Iteration:.....
+Optimizing surface vertices. Iteration:.....
+Starting untangling the surface of the volume mesh
+Number of inverted boundary faces is 0
+Finished untangling the surface of the volume mesh
+Found 43405 boundary faces 
+Found 8 corners at the surface of the volume mesh
+Found 1855 edge points at the surface of the volume mesh
+Starting smoothing the mesh
+Starting untangling the mesh
+Iteration 0. Number of bad faces is 0
+Finished untangling the mesh
+Finished smoothing the mesh
+Iteration 0. Number of bad faces is 0
+Starting refining boundary layers
+Found 43405 boundary faces 
+Found 8 corners at the surface of the volume mesh
+Found 1855 edge points at the surface of the volume mesh
+Detecting layers
+Analysing mesh for bnd layer existence
+Generating hair edges
+Finished with bnd layer detection
+Finished refining boundary - layer faces 
+Number of newly generated cells 45280
+Resizing cells!
+Finished generating new cells 
+Finished refining boundary layers
+Found 47163 boundary faces 
+Found 8 corners at the surface of the volume mesh
+Found 1879 edge points at the surface of the volume mesh
+Starting optimising boundary layer
+Found 8 corners at the surface of the volume mesh
+Found 1879 edge points at the surface of the volume mesh
+Detecting layers
+Analysing mesh for bnd layer existence
+Generating hair edges
+Finished with bnd layer detection
+Found 8 corners at the surface of the volume mesh
+Found 1879 edge points at the surface of the volume mesh
+Smoothing boundary hair vectors
+Finished smoothing boundary hair vectors
+Optimizing edges. Iteration:..
+Optimizing surface vertices. Iteration:..
+Starting untangling the surface of the volume mesh
+Number of inverted boundary faces is 0
+Finished untangling the surface of the volume mesh
+Smoothing internal hair vectors
+Finished smoothing internal hair vectors
+Starting smoothing the mesh
+Starting untangling the mesh
+Iteration 0. Number of bad faces is 0
+Finished untangling the mesh
+Finished smoothing the mesh
+Starting untangling the mesh
+Iteration 0. Number of bad faces is 0
+Finished untangling the mesh
+Finished optimising boundary layer
+Starting untangling the mesh
+Iteration 0. Number of bad faces is 0
+Finished untangling the mesh
+Starting refining boundary layers
+Found 47163 boundary faces 
+Found 8 corners at the surface of the volume mesh
+Found 1879 edge points at the surface of the volume mesh
+Detecting layers
+Analysing mesh for bnd layer existence
+Generating hair edges
+Finished with bnd layer detection
+Resizing points!
+Finished refining boundary - layer faces 
+Number of newly generated cells 158724
+Resizing cells!
+Resizing faces!
+Finished generating new cells 
+Finished refining boundary layers
+Found 58725 boundary faces 
+Found 8 corners at the surface of the volume mesh
+Found 1951 edge points at the surface of the volume mesh
+Iteration 0. Number of bad faces is 1464
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceDotProduct(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 1925
+    Error in non - orthogonality detected
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceSkewness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2351
+    Large face skewness detected.  Max skewness = 22.388309 Average skewness = 0.020458062.
+This may impair the quality of the result.
+256 highly skew faces detected.
+Iteration 1. Number of bad faces is 5236
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceDotProduct(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 1925
+    Error in non - orthogonality detected
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceSkewness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2351
+    Large face skewness detected.  Max skewness = 50.139011 Average skewness = 0.022007209.
+This may impair the quality of the result.
+280 highly skew faces detected.
+Iteration 2. Number of bad faces is 6074
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceDotProduct(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 1925
+    Error in non - orthogonality detected
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceSkewness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2351
+    Large face skewness detected.  Max skewness = 39.712708 Average skewness = 0.022081457.
+This may impair the quality of the result.
+296 highly skew faces detected.
+Iteration 3. Number of bad faces is 6014
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceDotProduct(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 1925
+    Error in non - orthogonality detected
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceSkewness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2351
+    Large face skewness detected.  Max skewness = 45.19018 Average skewness = 0.022289242.
+This may impair the quality of the result.
+307 highly skew faces detected.
+Iteration 4. Number of bad faces is 6003
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceDotProduct(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 1925
+    Error in non - orthogonality detected
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceSkewness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2351
+    Large face skewness detected.  Max skewness = 41.98221 Average skewness = 0.022141676.
+This may impair the quality of the result.
+309 highly skew faces detected.
+Iteration 5. Number of bad faces is 6147
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceDotProduct(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 1925
+    Error in non - orthogonality detected
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceSkewness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2351
+    Large face skewness detected.  Max skewness = 40.955208 Average skewness = 0.022157644.
+This may impair the quality of the result.
+295 highly skew faces detected.
+Iteration 6. Number of bad faces is 6157
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceDotProduct(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 1925
+    Error in non - orthogonality detected
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceSkewness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2351
+    Large face skewness detected.  Max skewness = 39.061914 Average skewness = 0.022158678.
+This may impair the quality of the result.
+314 highly skew faces detected.
+Iteration 7. Number of bad faces is 6135
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceDotProduct(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 1925
+    Error in non - orthogonality detected
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceSkewness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2351
+    Large face skewness detected.  Max skewness = 36.485374 Average skewness = 0.022016868.
+This may impair the quality of the result.
+290 highly skew faces detected.
+Iteration 8. Number of bad faces is 6140
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceDotProduct(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 1925
+    Error in non - orthogonality detected
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceSkewness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2351
+    Large face skewness detected.  Max skewness = 32.120197 Average skewness = 0.022206735.
+This may impair the quality of the result.
+317 highly skew faces detected.
+Iteration 9. Number of bad faces is 6103
+Starting untangling the mesh
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 511 faces pointing the wrong way!
+Iteration 0. Number of bad faces is 511
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 90 faces pointing the wrong way!
+Iteration 1. Number of bad faces is 90
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 50 faces pointing the wrong way!
+Iteration 2. Number of bad faces is 50
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 42 faces pointing the wrong way!
+Iteration 3. Number of bad faces is 42
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 42 faces pointing the wrong way!
+Iteration 4. Number of bad faces is 42
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 26 faces pointing the wrong way!
+Iteration 5. Number of bad faces is 26
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 64 faces pointing the wrong way!
+Iteration 6. Number of bad faces is 64
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 32 faces pointing the wrong way!
+Iteration 7. Number of bad faces is 32
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 28 faces pointing the wrong way!
+Iteration 8. Number of bad faces is 28
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 18 faces pointing the wrong way!
+Iteration 9. Number of bad faces is 18
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 94 faces pointing the wrong way!
+Iteration 10. Number of bad faces is 94
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 59 faces pointing the wrong way!
+Iteration 11. Number of bad faces is 59
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 92 faces pointing the wrong way!
+Iteration 12. Number of bad faces is 92
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 69 faces pointing the wrong way!
+Iteration 13. Number of bad faces is 69
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 53 faces pointing the wrong way!
+Iteration 14. Number of bad faces is 53
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 25 faces pointing the wrong way!
+Iteration 1. Number of bad faces is 25
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 15 faces pointing the wrong way!
+Iteration 0. Number of bad faces is 15
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 22 faces pointing the wrong way!
+Iteration 1. Number of bad faces is 22
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 14 faces pointing the wrong way!
+Iteration 2. Number of bad faces is 14
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 9 faces pointing the wrong way!
+Iteration 3. Number of bad faces is 9
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 11 faces pointing the wrong way!
+Iteration 4. Number of bad faces is 11
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 11 faces pointing the wrong way!
+Iteration 5. Number of bad faces is 11
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 5 faces pointing the wrong way!
+Iteration 6. Number of bad faces is 5
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 6 faces pointing the wrong way!
+Iteration 7. Number of bad faces is 6
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 5 faces pointing the wrong way!
+Iteration 8. Number of bad faces is 5
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 3 faces pointing the wrong way!
+Iteration 9. Number of bad faces is 3
+Iteration 10. Number of bad faces is 0
+Finished untangling the mesh
+Renumbering the mesh
+Finished renumbering the mesh
+Renaming boundary patches
+Finished renaming boundary patches
+ExecutionTime = 256.16 s  ClockTime = 25 s
+
+End
+

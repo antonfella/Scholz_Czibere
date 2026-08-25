@@ -1,0 +1,10 @@
+!======  CFX-BladeGen Export  ========
+Axis of Rotation: Z
+Number of Blade Sets: 6
+Number of Blades Per Set: 1
+Geometry Units: MM
+Blade 0 LE: EllipseEnd
+Blade 0 TE: EllipseEnd
+Hub Data File: MHN1680_hub.curve
+Shroud Data File: MHN1680_shroud.curve
+Profile Data File: MHN1680_profile.curve

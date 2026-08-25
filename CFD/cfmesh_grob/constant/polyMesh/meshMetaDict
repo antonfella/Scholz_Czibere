@@ -1,0 +1,74 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2406                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    arch        "LSB;label=32;scalar=64";
+    class       dictionary;
+    location    "constant/polyMesh";
+    object      meshMetaDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+surfaceFile     "MHN1680.fms";
+
+surfaceMeta
+{
+    nPoints         226858;
+    nFacets         453667;
+    nPatches        7;
+    nFeatureEdges   3297;
+    patches
+    {
+        blade
+        {
+            type            empty;
+            nFacets         92000;
+        }
+        hub
+        {
+            type            empty;
+            nFacets         77917;
+        }
+        shroud
+        {
+            type            empty;
+            nFacets         168582;
+        }
+        inlet
+        {
+            type            empty;
+            nFacets         10502;
+        }
+        outlet
+        {
+            type            empty;
+            nFacets         10502;
+        }
+        per1
+        {
+            type            empty;
+            nFacets         47082;
+        }
+        per2
+        {
+            type            empty;
+            nFacets         47082;
+        }
+    }
+    pointSubsets
+    {
+    }
+    facetSubsets
+    {
+    }
+    featureEdgeSubsets
+    {
+    }
+}

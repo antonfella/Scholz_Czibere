@@ -1,0 +1,1254 @@
+
+===== S1 =====
+J. E. Borges 
+Department of Mechanical Engineering, 
+Instituto Superior Tecnico, 
+1096 Lisboa Codex, Portugal 
+A Three-Dimevrsional Inverse 
+Method for Turbomachinery: 
+Part I—Theory 
+There are surprisingly few inverse methods described in the literature that are truly 
+three dimensional. Here, one such method is presented. This technique uses as input 
+a prescribed distribution of the mean swirl, i.e., radius times mean tangential velocity, 
+given throughout the meridional section of the machine. In the present implemen-
+tation the flow is considered inviscid and incompressible and is assumed irrotational 
+at the inlet to the blade row. In order to evaluate the velocity field inside the 
+turbomachine, the blades {supposed infinitely thin) are replaced by sheets of vor-
+ticity, whose strength is related to the specified mean swirl. Some advice on the 
+choice of a suitable mean swirl distribution is given. In order to assess the usefulness 
+of the present procedure, it was decided to apply it to the design of an impeller for 
+a low-speed radial-inflow turbine. The results of the tests are described in the second 
+part of this paper. 
+1 
+Introduction 
+In the field of turbomachinery there are two different ways 
+of viewing the problem of fluid dynamic calculations. In the 
+first instance, called the "direct" or "analysis" problem, we 
+seek to determine the flow field produced by a certain blade 
+shape. In the second way of treating the problem, called the 
+"inverse" or "design" problem, the emphasis is different since, 
+in this case, the effort is directed toward finding a suitable 
+blade geometry that will achieve certain conditions for the flow 
+field, given as input data. 
+The restriction of the inverse problem to two-dimensional 
+blade-to-blade cases has been tackled in many different ways. 
+Examples of such methods are provided by Lewis (1982) who 
+used surface vorticity for modeling the flow, Lighthill (1945) 
+who based his method on a conformal transformation, and 
+Garabedian and Korn (1976) who solved the equations in the 
+hodograph plane and used a method of characteristics in finite 
+difference form. Other instances are Schmidt (1980) who 
+worked with a streamfunction ^ and a potential * as inde-
+pendent variables, while Sobieczky and Dulikravich (1982) 
+adapted a potential analysis program to the design of transonic 
+blades. Wang (1985) presented a solution based on the use of 
+a streamfunction concept and the artificial compressibility 
+technique. An inverse procedure based on a time-marching 
+method is described by Meauze (1974). Novak and Haymann-
+Haber (1983) used a fourth-order Taylor series expansion to 
+solve the flow equations. It is possible to fill pages with other 
+examples of two-dimensional blade-to-blade methods, such is 
+the wealth of existing methods in the open literature. However, 
+since our only intention is to give some brief examples, no 
+Contributed by the International Gas Turbine Institute and presented at the 
+34th International Gas Turbine and Aeroengine Congress and Exhibition, 
+Toronto, Ontario, Canada, June 4-8,1989. Manuscript received at ASME Head-
+quarters January 23, 1989. Paper No. 89-GT-136. 
+further references will be presented for the two-dimensional 
+blade-to-blade case. 
+The solution of the indirect problem was also tried in the 
+hub-to-shroud plane and using a quasi-three-dimensional ap-
+proach although the examples are fewer. Wright and Novak 
+(1960), Jansen and Kirschner (1974), and Weber and Mulloy 
+(1982) present examples of two-dimensional hub-to-shroud 
+methods. All of them are based on streamline curvature tech-
+niques, and also have in common the fact that they use as 
+input data for the design procedure a specification of mean 
+swirl rV6 (i.e., radius times mean tangential velocity) or quan-
+tities that are closely related to the mean swirl (case of Jansen 
+and Kirschner, 1974, who impose the blade loading). There is 
+also very little work done on quasi-three-dimensional inverse 
+methods, and it is difficult to find an example that is char-
+acteristic of this approach. One of the best instances is the 
+work described by Jennions and Stow (1984), although only 
+the blade-to-blade component of the software package de-
+scribed in this paper can be considered as a truly inverse tech-
+nique. 
+The next step in difficulty is given by truly three-dimensional 
+inverse techniques. Here, the scarcity of published methods is 
+even more marked than for hub-to-shroud and quasi-three-
+dimensional solutions. 
+One of the few existing approaches to this subject is provided 
+by Tan et al. (1984), who developed a technique for the design 
+of annular cascades of infinitely thin blades with constant hub 
+and tip radius. The blades are modeled by surface vorticity 
+and the input to the program consisted of a specification of 
+mean swirl, rVe. Dang and McCune (1984a) extended this ap-
+proach to the case of rotational inlet flow through a linear 
+cascade. In this case, there is vorticity moving with the fluid, 
+in addition to the vorticity used to model the blades. 
+Recently, a totally different method .was published by Zhao 
+346/Vol. 112, JULY 1990 
+Transactions of the ASME 
+Copyright © 1990 by ASME
+Downloaded From: http://turbomachinery.asmedigitalcollection.asme.org/ on 05/06/2014 Terms of Use: http://asme.org/terms
+
+===== S2 =====
+et al. (1985), who used a Taylor series expansion in the cir-
+cumferential direction for the solution of the flow equations. 
+In spite of being a completely fresh form of treating the prob-
+lem, this method also uses as input a sort of mean swirl (the 
+value of rVe at the mean streamsurface). 
+From this, necessarily brief, description of the work done 
+it is clear that, only recently, the three-dimensional approach 
+to the indirect problem started to receive some attention and 
+is being tackled. It is in this domain that the work described 
+in this paper will fit. 
+Why is there so little work done on this field? Well, it is 
+difficult to give a simple answer without being controversial, 
+but nevertheless there is one point one should focus on when 
+trying to answer. In fact, in addition to the normal problems 
+associated with analysis procedures, in indirect techniques it 
+is essential to specify the input data carefully in order to avoid 
+ill-posed problems with no solution. For example, even in a 
+simple two-dimensional situation, it is impossible to specify at 
+the same time and independently the velocity on the whole 
+contour of the blade and the far-upstream and far-downstream 
+velocity. It is for this reason that it is necessary to impose 
+certain constraints to the initial specifications, a fact well known 
+by everybody working in this field (see, e.g., Lighthill, 1945; 
+note that these constraints involve an integral and so it is 
+difficult to know if they are satisfied a priori). 
+The way out of this difficulty is to specify the input data in 
+such a way that does not lead to ill-posed problems. This 
+approach is the one taken in most of the two-dimensional 
+indirect methods, for example, by specifying only the velocity 
+on the suction surface of the blade together with a suitable 
+thickness. Another input specification that does not require 
+complicated constraints is a specification of mean swirl rVe 
+and blade thickness (see Dang and McCune, 1984b, who im-
+plemented this sort of input in a two-dimensional situation). 
+This last design specification may seem rather odd at first sight, 
+but it is one of the specifications best suited to a truly three-
+dimensional situation, since there are no complicated con-
+straints to be imposed and since the value of rVe plays an 
+important physical role. In fact, this quantity gives the mean 
+angular momentum per unit mass and so is related to the way 
+the work is imparted to the fluid as it moves through the 
+machine. As the mean angular momentum can only be changed 
+by a tangential force, the way it varies along a streamline gives 
+us an idea of the variation of the pressure loading across the 
+blades. The importance of the mean swirl is so marked and 
+the desirability of using it for three-dimensional inverse meth-
+ods so clear, that the most recent attempts at the solution of 
+the three-dimensional problem (Tan et al., 1984; Dang and 
+McCune, 1984a; Zhao et al., 1984) use as input a specification 
+of mean swirl. This sort of specification was also adopted in 
+the present work. 
+The use of a mean swirl distribution, rVg, has other advan-
+tages, namely the simple kinematic relationship existing be-
+tween its value and the vorticity bound to the blades. This 
+relationship plays a central part in the procedure described 
+herein. In fact, the basic idea of this design method consists 
+in replacing the action of the blades by sheets of vorticity (it 
+is this vorticity that causes the jump in velocity when one goes 
+from the suction surface to the pressure surface). The strength 
+of this vorticity is related to the specified values of rVe through 
+an expression also involving the blade coordinates. The knowl-
+edge of the vorticity present in the flow region permits us to 
+calculate the corresponding velocity field, which is done, in 
+our case, using the Clebsch formulation. Afterward, the blade 
+shape is determined by requiring it to be aligned with the local 
+velocity vector throughout its length. Since the vorticity also 
+depends on the blade shape it is necessary to solve the problem 
+iteratively. 
+This idea is the same as the one described by Tan et al. 
+(1984). However, the method described by Tan et al. (1984) 
+was applied only to annular cascades of constant tip and hub 
+radius and with a specification of mean swirl that was only a 
+function of the axial distance. In the present study we consider 
+the extension of this method to radial turbomachinery with an 
+arbitrary meridional geometry (see Fig. 1) and a general rVe 
+distribution, which can vary both with r and z. In order to be 
+able to deal with these extensions, the numerical techniques 
+used to solve the equations must be different from those used 
+by Tan et al. (1984). 
+As an example of a possible application, the design of a 
+rotor of a radial-inflow turbine will be presented and discussed 
+in detail in the last section of this paper. 
+2 
+Description of Design Method 
+The following method uses the usual right-handed cylindrical 
+polar coordinate system defined by (/, 6, z), where r is the 
+radius, 6 the angular coordinate, and z the axial distance. In 
+addition, an auxiliary coordinate a will be introduced, defined 
+by 
+a = 0-/(/•, z) 
+(1) 
+where/ (r, z) is the angular coordinate of a point on the blade 
+camber surface. Some manufacturers of radial-inflow turbines 
+call/the wrap angle and that convention will be adopted here, 
+for brevity's sake. The variable a can be interpreted as a sort 
+of helical angular coordinate; for values of a given by a = 
+2mir/B, m = . . . , - 1, 0, 1, 2, . . . the equation of the blade 
+surface is obtained (the blade surfaces are coincident with the 
+B = 
+cP = 
+/ = 
+k, m = 
+N = 
+P = 
+r = 
+rV, = 
+s = 
+S = 
+u = 
+V = 
+Ve = 
+Vebl = 
+number of blades 
+pressure coefficient; see 
+equation (19) 
+angular coordinate of blade 
+surface (wrap angle), rad 
+integers 
+number of harmonics used 
+static pressure 
+radius 
+mean swirl 
+coordinate along the stream-
+line 
+saw-tooth function 
+blade speed 
+absolute velocity 
+mean tangential velocity 
+periodic tangential velocity 
+W 
+z 
+a 
+5, 
+V 
+e 
+€ 
+p 
+$ 
+* 
+CO 
+fi 
+at the blade; see equation 
+(17) 
+= relative velocity 
+= axial coordinate 
+= auxiliary coordinate; see 
+equation (1) 
+= periodic delta function 
+= coordinate in the trans-
+formed domain 
+= angular coordinate 
+= coordinate in the trans-
+formed domain 
+= density 
+= potential 
+= streamfunction 
+= rotational speed 
+= vorticity 
+Subscripts 
+bl 
+k 
+r 
+ref 
+tip 
+z 
+referring to blade 
+kth harmonic 
+in the radial direction 
+reference value 
+tip of impeller 
+in the axial direction 
+8 = in the tangential direction 
+o = mean value 
+Superscripts 
+c = cosine harmonic 
+s = sine harmonic 
++ = upper surface of blade 
+(facing positive 6) 
+- 
+= lower surface of blade 
+(facing negative 6) 
+Journal of Turbomachinery 
+JULY 1990, Vol. 112/347 
+Downloaded From: http://turbomachinery.asmedigitalcollection.asme.org/ on 05/06/2014 Terms of Use: http://asme.org/terms
+
+===== S3 =====
+LEADING EDBE 
+TRAILING EDGE 
+97////I 
+' 
+ft 
+I 
+' 
++UIIL- < 
++httttt 
+— 
+fffU-il 
+iJdlt 
+— 
+-njtt 
+fart-- 
+-
+<-fu£ 
++Ott 
+-Ft+tt 
+-FFFLL 
+ftftl 
+4JT1 
+jzrtr 
+-++TT 
+-CELL 
+•PPtt 
+flTf 
+CELL 
+-ttr: 
+cert-
+Fig. 1 Grid in physical plane 
+blade camber surface because it is supposed that the blades 
+have zero thickness). In the following, vectors will be denoted 
+by bold characters and mean values will be indicated with an 
+overbar. 
+2.1 Calculation of the Velocity Field. 
+Since in the present 
+method the velocity will be calculated from the knowledge of 
+the vorticity, the first piece of information to be discussed is 
+the strength and location of all the vorticity existing in the 
+flow field, which will be done immediately. It will be assumed 
+that the flow is inviscid and irrotational at inlet to the tur-
+bomachine. In addition, our attention will be focused only on 
+designs that impose constant work along the span, because 
+this presents some advantages, as will be discussed later on. 
+For these conditions and according to Kelvin's theorem, the 
+flow is everywhere irrotational. So, if there is any vorticity at 
+all, it must be bound to the blade surfaces. This implies that 
+the expression for the vorticity vector must have a dependence 
+on the angular coordinate given by the periodic delta function, 
+bp. Moreover, it is known that the vorticity field is solenoidal, 
+or V »fi = 0, and therefore can be written as the cross product 
+of two gradients of scalar functions. One of the factors in this 
+product may be Va because the vorticity is lying on the blade 
+surface and therefore is normal to Va. The other factor turns 
+out to be VrVe as is shown in more detail by Tan et al. (1984) 
+or Borges (1986). Therefore, the final expression for the vor-
+ticity vector is 
+Sl=[VrV0X 
+Va]5p(a) 
+(2) 
+where the Fourier expansion of the periodic delta function is 
+given by 
+5p(a)=l + 
+^2cos{kBa) 
+(3) 
+Now that all the vorticity existing in the flow field is known, 
+the velocity induced by this vorticity can be evaluated. In order 
+to do that the Clebsch formulation of the problem will be used. 
+This basically consists in writing the velocity in such a form 
+that it satisfies identically the vorticity expression (2). The 
+adopted expression must depend on an unknown scalar func-
+tion $, which is then evaluated by satisfying the continuity 
+equation. 
+Executing the first step of the above idea, the velocity will 
+be written as 
+V= V*(/-, 6, z)+rVeVa-S(a)VrVe 
+(4a) 
+inside the blade region and as 
+V = V * ( r , 0 , ? ) 
+(46) 
+outside it. The function S(a) is such that the curl of the above 
+expression (4) must be equal to the vorticity as calculated from 
+expression (2). So, taking the curl of (4) we obtain 
+0 = [ V X V ] = [S'(a)+l]V/-KflX Va 
+(5) 
+and the only way for equation (5) to be equal to equation (2) 
+is to have 
+„ , , > „ , > , 
+S'(a)=6p(a)-1 
+(6) 
+or, in other words, S(a) must be the periodic sawtooth function 
+with zero mean value. Notice that what we have done so far 
+is to determine the unknown function S(a) using one of the 
+conditions that expression (4) must satisfy. For the calculation 
+of the unknown scalar function *(r, 6, z) we are going to use 
+the other condition left, i.e., the continuity equation. For in-
+compressible flow, the continuity equation takes the form 
+V-V = 0 
+(7) 
+Substituting the value (4) for the velocity V, we arrive at 
+V 2*= -rVeV2a 
++ [S' (u) + \}Vu>VrVe + 
+S(u)V2rVe 
+(8a) 
+inside the blade passage and 
+V 2* = 0 
+(86) 
+upstream and downstream of the blade row. 
+In order to solve this equation in $, we are going to expand 
+both <3> and the right-hand side of equation (8) in a Fourier 
+series in the tangential direction. The corresponding harmonics 
+must be equal, which gives us a second-order differential equa-
+tion for each of the harmonics of $. For example, for the 
+mean value of 4>, $ 0 (r, z), it is necessary to solve 
+a
+2*., 
+dr2 
+r dr 
+dz2 
+\d_ 
+r dr 
++ Yz 
+dz 
+inside the blade passage, and outside it 
+d2<f>0 
+dr2 
+I d * . 
+r dr 
+a
+2*,, 
+dz' 
+l = 0 
+(9a) 
+(9b) 
+which is a Poisson equation. For the kth cosine harmonic, the 
+equation to solve is 
+dWk 
+1 d% 
+dr2 
++ r dr 
++ 
+dz2 
+k2B2 
+r2 •*l 
+2{n2sin(kBf) 
+kB 
+[V2rVe] 
++ [VofVrVt,]2cos(kBf) 
+(10a) 
+inside the blade passage; 
+d2*£ 
+1 dfy 
+dr2 
+r dr 
+dz2 
+k^B2 
+r2 *J = 0 
+(106) 
+outside the bladed region. Similarly, for the kth sine harmonic 
+it is required to solve 
+a2*! 
+1 dty 
+dr2 
+r dr 
+= [V2rVe] 
+dz2 
+k2B2 
+r2 *i 
+2cos(kBf) 
+kB 
++ [VofVrVe]2sin(kBf) 
+(11a) 
+inside the blade passage; 
+d2^s
+k 
+1 d&k 
+dr1 
+r dr 
+outside the blade passage. 
+dz2 
+k2B2 
+r2 *1 = 0 
+(116) 
+348/Vol. 112, JULY 1990 
+Transactions of the ASME 
+Downloaded From: http://turbomachinery.asmedigitalcollection.asme.org/ on 05/06/2014 Terms of Use: http://asme.org/terms
+
+===== S4 =====
+Equations (10) and (11) are Helmholtz-type equations which, 
+like equation (9), can be solved in the meridional section of 
+the blade row provided use is made of the appropriate bound-
+ary conditions at the endwalls and far-upstream and far-down-
+stream boundaries. At the endwalls, the condition of no flow 
+is used, and at the far-upstream and far-downstream boundary, 
+uniform flow is imposed (see Borges, 1986). 
+In order to calculate the pressure loading on the blades, it 
+is necessary to estimate the jump in velocity across the blade 
+(W+ - W"). Tan et al. (1984) and Borges (1986) show that this 
+jump is given by 
+W + - V T 
+2T (VrFflX Va)x Va 
+B 
+V a ' V a 
+(12) 
+This expression is physically plausible as it gives a jump in 
+velocity that lies on the blade (since it is normal to Va, a 
+vector normal to the blade) and is also normal to the vorticity 
+2TT 
+vector, — (VrVe x Va), which is causing the jump. The pres-
+B 
+sure loading on the blades can be determined if we assume 
+irrotational flow and use Bernoulli's equation. The final 
+expression is (see Tan et al., 1984, and Borges, 1986): 
+2TT 
+B p\Vbl-VrVg 
+(13) 
+where p is the density of the fluid and p+ and p~ are, re-
+spectively, the static pressures on the upper and lower surfaces 
+of the blade. 
+As is well known, the Kutta-Joukowski condition states that 
+at the trailing edge of a blade, p+ = p~. Using equation (13), 
+this implies that 
+Wbl.vrVe 
+= 0 
+(14) 
+or, in other words, the component of the gradient of rVg along 
+the meridional projection of the blade streamline must be zero. 
+This is logical, since downstream of a blade row the mean 
+angular momentum per unit mass (rVe) cannot change because 
+there are no tangential forces actuating there. The same can 
+be said at the trailing edge since the Kutta-Joukowski condition 
+imposes zero tangential pressure loading there, as well. 
+In the method described here, this condition is satisfied by 
+specifying an rVe distribution with zero gradient at the trailing 
+edge, thus automatically satisfying condition (14). A similar 
+condition is also imposed at the leading edge. This corresponds 
+to designing a blade row that is exactly aligned with the local 
+velocity vector at the leading edge (zero local incidence angle) 
+so that the tangential loading there is zero. 
+2.2 Calculation of Blade Camber. 
+The blade shape is cal-
+culated using the condition that the blade must be aligned with 
+the local velocity vector. This can be expressed as 
+W w-Va = 0 
+(15) 
+by noting again that V a is a vector normal to the blade camber 
+surface. Expanding equation (15), we arrive at 
+"zbl 
+df 
+dz 
+df 
+' dr 
+Wt Obi 
+r 
+(16) 
+where / is the wrap angle and the blade relative tangential 
+velocity, WeM, is defined as equal to 
+Webl=Ve + vgbl-wr 
+(17) 
+Here w is the rotational speed of the blade row and vm is the 
+value of the periodic tangential velocity at the blade (difference 
+between the tangential velocity at the blade and the mean 
+tangential velocity Ve specified as input). 
+The blade boundary condition (as equation (16) will be called 
+from now on) is a first-order partial differential equation with 
+characteristic lines coincident with the meridional projection 
+of the blade streamlines. In order to integrate this differential 
+equation, some initial data (values off) must be specified along 
+a line roughly perpendicular to these characteristic lines and 
+extending from hub to shroud. These initial data on/will be 
+called the stacking condition of the blade. In our method this 
+stacking condition is implemented by giving as input the values 
+of blade wrap angle/along a quasi-orthogonal, for example, 
+at the leading edge. After the stacking condition is specified, 
+we can integrate equation (16), since all the velocities that 
+appear in it are known from the previous iteration by using 
+the equations described in the last subsection. 
+2.3 Numerical Procedure. 
+The design method described 
+here requires the solution of partial differential equations like 
+(9), (10), (11), and (16) on the meridional section of the ma-
+chine. For a radial turbomachine, the meridional section has 
+a complicated geometry with curved endwalls. For this reason, 
+it was decided to do a transformation of coordinates from (/•, 
+z) to a body-fitted curvilinear coordinate system (£, r\). A 
+discussion of this technique and some examples of its practical 
+application to the solution of partial differential equations can 
+be found from Thompson et al. (1977). Ideally, this coordinate 
+system should be easy to generate and require little compu-
+tational time. For this reason it was decided to use an algebraic 
+transformation with the points equally distributed along quasi-
+orthogonals, extending from hub to shroud (see Borges, 1986). 
+Since the transformation is always the same for all the partial 
+differential equations to be solved, it is only necessary to cal-
+culate it once, at the very beginning of the process. It is rec-
+ognized that the use of an algebraic transformation of 
+coordinates may lead to a grid that is nonorthogonal in the 
+physical plane (see Fig. 1), but this fact is taken into account 
+when doing the transformation. 
+The equations obtained from (9), (10), and (11) after the 
+transformation (see appendix) are solved using finite difference 
+techniques. Second-order accurate, central difference formulae 
+and a nine-point numerical molecule are used throughout. In 
+our program this was implemented in conjunction with a mul-
+tigrid technique in order to accelerate the convergence rate of 
+the solution. A good description of multigrid methods can be 
+found in Brandt (1977), the relaxation subroutines used in our 
+program being a slightly modified version of the ones presented 
+there. 
+The multigrid method discretizes the problem on several 
+grids, which become increasingly coarser as one moves from 
+one grid level to the next. The desired solution is the one 
+obtained in the finer mesh, because the truncation errors are 
+smaller at this level. The coarser meshes are used to accelerate 
+the convergence of the solution by efficiently eliminating the 
+low-frequency (long-wavelength) errors in the solution. As the 
+solution on the coarser grids requires much less work than in 
+the finest grid, the attenuation of low-frequency errors is done 
+very cheaply. The highest frequency errors are also liquidated 
+inexpensively because their wavelength is of the same order as 
+the mesh size and therefore the information about changes 
+only has to travel a few mesh nodes. 
+The blade boundary condition (16) (see appendix for the 
+form it takes in the transformed domain) will also be solved 
+using finite-difference techniques. However, since it is a first-
+order differential equation, it must be solved using a different 
+numerical scheme that respects the direction of the character-
+istic lines. For this reason it was decided to solve the blade 
+boundary condition using an Euler's modified method (see 
+Roache, 1982). This is an implicit numerical scheme that has 
+a truncation error of second order in A£ and Ai/ and is con-
+sistent and stable. In order to start this method the values of 
+wrap angle/must be known along an initial quasi-orthogonal. 
+This information is provided by the stacking condition. 
+Journal of Turbomachinery 
+JULY 1990, Vol. 112/349 
+Downloaded From: http://turbomachinery.asmedigitalcollection.asme.org/ on 05/06/2014 Terms of Use: http://asme.org/terms
+
+===== S5 =====
+The calculations must be done iteratively since the vorticity 
+depends on the blade shape, which is not known at the start. 
+So, after the input of the initial data and generation of the 
+body-fitted curvilinear coordinate system, a first estimate for 
+the blade shape/is obtained, assuming that the blade velocity 
+is equal to the value one would have if the velocity profile was 
+uniform along a quasi-orthogonal. Then, an iterative loop is 
+entered, where the blade velocity is calculated (this step requires 
+the solution of equations (9), (10) and (11)), followed by the 
+calculation of the blade shape/(this step requires the solution 
+of equation (16)). After convergence is achieved, the blade 
+shape is output. For further information on the numerical 
+procedure see Borges (1986). 
+3 Results 
+The inverse method just presented is fully three-dimensional. 
+Therefore, the most appropriate way of really testing it is by 
+using it to design a blade row with significant three-dimensional 
+effects. For this reason, it was decided to apply this method 
+to the design of a low-speed rotor (with 17 blades) of a radial-
+inflow turbine. We considered a low-speed rotor because the 
+developed indirect method only applies to incompressible flow, 
+as yet. 
+For the application of the procedure, a grid consisting of 
+145 quasi-orthogonals and 49 quasi-streamlines was fitted to 
+the meridional section of the radial-inflow turbine, the ge-
+ometry of this meridional section being treated as an input to 
+the program. Every other line of the grid used is shown in Fig. 
+1. The leading and trailing edges of the blade row are also 
+indicated in the figure, in order to demonstrate that, in the 
+solution to be described, a region upstream and downstream 
+of the blade row was considered, there being 81 quasi-or-
+thogonals inside the blade region. In the Fourier expansion 
+for the velocity, 15 harmonics were considered, each harmonic 
+having one sine and one cosine component. 
+The other fundamental input for the present inverse method 
+is a mean-swirl distribution, specified throughout the entire 
+meridional projection of the blade row. In the following we 
+will explain, in detail, how this input was chosen, because this 
+is one of the first instances of the use of such design specifi-
+cation. 
+The necessary values of rVe along the leading and trailing 
+edges are determined during the preliminary one-dimensional 
+design stage through a consideration of the amount of energy 
+per unit mass of fluid that is to be exchanged in the blade row 
+as a whole. These values must be taken as constant along the 
+leading and trailing edges, since this gives a blade that produces 
+constant work along the span and this has the advantage of 
+not introducing trailing vorticity into the exit flow. In the 
+present example, the value of rVg was considered equal to rVe 
+= 0.882<j)/fip at inlet, and at exit, a zero value of swirl was 
+imposed. At the trailing edge the derivative of rVe along the 
+quasi-streamlines was taken as equal to zero (drVe/dt, = 0) be-
+cause that was necessary in order to satisfy the Kutta-Jou-
+kowski condition. At the leading edge a similar restraint was 
+imposed on the derivative of rVe for the reasons discussed 
+above. 
+Now the problem of choosing an rVj distribution reduces 
+to the fitting of a smooth variation of rVg between these initial 
+and final values of rVg and its derivatives. There are mainly 
+two types of arguments that must be considered during this 
+task. One concerns the evolution of the loading throughout 
+the machine, and the other is related to the amount of twist 
+of the blades, which must be kept within reasonable limits for 
+manufacturing and stress reasons. _ 
+According to equation (13), the blade loading (difference in 
+pressure between suction and pressure surfaces) is proportional 
+to the product of the modulus cf the relative velocity and the 
+value of the derivative of rV% along the meridional projection 
+of the blade streamline, or 
+where s is distance along the meridional projection of the blade 
+streamline. This means that the pressure loading is essentially 
+determined by the absolute value of IWwi and drVe/ds. The 
+first term should vary smoothly from inlet to outlet in a ma-
+chine well designed. So, the variation in IWWI is not going to 
+affect the overall evolution of the pressure loading signifi-
+cantly. Therefore, we can conclude that the pressure loading 
+will roughly follow the value of the derivative of rV0 along the 
+streamlines. In addition, in a well-designed machine, the di-
+rection of the streamlines should be approximately the same 
+as the direction of the quasi-streamlines. This implies that in 
+the above argument, it is reasonable to substitute the derivative 
+of rVe along the streamlines by the value of the derivative 
+along the quasi-streamline (drVg/d£), and say that the evolution 
+of the pressure loading will follow roughly the shape of the 
+derivative of r Vg along the quasi-streamlines. This fact provides 
+us with some control over the pressure loading on the blade 
+surfaces since the derivative of rVg along the quasi-streamlines 
+can be evaluated from the input and, so, is known from the 
+start. For example, if it is desired to design a blade with a big 
+loading near the leading edge, then the derivatives of the rVe 
+distribution along the quasi-streamlines should have large val-
+ues near the leading edge. 
+Since the most heavily loaded streamsurface in the rotor of 
+a radial-inflow turbine is the shroud, the behavior of the de-
+rivatives of rVe should be watched with special care there, 
+specifying an rVe distribution with a smooth first derivative. 
+In addition to providing some control over the pressure 
+distribution on the blade surfaces, the specification of rVe also 
+gives some control over the amount of blade twist. That is 
+important, since for stress considerations and for ease of man-
+ufacture it is convenient to avoid a highly twisted blade; see, 
+e.g., Jansen and Kirschner (1974). To see how this control 
+comes about, let us take a fresh look at equation (16). This 
+equation implies that the variation in wrap angle along a 
+streamline is proportional to the integral of the blade tangential 
+relative velocity divided by r and the meridional blade velocity, 
+or (Ve + vnl—wr)/(rVmbl) (see equation (17)). We do not have 
+any control over the periodic blade tangential velocity vm since 
+it is a result of the calculations. However, it should be rec-
+ognized that this term is an order of magnitude smaller than 
+the other two components on the right-hand side of (17), in 
+regions where the flow is well guided. In fact, if the velocity 
+profile in the tangential direction presented a linear variation 
+between the suction and the pressure surfaces, the value of!%, 
+would be zero and the blade tangential relative velocity would 
+be coincident with the mean tangential relative velocity. Since 
+for a radial-inflow turbine the flow can be considered as well 
+guided for most of the flow path, it follows that the term veb/ 
+can safely be neglected in this argument. Thus, it can be con-
+cluded that the variation in wrap angle along a streamline is 
+approximately proportional to the integral of the mean tan-
+gential relative velocity. In other words, if it is desired to avoid 
+large variations in wrap angle, it is necessary to keep the value 
+of We as low as possible by imposing an rVe distribution ob-
+tained considering a value for Ve that follows closely the local 
+value of the blade speed wr. The fact that in the above integral 
+the radius r and the meridional blade velocity appear in the 
+denominator, means that it is more important to keep the mean 
+tangential relative velocity, We, small where the radius and the 
+meridional blade velocity are small. So, from the point of view 
+of highly twisted blades, the most critical streamsurface is the 
+hub, not only because there the radius and meridional blade 
+velocity take the lowest values, but also because the meridional 
+flow path is usually much longer along the hub than anywhere 
+else in the machine. For this reason it is advisable to specify 
+350/Vol. 112, JULY 1990 
+Transactions of the ASME 
+Downloaded From: http://turbomachinery.asmedigitalcollection.asme.org/ on 05/06/2014 Terms of Use: http://asme.org/terms
+
+===== S6 =====
+O. 
+20. 
+40. 
+60. 
+80. 
+Percent Meridional 
+Distance 
+Fig. 2 
+Input mean swirl distribution at hub and shroud 
+O. 
+20. 
+40. 
+60. 
+SO. 
+100. 
+Percent Meridional 
+Distance 
+Fig. 3 
+Mean tangential velocity and blade speed at hub 
+20. 
+40. 
+60. 
+80. 
+100. 
+Percent Meridional 
+Distance 
+Fig. 4 
+Mean tangential velocity and blade speed at shroud 
+at hub an rV$ distribution that gives a mean tangential absolute 
+velocity, Vs, similar to the local value of wr. 
+The final distribution of rV$ chosen for a particular design 
+is in general a tradeoff between these two conflicting require-
+ments. As already mentioned, at the shroud, preference should 
+be given to the pressure distribution on the blade surfaces, and 
+at the hub, the principal objective should be to avoid a large 
+variation of wrap angle. Usually this compromise results in a 
+blade that is heavily loaded at the hub inlet, while at the shroud 
+most of the load is concentrated near the trailing edge. 
+Radiu 
+1 .0 
+0.9 
+0.8 
+0.7 
+0.6 
+"0.5 
+0.4 
+0.3 
+0.2 
+0.1 
+0.0 
+-
+: 
+-
+-
+~ — o . e-__ 
+\ 
+' 
+•—0.5 
+• — : 
+Y 
+: 
+o.*——' 
+• \ 
+0 . 3 -
+' ' ' 
+1 
+I 1 I ' 
+' 
+' 
+I ' 
+' 
+' I 
+^y^ 
+1 1 1 
+y/iiw 
+y) 
+0.0 
+1 1 . 
+1 1 1 ' 1 1 1 1 1 
+Fig. 5 
+(liptftip)) 
+- 0 . 1 
+0.0 
+0.1 
+0.2 
+0.3 
+0.4 
+0.5 
+0.6 
+0.7 
+Axial Distance 
+Contours of the input mean swirl distribution (defined as rV,l 
+to 
+l> 
+to 
+O. 
+20. 
+40. 
+60. 
+80. 
+100. 
+Percent Meridional 
+Distance 
+Fig. 6 
+Derivatives of the input mean swirl distribution 
+The present application is no exception to this. In Fig. 2, 
+the chosen rVe distribution on hub and shroud is plotted as a 
+function of percent meridional distance (here and in the fol-
+lowing, flow properties will be nondimensionalized using the 
+tip radius and tip blade speed, unless otherwise stated). Figure 
+3 is a graph of the specified value of Ve at hub compared with 
+the local blade speed cor. This figure shows that at the hub it 
+was necessary to impose a value of Ve that followed closely 
+the curve of ojr in order to avoid a highly twisted blade. The 
+same does not apply to the shroud, as the next plot, Fig. 4, 
+clearly demonstrates. The next figure, Fig. 5, shows contours 
+of the rVg distribution used, and, as can be seen, the imposed 
+variation is smooth everywhere. Finally in Fig. 6 the values of 
+the derivatives of the swirl distribution in the direction of the 
+quasi-streamlines are presented. Notice the smooth and mon-
+otonic variation of the derivative of rVg at shroud. At the hub, 
+that variation is not monotonic and is less smooth because at 
+the hub the rVe distribution was chosen with the main objective 
+of keeping the variation of wrap angle as low as possible. 
+The program developed was run using these input data, and 
+the blade shape was obtained as output. Figure 7 is a plot of 
+the contours of wrap angle/, on the meridional section of the 
+Journal of Turbomachinery 
+JULY 1990, Vol. 112/351 
+Downloaded From: http://turbomachinery.asmedigitalcollection.asme.org/ on 05/06/2014 Terms of Use: http://asme.org/terms
+
+===== S7 =====
+0.9 ^ 
+0 . 8 
+-o 
+0.5 
+o 
+0.4 
+0.3 
+0.2 
+0 . 0 
+1 .0 
+T~ 
+T~ 
+T 
+T~ 
+-0.1 0.0 0.1 
+0 . 5 
+1 I ' ^ " I - 1 
+0 . 2 
+0 . 3 
+0 . 4 
+Axial Distance 
+Fig. 7 
+Contours of wrap angle, f(\n rad) 
+r-T-pr-T-r-i 
+0.6 
+0.7 
+0.7 -
+xi 
+0.5 
+o 
+0.4 
+0 . 3 
+0 . 2 
+0 . 0 
+-0.1 
+0.0 
+0.1 
+-T-r-r-r 
+0.2 
+T~ 
+0.5 
+0.6 
+0.7 
+1-1 i ' ' ' r 
+0.3 
+0.4 
+Axial Distance 
+Fig. 9 
+Contours of pressure coefficient Cp on suction surface 
+o o 
+0. 
+20. 
+40. 
+60. 
+80. 
+P e r c e n t Meridional 
+D i s t a n c e 
+Fig. 8 
+Pressure distribution on hub and shroud 
+turbine. From it, it is possible to conclude that the maximum 
+variation of wrap angle is not excessive and is less than two 
+blade pitches. Notice that the resulting blade shape has double 
+curvature and so, it would be very difficult, if not impossible, 
+for a designer to guess such a blade shape. Therefore it is 
+unlikely that this design could ever be reached by an approach 
+of the sort of "cut and try." This fact illustrates one of the 
+advantages of the present indirect technique. 
+The output of the program also includes the pressure dis-
+tribution on the blade surfaces, which is presented in the next 
+plot, Fig. 8. The definition of the pressure coefficient used in 
+this plot is 
+CP = 
+w 
+1 
+(19) 
+where Wlef was taken as the relative velocity at the intersection 
+of the leading edge with hub (for the present case WIe[ = 
+0.278a>rtip). 
+The pressure distribution, shown in Fig. 8, has a reasonable 
+shape throughout, except at the shroud, where it presents a 
+dip in the region near the trailing edge. This dip is caused by 
+a change of radius of curvature of the shroud profile in the 
+meridional plane (this point corresponds to the intersection of 
+a circular arc and a straight line in the meridional section of 
+the turbine). As this dip is connected with the meridional shape 
+of the turbine, it would be difficult to specify an rVg distri-
+bution that would avoid it. Therefore, this pressure distribution 
+and the associated mean swirl distribution were accepted. The 
+next plot, Fig. 9, gives the contours of pressure coefficient, 
+Cp, on the suction surface of the blade. As can be seen, the 
+pressure is smooth on the main part of the blade, there being 
+a rapid variation near the trailing edge that is due to the nec-
+essary rapid unloading existent there. 
+It is illuminating to compare the plot of the pressure dis-
+tribution, Fig. 8, with Fig. 6, giving the derivatives of rVe. It 
+is seen that the trends of both the blade loading (difference in 
+pressure between suction and pressure surface) and the curves 
+of the rVe derivatives are the same, which bears out the com-
+ments made previously. In fact, notice that the regions where 
+the rVg derivatives are larger (in modulus) correspond to re-
+gions in the Cp plot with large values for the pressure loading 
+(at the hub the pressure loading and the rVe derivative are 
+larger near the leading edge, while at shroud the opposite 
+happens). 
+It should be stressed once more that it is not pretended that 
+the present design has an ideal pressure distribution. In fact, 
+the pressure distribution could be improved by a convenient 
+alteration of the meridional section and the rVe distribution. 
+This route was not pursued further since the meridional section 
+of the turbine was fixed (it was intended to compare this design 
+with an existing machine). Nevertheless, it is recognized that 
+this particular point needs a lot more research work and that 
+the definition of the best rVe distribution for a given meridional 
+section is a desirable extension of the present work. 
+Another desirable extension of the present work is the in-
+clusion of thickness in the present design program. Neverthe-
+less, it is possible to estimate some of the consequences of the 
+introduction of thickness, namely the effects of blockage in-
+troduced into the flow field. This added blockage will increase 
+the blade meridional velocity and consequently, the total ve-
+locity. This fact implies that the pressure coefficient will take 
+higher values than those indicated in Figs. 8 and 9, the dif-
+352/Vol. 112, JULY 1990 
+Transactions of the ASME 
+Downloaded From: http://turbomachinery.asmedigitalcollection.asme.org/ on 05/06/2014 Terms of Use: http://asme.org/terms
+
+===== S8 =====
+ference being bigger where the relative blade blockage is higher, 
+which occurs in the last half of the flowpath near the hub. 
+Therefore, the change in the pressure coefficient at the shroud 
+will be small, and at the hub, the biggest difference will be a 
+reduction in the steepness of the adverse pressure gradient 
+existing there (see Fig. 8). In what concerns the blade shape, 
+the effect of blockage will be a reduction in the total amount 
+of wrap angle variation. This is so because the blade meridional 
+velocity will be increased, thus reducing the value of the integral 
+that gives the variation of wrap angle (see the above discussion 
+on the control over blade twist). This effect is more marked 
+near the hub, which is the most critical streamsurface from 
+the point of view of highly twisted blades. So, it can be con-
+cluded that the effect of blockage will ease the difficulties 
+linked with the total amount of blade twist. 
+4 
+Conclusions 
+The present study was motivated by the need for a three-
+dimensional inverse method. As shown, this is a virtually unex-
+plored field at the present, in spite of the fact that a three-
+dimensional indirect method is an essential tool for the design 
+of blade rows with significant three-dimensional effects such 
+as rotors for radial turbomachinery. 
+One such possible three-dimensional inverse method has been 
+successfully developed and is described here. This inverse 
+method was applied to the design of a radial-inflow turbine 
+rotor with the intention of testing the program with a difficult 
+test case and so assessing its usefulness. As far as the author 
+is aware, this is one of the first examples of the design of a 
+rotor for a radial-inflow turbine using a fully three-dimensional 
+inverse method. 
+The present indirect method uses as design specification an 
+imposition of mean swirl (rVe) given throughout the meridional 
+section of the turbomachine, and some advice on how to choose 
+this specification was included here. It was shown that the 
+pressure loading on the blades is directly connected to the 
+derivatives of the imposed rVe. On the other hand, the integral 
+of the difference between the specified value of Ve and the 
+local blade speed (i.e., the mean relative tangential velocity) 
+is closely linked with the amount of blade twist, a fact that 
+provides us with some control over the variation of wrap angle. 
+This advice was put into practice in the example described 
+here. It was demonstrated that it is possible to obtain a final 
+design with a reasonable pressure distribution on the blade 
+surfaces while keeping the total amount of blade twist within 
+acceptable limits. 
+Based on the work done, we strongly advise the use of three-
+dimensional inverse programs to assist in the design of tur-
+bomachines with significant three-dimensional effects. 
+Acknowledgments 
+This work was supervised by Professor Sir W. R. Hawthorne 
+and done while the author was at the Whittle Laboratory. The 
+help of the staff of this laboratory is gratefully acknowledged. 
+The author is also grateful to Holset Engineering Co. Ltd 
+(England), Churchill College (Cambridge, England), and Junta 
+Nacional de Investigacao Cientifica e Tecnologica—INVO-
+TAN (Portugal) for the financial support they gave to this 
+project. 
+References 
+Borges, J. E., 1986, "Three-Dimensional Design of Turbomachinery," Ph.D. 
+Thesis, Cambridge University, Cambridge, U.K. 
+Brandt, A., 1977, "Multi-Level Adaptive Solutions to Boundary-Value Prob-
+lems," Mathematics of Computation, Vol. 31, No. 138, pp. 333-390. 
+Dang, T. Q., and McCune, J. E., 1984a, "A Three-Dimensional Blade Design 
+Method in Rotational Flow,"Proceedings, International Conference on Inverse 
+Design Concepts in Engineering Sciences (ICIDES), 
+G. S. Dulikravich, ed., 
+University of Texas, Austin, TX. 
+Dang, T. Q., and McCune, J. E., 1984b, "Design Methods for Highly-Loaded 
+Blades With Blockage in Cascade," Proceedings, ASME Conference 
+Compu-
+tation of Internal Flows: Methods and Applications, 
+P. M. Sockel and K. N. 
+Ghia, eds., pp. 129-136. 
+Garabedian, P., and Korn, D., 1976, "A Systematic Method for Computer 
+Design of Supercritical Airfoils in Cascade," Comm. Pure Appl. Math., Vol. 
+29, pp. 369-382. 
+Jansen, W., and Kirschner, A. M., 1974, "Impeller Blade Design Method for 
+Centrifugal Compressors," NASA SP 304, Pt. 2, pp. 537-563. 
+Jennions, I. K., and Stow, P., 1984, "A Quasi-Three-Dimensional Turbo-
+machinery Blade Design System: Part I—Throughflow Analysis; Part II—Com-
+puterized System," ASME Journal of Engineering for Gas Turbines and Power, 
+Vol. 107, No. 2,.pp. 301-3.16. 
+Lewis, R. I., 1982, "A Method for Inverse Aerofoil and Cascade Design by 
+Surface Vorticity," ASME Paper No. 82-GT-154. 
+Lighthill, M. J., 1945, "A Mathematical Method of Cascade Design," ARC 
+Rep. & Mem. 2104. 
+Meauze, G., and Lesain, A., 1984, "Use of an Inverse Method for the Design 
+of High Efficiency Compressor and Turbine Blades With Large Change in 
+Radius," ASME Paper No. 84-GT-167. 
+Novak, R. A., and Haymann-Haber, G., 1983, "A Mixed-Flow Cascade 
+Passage Design Procedure Based on a Power Series Expansion," ASME Journal 
+of Engineering for Power, Vol. 105, pp. 231-242. 
+Roache, P. J., 1982, Computational Fluid Dynamics, Hermosa Publishers, 
+Albuquerque, NM, pp. 84-85. 
+Schmidt, E., 1980, "Computation of Supercritical Compressor and Turbine 
+Cascades With a Design Method for Transonic Flows," ASME Journal of 
+Engineering for Power, Vol. 102, No.l, pp. 68-74. 
+Sobieczky, H., and Dulikravich, D. S., 1982, "A Computational Design 
+Method for Transonic Turbomachinery Cascades,'' ASME Paper No. 82-GT-
+117. 
+Tan, C. S., Hawthorne, W. R., McCune, J. E., and Wang, C , 1984, "Theory 
+of Blade Design for Large Deflections: Part II—Annular Cascades," ASME 
+Journal of Engineering for Gas Turbines and Power, Vol. 106, No. 2, pp. 354-
+365. 
+Thompson, J. F., Thames, F. C , and Mastin, C. W., 1977, "Boundary-
+Fitted Coordinate Systems for Numerical Solution of Partial Differential Equa-
+tions on Fields Containing Any Number of Arbitrary Two-Dimensional Bodies," 
+NASA CR 2729. 
+Wang, Z., 1985,''Inverse Design Calculations for Transonic Cascades,'' ASME 
+Paper No. 85-GT-6. 
+Weber, H. G., and Mulloy, J., 1983, Private Communication, Cummins 
+Engine Co. 
+Wright, L. C , and Novak, R. A., 1960, "Aerodynamic Design and Devel-
+opment of the General Electric CJ805-23 Aft Fan Component," ASME Paper 
+No. 60-WA-270. 
+Zhao, X.-L., Sun, C.-L., and Wu,C.-H., 1985, "A Simple Method for Solving 
+Three-Dimensional Inverse Problems of Turbomachine Flow and the Annular 
+Constraint Condition," ASME Journal of Engineering for Gas Turbines and 
+Power,Vo\. 107, pp. 293-300. 
+A P P E N D I X 
+The generation of the numerical grid gives us a relation of 
+the form 
+(20) 
+/• = /•(£, r,) 
+where (r, z) are the coordinates in the physical domain and (£, 
+rj) are the coordinates in the numerical plane. Then, in this 
+numerical plane, equation (10) takes the form 
+8*k-2/3*!„ + 7*;, + *f ZrPy - /yPx 
+Jzn 
+J 
+r 
+" 
+/ 
+r 
+JkB 
+= - [ V 2 / % 2sm(kBf) 
+kB 
++ [Va'VrVe]2cos(kBf) 
+(21) 
+and equation (11) transforms into 
+ZrPy - r,px _ Jz^ 
+J 
+r 
++ t>i r^Dx-z^Dy 
+Jz^ 
+J 
+r 
+JkB 
+, - 
+2cos(kBf) 
+• [ v V n ] 
+•^J-L 
++ [Va- vrVe]2sm{kBf) 
+(22) 
+Journal of Turbomachinery 
+JULY 1990, Vol. 112/353 
+Downloaded From: http://turbomachinery.asmedigitalcollection.asme.org/ on 05/06/2014 Terms of Use: http://asme.org/terms
+
+===== S9 =====
+with the transformation parameters used in these equations 
+defined as 
+J = z$rn - zvrs 
+5 = z\ + t\ 
+0 =ZtZv + r(rv 
+(23) 
+7 =z\ + r\ 
+Dx = Sz^-2l3z^ 
++ yzni, 
+Dy = drii-2firitl 
++ yrvv 
+and where a subscript denotes differentiation with respect to 
+that variable. 
+The mean flow can be solved using the potential or the 
+streamfunction concept, both approaches being equivalent. 
+Although in the main text the equation for the potential was 
+presented (equation (9)), in the program preference was given 
+to the equation using the streamfunction concept (see Borges, 
+1986). So, in the transformed plane, the equation to be solved 
+for the mean flow is 
+The blade boundary condition (equation (16)), used to up-
+date the blade shape /, is transformed into 
+[ ^ + vibMi + Wn + vvb] / , = 7 
+rVe 
+Vgb, 
+—5- H 
+. 0) 
+r 
+r 
+(25) 
+with K{, K,, U{W,D,w,and vebi calculated with the help of the 
+following formulae: 
+Vt -
+K = 
+N 
+r 
+r 
+N 
+8Vt 
+-2/3¥{„ + 7¥,„, + ¥, 
+J 
+r 
++ % 
+r^Dx-ZjDy 
+Jz% 
+J 
+~ ~7 
+(26) 
+(27) 
+(28) 
+(29) 
+N 
+, _ 
+N 
+, R 
+= L — ^os(kBf) 
++ J^— 
+*Jsin(*B/) 
+(30) 
+%»=XJ I5*?-/3*?] cos(*fl/) + £ 
+[6*|-i3$s,] sin(W) 
+k=\ 
+*=1 
+" , w = E [**S-0*?] cos(*fl/) + E 
+[8**,-0*f] sin(fc£r/) 
+few 
+= -ry[/-f(rK,),-/,(rK,)t] 
+(24) 
+Note that in equations (28) and (29) we omitted the subscript 
+k from $ for clarity's sake. 
+354 /Vol. 112, JULY 1990 
+Transactions of the ASME 
+Downloaded From: http://turbomachinery.asmedigitalcollection.asme.org/ on 05/06/2014 Terms of Use: http://asme.org/terms

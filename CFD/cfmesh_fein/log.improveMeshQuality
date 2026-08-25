@@ -1,0 +1,225 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2406                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _1653fa08-20260127 OPENFOAM=2406 patch=260127 version=2406
+Arch   : "LSB;label=32;scalar=64"
+Exec   : improveMeshQuality
+Date   : Aug 15 2026
+Time   : 23:07:33
+Host   : DESKTOP-O6E3ITD
+PID    : 74793
+I/O    : uncollated
+Case   : /mnt/c/Users/Mr.X/Documents/GitHub/Scholz_Czibere/CFD/cfmesh_fein
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Default number of loops is 10
+Default number of iterations is 50
+Default number of surface iterations is 2
+Using default quality threshold 0.1
+No constraints applied on the smoothing procedure
+Resizing points!
+Starting creating cells
+Found 154682 boundary faces 
+Found 8 corners at the surface of the volume mesh
+Found 3384 edge points at the surface of the volume mesh
+Starting smoothing the mesh
+Starting untangling the mesh
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 13934 faces pointing the wrong way!
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceFlatness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 3004
+    971 faces with severe warpage(flatness < 0.8) found.
+
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkCellPartTetrahedra(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 1582
+    15843 zero or negative part tetrahedra detected.
+Iteration 0. Number of bad faces is 15986
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 2340 faces pointing the wrong way!
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceFlatness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 3004
+    1411 faces with severe warpage(flatness < 0.8) found.
+
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkCellPartTetrahedra(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 1582
+    3608 zero or negative part tetrahedra detected.
+Iteration 1. Number of bad faces is 4359
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 351 faces pointing the wrong way!
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceFlatness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 3004
+    417 faces with severe warpage(flatness < 0.8) found.
+
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkCellPartTetrahedra(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 1582
+    898 zero or negative part tetrahedra detected.
+Iteration 2. Number of bad faces is 1063
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFacePyramids(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2103
+    Error in face pyramids: 10 faces pointing the wrong way!
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceFlatness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 3004
+    44 faces with severe warpage(flatness < 0.8) found.
+
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkCellPartTetrahedra(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 1582
+    66 zero or negative part tetrahedra detected.
+Iteration 3. Number of bad faces is 93
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceFlatness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 3004
+    7 faces with severe warpage(flatness < 0.8) found.
+
+Iteration 4. Number of bad faces is 7
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceFlatness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 3004
+    7 faces with severe warpage(flatness < 0.8) found.
+
+Iteration 5. Number of bad faces is 7
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceFlatness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 3004
+    7 faces with severe warpage(flatness < 0.8) found.
+
+Iteration 6. Number of bad faces is 7
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceFlatness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 3004
+    7 faces with severe warpage(flatness < 0.8) found.
+
+Iteration 7. Number of bad faces is 7
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceFlatness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 3004
+    7 faces with severe warpage(flatness < 0.8) found.
+
+Iteration 8. Number of bad faces is 7
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceFlatness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 3004
+    7 faces with severe warpage(flatness < 0.8) found.
+
+Iteration 9. Number of bad faces is 7
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceFlatness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 3004
+    7 faces with severe warpage(flatness < 0.8) found.
+
+Iteration 1. Number of bad faces is 7
+Iteration 2. Number of bad faces is 0
+Finished untangling the mesh
+Finished smoothing the mesh
+Worst non - orthogonality 87.625302 selecting faces with non - orthogonality greater than 82.108882
+Maximum skewness in the mesh is 1.628231 selecting faces with skewness greater than 1.4654079
+Selected 222 out of 2987253 faces
+Iteration 0. Number of worst quality faces is 222
+Worst non - orthogonality 86.204105 selecting faces with non - orthogonality greater than 80.817356
+Maximum skewness in the mesh is 1.257711 selecting faces with skewness greater than 1.1319399
+Selected 100 out of 2987253 faces
+Iteration 1. Number of worst quality faces is 100
+Worst non - orthogonality 85.582089 selecting faces with non - orthogonality greater than 80.251271
+Maximum skewness in the mesh is 1.3017626 selecting faces with skewness greater than 1.1715864
+Selected 112 out of 2987253 faces
+Iteration 2. Number of worst quality faces is 112
+Worst non - orthogonality 85.437119 selecting faces with non - orthogonality greater than 80.119267
+Maximum skewness in the mesh is 1.3142816 selecting faces with skewness greater than 1.1828534
+Selected 96 out of 2987253 faces
+Iteration 3. Number of worst quality faces is 96
+Worst non - orthogonality 85.414922 selecting faces with non - orthogonality greater than 80.099053
+Maximum skewness in the mesh is 1.3167743 selecting faces with skewness greater than 1.1850968
+Selected 86 out of 2987253 faces
+Iteration 4. Number of worst quality faces is 86
+Worst non - orthogonality 85.413434 selecting faces with non - orthogonality greater than 80.097697
+Maximum skewness in the mesh is 1.3173167 selecting faces with skewness greater than 1.185585
+Selected 87 out of 2987253 faces
+Iteration 5. Number of worst quality faces is 87
+Worst non - orthogonality 85.41311 selecting faces with non - orthogonality greater than 80.097403
+Maximum skewness in the mesh is 1.3174433 selecting faces with skewness greater than 1.185699
+Selected 89 out of 2987253 faces
+Iteration 6. Number of worst quality faces is 89
+Worst non - orthogonality 85.41301 selecting faces with non - orthogonality greater than 80.097311
+Maximum skewness in the mesh is 1.3174729 selecting faces with skewness greater than 1.1857256
+Selected 89 out of 2987253 faces
+Iteration 7. Number of worst quality faces is 89
+Worst non - orthogonality 85.41297 selecting faces with non - orthogonality greater than 80.097275
+Maximum skewness in the mesh is 1.3174802 selecting faces with skewness greater than 1.1857322
+Selected 88 out of 2987253 faces
+Iteration 8. Number of worst quality faces is 88
+Worst non - orthogonality 85.412953 selecting faces with non - orthogonality greater than 80.097259
+Maximum skewness in the mesh is 1.317482 selecting faces with skewness greater than 1.1857338
+Selected 84 out of 2987253 faces
+Iteration 9. Number of worst quality faces is 84
+Starting untangling the mesh
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceFlatness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 3004
+    9 faces with severe warpage(flatness < 0.8) found.
+
+Iteration 0. Number of bad faces is 9
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceFlatness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 3004
+    9 faces with severe warpage(flatness < 0.8) found.
+
+Iteration 1. Number of bad faces is 9
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceFlatness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 3004
+    9 faces with severe warpage(flatness < 0.8) found.
+
+Iteration 2. Number of bad faces is 9
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceFlatness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 3004
+    9 faces with severe warpage(flatness < 0.8) found.
+
+Iteration 3. Number of bad faces is 9
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceFlatness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 3004
+    9 faces with severe warpage(flatness < 0.8) found.
+
+Iteration 4. Number of bad faces is 9
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceFlatness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 3004
+    9 faces with severe warpage(flatness < 0.8) found.
+
+Iteration 5. Number of bad faces is 9
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceFlatness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 3004
+    9 faces with severe warpage(flatness < 0.8) found.
+
+Iteration 1. Number of bad faces is 9
+Iteration 2. Number of bad faces is 0
+Finished untangling the mesh
+Writing mesh
+End
+

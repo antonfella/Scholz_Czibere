@@ -1,0 +1,16 @@
+{
+  "spannwinkel_grad": 56.0,
+  "version": "Vorlage-basiert",
+  "kennzahlen": {
+    "Durchlaeufe": 22.0,
+    "konvergiert": 1.0,
+    "Versperrung min": 0.7371684829885908,
+    "Moment (Druck) [Nm]": 27484.65503689766,
+    "Moment (Drall) [Nm]": 27567.734442285997,
+    "Abweichung [%]": 0.3013646462761242,
+    "Leistung [kW]": 433.03296,
+    "max |dp| [kPa]": 28.663942961699973,
+    "Austrittsdrall max": 2.6645352591003757e-15,
+    "n_q": 183.71173070873834
+  }
+}

@@ -1,0 +1,186 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| MHN-1680, ein Schaufelkanal, 60-Grad-Sektor.                                |
+|                                                                             |
+| Zellziel 500 000 ... 750 000. Der teuerste Posten sind NICHT die Volumen-    |
+| zellen, sondern die Grenzschichtlagen: Oberflaechenzellen x nLayers. Mit     |
+| 7 mm Zellen auf der Schaufel (Level 1) und 8 Lagen sind das rund 130 000     |
+| Zellen -- bei 3,5 mm (Level 2 flaechendeckend) waeren es 500 000 allein      |
+| dort. Deshalb Level (1 2): Level 2 nur, wo die Kruemmung es verlangt, also   |
+| an Vorder- und Hinterkante.                                                  |
+|                                                                             |
+| WANDFUNKTIONEN: erste Lage 0,25 mm -> y+ 37...63. 8 Lagen mit 1,2 erreichen  |
+| 4,1 mm; der Rest der 12-mm-Grenzschicht wird von den Kernzellen aufgeloest.  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      snappyHexMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+castellatedMesh true;
+snap            true;
+addLayers       true;
+
+geometry
+{
+    blade  { type triSurfaceMesh; file "blade.stl"; }
+    hub    { type triSurfaceMesh; file "hub.stl"; }
+    shroud { type triSurfaceMesh; file "shroud.stl"; }
+    inlet  { type triSurfaceMesh; file "inlet.stl"; }
+    outlet { type triSurfaceMesh; file "outlet.stl"; }
+    per1   { type triSurfaceMesh; file "per1.stl"; }
+    per2   { type triSurfaceMesh; file "per2.stl"; }
+}
+
+castellatedMeshControls
+{
+    maxLocalCells       4000000;
+    maxGlobalCells     12000000;
+    minRefinementCells      10;
+    nCellsBetweenLevels      3;
+    maxLoadUnbalance       0.10;
+    resolveFeatureAngle     30;
+    allowFreeStandingZoneFaces true;
+
+    features
+    (
+        { file "blade.eMesh";  level 2; }
+    );
+
+    refinementSurfaces
+    {
+        blade  { level (1 2); patchInfo { type wall;  } }
+        hub    { level (0 1); patchInfo { type wall;  } }
+        shroud { level (0 1); patchInfo { type wall;  } }
+        inlet  { level (0 0); patchInfo { type patch; } }
+        outlet { level (0 0); patchInfo { type patch; } }
+        per1   { level (0 0); patchInfo { type patch; } }
+        per2   { level (0 0); patchInfo { type patch; } }
+    }
+
+    refinementRegions
+    {
+        // Nachlauf und Kantenumgebung: dort entsteht die Abweichung, die
+        // gemessen wird. Abstandsbasiert um die Schaufel.
+        blade
+        {
+            mode distance;
+            levels ((30 1));
+        }
+    }
+
+    // Punkt im Stroemungsgebiet, von als_stl.py ausgegeben: auf der
+    // Mittellinie, halber Radius, 150 mm hinter dem Eintritt.
+    insidePoint (598.495 132.171 2344.531);
+}
+
+snapControls
+{
+    nSmoothPatch          3;
+    tolerance             2.0;
+    nSolveIter           50;
+    nRelaxIter            5;
+    nFeatureSnapIter     15;
+    implicitFeatureSnap   false;
+    explicitFeatureSnap   true;
+    multiRegionFeatureSnap false;
+}
+
+addLayersControls
+{
+    relativeSizes       false;      // absolute Angaben in mm
+
+    // Getestet und hier NICHT verfuegbar: `meshShrinker displacementMotionSolver`
+    // (Laplace-Verschiebung statt Medialachse) waere der naheliegende Ausweg
+    // fuer die verlorenen Wandlagen. OpenFOAM 13 von openfoam.org kennt nur
+    //     1(displacementMedialAxis)
+    // Der Loeser existiert erst in ESI-OpenFOAM (openfoam.com) -- dort liegt
+    // dann auch cfMesh. Siehe CFD/cfmesh/.
+
+    // 6 statt 8 Lagen. Entscheidend ist das Verhaeltnis Stapeldicke zu
+    // Wandzelle: 8 Lagen ergeben 4,1 mm, die Wandzelle auf der Schaufel misst
+    // bei Level 2 aber nur 3,5 mm -- der Stapel ist dicker als die Zelle, in
+    // die er hinein soll, und snappyHexMesh bricht ihn ab. Erreicht wurden so
+    // 2,9 Lagen auf der Schaufel und 1,2...1,4 an Nabe und Kranz, also
+    // faktisch keine aufgeloeste Wandschicht (erste Zelle ~1 mm statt 0,25).
+    // 6 Lagen ergeben 2,48 mm, Verhaeltnis 0,71 bei Level 2 und 0,35 bei
+    // Level 1 -- das ist extrudierbar.
+    layers
+    {
+        blade  { nSurfaceLayers 6; }
+        hub    { nSurfaceLayers 6; }
+        shroud { nSurfaceLayers 6; }
+    }
+
+    expansionRatio          1.20;
+    firstLayerThickness     0.25;   // mm  -> y+ 37...63
+    minThickness            0.05;
+
+    nGrow                      0;
+
+    // featureAngle 60 war ein Fehlgriff: es verbessert zwar die Zellqualitaet,
+    // unterbindet aber die Extrusion an zu vielen Kanten. Zurueck auf 130;
+    // die konkaven Zellen werden ueber nBufferCellsNoExtrude und die
+    // Medialachsen-Schranke angegangen, nicht ueber die Extrusionssperre.
+    featureAngle             130;
+    slipFeatureAngle          30;
+
+    nRelaxIter                 5;
+    nSmoothSurfaceNormals      1;
+    nSmoothNormals             3;
+    nSmoothThickness          20;
+    maxFaceThicknessRatio      0.5;
+
+    // Gemessen, nicht geraten: 0,6 hebt die Schaufel leicht (2,89 -> 3,36
+    // Lagen), zerstoert aber Nabe und Kranz (1,19/1,40 -> 0,20/0,27). Zurueck
+    // auf 0,3.
+    maxThicknessToMedialRatio  0.3;
+
+    // 90 Grad ist der Vorgabewert, taugt hier aber nicht: die Lagenzahl faellt
+    // im ersten Durchgang von 85 % auf 38 %, und der Rest sitzt fast
+    // ausschliesslich auf der Schaufel -- Nabe und Kranz verlieren ihre Lagen
+    // im Medialachsen-Schritt. Bei einem Ringkanal (Nabe und Kranz 462 mm
+    // auseinander, Lagen 2,4 mm) kann die Achse dort gar nicht stoeren; sie
+    // wird schlicht falsch gefunden. Ein kleinerer Winkel laesst mehr Punkte
+    // als Achse gelten und liefert brauchbare Abstaende.
+    minMedialAxisAngle        30;
+
+    // nBufferCellsNoExtrude 1 sperrt die Extrusion zusaetzlich im Umkreis
+    // jeder ausgelassenen Stelle. Wo die Extrusion ohnehin grenzwertig ist --
+    // an Nabe und Kranz -- pflanzt sich das fort und loescht praktisch alle
+    // Lagen (1,19/1,40 -> 0,20/0,25). Deshalb 0.
+    nBufferCellsNoExtrude      0;
+
+    nLayerIter                50;
+    nRelaxedIter              30;
+}
+
+meshQualityControls
+{
+    maxNonOrtho            65;
+    maxBoundarySkewness    20;
+    maxInternalSkewness     4;
+    maxConcave             80;
+    minVol                 1e-13;
+    minTetQuality          1e-15;
+    minArea                -1;
+    minTwist               0.02;
+    minDeterminant         0.001;
+    minFaceWeight          0.05;
+    minVolRatio            0.01;
+    minTriangleTwist       -1;
+    nSmoothScale            4;
+    errorReduction          0.75;
+
+    relaxed
+    {
+        maxNonOrtho        75;
+    }
+}
+
+mergeTolerance 1e-6;
+
+// ************************************************************************* //

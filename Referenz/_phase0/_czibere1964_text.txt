@@ -1,0 +1,1465 @@
+
+=== S1 ===
+XXXIII. Band 1964 
+T. Czibere: Berechnung tier Schaufelprofile und der StrSmung um die Schaufeln 
+215 
+t~ber die Berechnung der Schaufelprofile und der Str/imung 
+um die Schaufeln yon Str/imungsmaschinen 
+Von T. Czibere 
+1. Einleitung. Bekanntlich kann die Druckverteilung der reibungslosen, inkompressiblen StrS- 
+mung lungs der Schaufeln eines ebenen Gitters entweder mit Hilfe der konformen Abbildung 
+oder nach dem Singularit~itenverfahren ermittelt werden. Dabei kann die konforme Abbildung, 
+bei der die StrSmung um die Schaufeln eines Gitters mittels einer entsprechenden komplexen 
+Funktion auf die bekannte StrSmung um den Kreis zuriickgeffihrt wird, nut auf die F/ille ebener 
+Strt~mung angewendet werden. Das Singularitatenverfahren dagegen bietet auch die MSglichkeit 
+einer Anwendung auf den raumlichen Fall. 
+Die auf der Theorie der hydrodynamischen Singularit/iten aufgebauten Berechnungsverfahren 
+werden heute bereits in weiten Kreisen sowohl im Falle yon axial, wie auch yon radial durch- 
+strSmten Maschinen angewendet. Bekanntlich wird die StrSmung um die -- im ersten Fall dutch 
+koaxiale Zylinderfliichen, bzw. im zweiten Fall durch parallele Ebenen erzeugten -- Schaufel- 
+schnitte als zweidimensionale StrSmung betrachtet und folglich auf eine ebene GitterstrSmung 
+zuriickgefiihrt. Diese Verfahren sind allerdings nur dann anwendbar, wenn es sich um einen 
+durch parallele Seitenwandungen begrenzten Schaufelraum handelt. Im Falle yon halbaxial 
+durchstrSmten Maschinen, bei denen die Kanalbreite nicht konstant ist, kSnnen sie nicht mehr 
+angewendet werdenl,2, s. 
+In der vorliegenden Arbeit wird ein Berechnungsverfahren dargelegt, dem unter der u 
+setzung einer reibungslosen und inkompressiblen Fliissigkeit die Theorie der hydrodynamischen 
+Singularit~iten zu Grunde gelegt ist, und das einerseits zum Entwurf der Beschaufelung und an- 
+dererseits zur Berechnung der Strfmung um die vorgegebenen Schaufeln yon halbaxial durch- 
+strSmten Maschinen mit ver/inderlicher Breite geeignet ist. Dabei wird idealisierend angenommen, 
+dab die Stromfl/ichen der StrSmung im Schaufelraum koaxiale Rotationsfl~chen sind und der 
+Schaufelraum mit diesen Flfichen in sog. Teilkanale zerlegt werden kann. 
+Die Aufgaben, deren L~sungen im nachfolgenden behandelt werden, entsprechen den beiden 
+Hauptaufgaben der ebenen Gittertheorie: Die erste Aufgabe ist, die Beschaufelung des ste- 
+henden oder rotierenden Schaufelrades einer halbaxial durchstr5mten StrSmungsmaschine mit 
+gegebenem Meridianschnitt zu bestimmen, die im Auslegepunkt der Maschine eine vorgegebene 
+Geschwindigkeitsverteilung an der Ein- und Austrittskante des Schaufelrades verwirklieht. Die 
+zweite Aufgabe ist, die StrSmung urn die Schaufeln eines halbaxialen Schaufelrades mit vor- 
+gegebenen geometrischen Daten zu ermitteln. Im Gegensatz zur ersten Hauptaufgabe sind also 
+hierbei die geometrischen Daten des Schaufelrades gegeben und die Druckverteilung so~de die 
+Abstr6mrichtung in Abh~ingigkeit yon der ZustrSmrichtung gesucht. 
+Bei der L5sung dieser Aufgaben wird das dreidimensionale StrSmungsproblem ffir den Schaufel- 
+raum auf ein ebenes, d.h. zweidimensionales Problem zuriickgefiihrt, indem die StrSmung im 
+Schaufelraum dutch Rotationsfl/ichen in Teilkan~le zerlegt und das in den mittleren Stromflfichen 
+der Teilkan~ile auftretende Geschwindigkeitsfeld auf eine ebeIm Gitterstriimung transformiert wird. 
+Diese N~iherungslSsung liefert aber unseren Erfahrungen nach immer solche Ergebnisse, die den 
+praktischen Anforderungen vollauf geniigen. 
+2. Bezeiehnungen. Es werden folgende Bezeiehungen verwendet: 
+r, ~, z 
+Zylinder-Koordinaten, 
+(r, ~ 
+krummlinige orthogonale Koordinaten an den Stromfl~ichen, 
+$, ~ 
+rechtwinldige Koordinaten in der Bildebene, 
+b 
+ver~nderliche Breite des Teilkana]s, 
+c 
+absolute Gesehwindigkeit, 
+1 N. Scholz, VDI-Forsch.-Heft 442 (1954). 
+H. Schlichting, VDI-Forsch.-Iteft 447 (1955). 
+3 H. Kriiger, Ing.-Arch. 26 (1958) S. 242. 
+
+=== S2 ===
+216 
+T. Czibere: Berechnung der Schaufelprofile und der StrSmung um die Schaufeln 
+Ingelrieur-Archiv 
+w 
+U 
+(D 
+), 
+N 
+t 
+$=~+iv 
+f(~) 
+vs(~) 
+q 
+Y 
+F 
+H,F 
+dR~ 
+~K 
+fi 
+Au, Bu, k,, G, 
+relative Geschwindigkeit, 
+Umlaufgeschwindigkeit, 
+Winkelge s chwindigkeit, 
+Staffelungswinkel des geraden Schaufelgitters in der Bildebene, 
+Anzahl der Schaufeln des Schaufelrades, 
+Schaufelteilung in der Bildebene, 
+komplexe Koordinate, 
+Funktion der singularitatentragenden Kurve, 
+Funktion der Skelettlinie, 
+Quell-Senkenverteilung, 
+Wirbelverteilung (positive Drehrichtung im Sinne des Uhrzeigers), 
+Schaufelzirkulation, 
+komplexe Einflul~funktionen, 
+Dicke des Schaufelprofils in der Stromflache, 
+Koordinaten des Schaufelprofils in der Bildebene (Abstand der Kontnr 
+senkrecht zur Skelettlinie), 
+Lieferzahl und Druckzahl der Maschine, 
+Winkel des relativen Geschwindigkeitsvektors gegen die Gitterrichtung, 
+Winkel des absoluten Geschwindigkeitsvektors gegen die Gitterrichtung, 
+Konstanten. 
+Als Indices gelten 
+1, 2 
+~,q bzw. ~,V 
+g 
+B 
+t, n 
+D 
+m 
+s,S,K 
+fiir den Ein- bzw. Austritt beziiglich des Schaufelrades, 
+fiir die Meridian- und Umfangskomponenten der Geschwindigkeiten in 
+der Stromfl~iche bzw. in der Bildebene, 
+fiir die durch die komplexe Singnlarit~itenverteilung g = q ~-i y indu- 
+zierten Geschwindigkeiten, 
+fiir die durch die Breitenver~nderung des Teilkanals induzierten Ge- 
+schwindigkeiten, 
+fiir die tangentialen und normalen Geschwindigkeitskomponenten, 
+ftir die Durchschnittsgeschwindigkeiten des induzierten Geschwindigkeits- 
+feldes, 
+fiir die nominelle Meridiangeschwindigkeit, 
+fiir das Wertesystem langs der singularit~tentragenden Kurve und der 
+Skelettlinie sowie der Konturlinie. 
+3. Die theoretischen Grundlagen der Berechnungen. Die nachfolgenden Untersuchungen werden 
+fiir einen Teilkanal mit ver~nderlicher Breite durchgefiihrt. Zur LSsung der beiden erw~ihnten ttaupt- 
+aufgaben der GitterstrSmung sind zuerst die zwischen der StrSmung um die Schaufeln und der 
+Geometrie des Gitters giiltigen ZusammenMnge zu bestimmen. 
+Wenn man den DurchfluB beziiglich eines Raumelements des Teilkanals und danach die Zir- 
+kulation beziiglich einer elementaren geschlossenen Kurve in der mittleren Stromfl~che (F) auf- 
+schreibt und wenn man die an der mittleren Stromfl~iche (F) anftretenden absoluten Geschwin- 
+digkeitskomponenten % und % als in der zur Fl~iche senkrechten Richtung genommene Durch- 
+schnittswerte betrachtet, dann erh~lt man auf Grund der Bedingung der Kontinuitat und der 
+Wirbellosigkeit der absoluten Str~mung die Differentialgleichungen (Abb. 1) 
+~c~ q_ l ~c~ 
+/1 dr 
+1 db) 
+~ 
+r ~+/T~+T~ c~=0, 
+(3@ 
+~c~ 
+1 ~c~ 
+1 dr 
+~ 
+r ~ -~rd5 %=0" 
+(3.2) 
+Die Stromfl~iche (F) kann, da sie nach den vorliegenden Voraussetzungen eine Rotationsfl~iche 
+ist, mit ihrem Strombild zusammen durch eine entsprechend gew~ihlte Abbildungsfunktion auf 
+eine sog. Bildebene transformiert werden. Im Falle einer winkel- und verb~ltnistreuen Abbildung 
+geht die wirbelfreie absolute Strfimung in eine wirbelfreie StrSmung und gleichzeitig die wirbel- 
+hafte relative StrSmung in eine WirbelstrSmung tiber. Wird die entsprechende konforme Abbildung 
+
+=== S3 ===
+Xxxm. 13~=d 1964 
+T. Czibere: Berechnung der Schaufeiprofile und der StrSmung urn die Schaufein 
+217 
+gefunden, so kann die AbsolutstrSmung in der Bildebene dutch potentialtheoretische Methoden 
+berechnet werden. Die in Frage kommende Abbildung kann durch die Gleichungen 
+o" 
+~=leos2 
+--~-~- a 
+, 
+~=/eoS2~a 
+(3.3) 
+~0 
+ermittelt werden, wobei 
+VL 
+a= 
+, 
+und 
+cos~-- t/~+~v~ 
+(Y=0 
+ist [~L bedeutet den Zentriwinkel des Schaufelschnittcs in der Stromfl/iche (F)]. Auf Grund der 
+Gleiehungen (3.3) ergibt sieh einerseits die Schaufelteilung des dureh die Abbildung gewonnenen 
+geraden Gitters (Abb. 2) 
+2~ / cos2~ 
+-- 
+(3.4) 
+t 
+N 
+a 
+und andererseits der Zusammenhang 
+ffir die Ubertragung der Geschwindig- 
+keitskomponenten yon der F1/iche (F) 
+in die Bildebene 
+a 
+%,1 -- I cos 2 r co,~ . 
+(3.5) 
+Werden die Differcntialgleichungen 
+(3.1) und (3.2) mittels des Zusam- 
+menhanges (3.5) auf die Bildebene 
+transformiert und wird dann das 
+Geschwindigkeitspotential ~ fiir die 
+wirbelfreie AbsolutstrSmm~g einge- 
+fiihrt, so ergibt sich fiir die Bildebene 
+die Differentialgleichung 
+~2qb 
+02~ 
+1 db 
+~2 -~ @2-- 
+b d~ c~. 
+(3.6) 
+Pumpe 
+Turbine 
+c~ > 0 
+c~ > 0 
+c n < 0 
+c~ > 0 
+~o<0 
+o)>0 
+~,>0 
+~<0 
+@ 
+g 
+Abb. 1. Lage und Koordinatea des Teilkanals. 
+\,', 
+\ 
+1 
+7/ 
+,%f 
+Abb. 2. Geschwindigkeitsdreiecke und Bild des Schaufelgitters, 
+Die Randbedingungen sind weit vor und weit hinter dcm Gitter durch die an diesen Stellen 
+auftretenden Geschwi~digkeitskomponenten vorgeschrieben: 
+~q~] 
+0~ ~=-~ 
+(3.7a) 
+~ 
+~=+~ 
+~ 
+(3.7b) 
+@ 
+~ c2~' 
+@ ~=+oo--~ q"" 
+
+=== S4 ===
+218 
+T. Czibere: Berechnung der Schaufelprofile und der StrSmung um die Schaufeln 
+Ingenieur-Arehiv 
+Aus der Differentialgleichung (3.6) ist ersichtlich, dab der EinfluB der ver~nderlichen Breite b 
+des Teilkanals auf die ebene GitterstrSmung in eiuer Fliichen-Quellbelegung zum Ausdruck kommt, 
+die an den Schaufeln eine Unstetigkeit hat, well sich die Geschwindigkeiten und somit auch die 
+Komponente c~ beim Uberschreiten der Schaufeln sprunghaft iindern. 
+Die LSsung der Differentialgleichung (3.6), die die vorgeschriebenen Randbedingungen (3.7) 
+befriedigt, wird mit Hilfe des aus der Potentialtheorie bekannten Greenschen Integralsatzes be- 
+stimmt. Die Ebene der BildstrSmung kann als eine unendliche Reihe yon sich einander anpas- 
+senden kongruenten Bereichen (T~) betrachtet werden, deren jeder in seinem Inneren je eine 
+Schaufel hat. Die Strombilder der einzelnen Bereiche sind kongruent, folglich geniigt es, in den 
+Punkten eines dieser Bereiche die Verteilung des Potentials und daraus die Geschwindigkeiten zu 
+bestimmen. Es gibt also einen solchen Bereich, der den Aufpunkt P, in dem dcr Weft des Po- 
+tentials zu bestimmen ist, als inneren Punkt enthiilt. Fiir alle anderen Bereiche ist derselbe 
+Punkt P ein iiuBerer Punkt. 
+Werden nun die fiir die einzelnen Bereiche (T~) giiltigen Formen des Greenschen Satzes 1 auf- 
+geschrieben und dann nach /z SUlnmiert, so ergibt sich fiir das Geschwindigkeitspotential ~ in 
+einem beliebigen Punkt P der Bildebene die Gleichung 
+. 
+{!s 
+.'~ o' 
+2 
+@(P) 
+~ 
+lnd. A@dJ'+ 
+]n #--~-n 
+~n 
+/~=--oo (/~) 
+(L#) 
+(3.8) 
+Dabei bedeutet dg den Abstand zwischen dem Aufpunkt P und dem laufenden Punkt des 
+sich auf den Bereich (T~) bezieheuden Integrals. Durch (L~) ist die Grenzkurve des mit einem 
+entsprechenden Aufschnitt zu einem einfach zusammenhangend gemachten Bereiches iTs)be- 
+zeichnet. 
+Wird die Gleichung (3.8) nach ~ und ~7 differentiiert, so kann nach einigen Umfornmngen die 
+absolute Geschwindigkeit mit HiKe komplexer Koordinaten in konjugiert komplexer Form aufge- 
+schrieben werden: 
+2.~(~)= ~ [ j" f .J@~ S~f~, 
+-J-(L 
+~ '(~n 
+~ i ~--~)-. 
+ds~. 
+] 
+J 
+,u= --oo 
+(T#) 
+(3.9) 
+wobei die komplexe Koordinate ~ sich auf den Aufpunkt P und ~j sich auf den laufenden Punkt 
+der Integration beziehen. 
+Der Geschwindigkeitssprung, d, h. die beina ~dberschreiten der Schaufel auftretende Unstetigkeit 
+der normal- und tangentialgerichteten partiellen Ableitungeu des Geschwindigkeitspotentials wird 
+auf die Skelettlinie der Schaufel lokalisiert. Die Differenz zwischen den saug- und druckseitigen 
+normalgerichteten Ableitungen wird mit q und die der tangentialgerichteten Ableitungen mit 7 
+bezeichnet. Entsprechend wird der Geschwindigkeitssprung durch eine auf die Skelettlinie der 
+Schaufel lokalisierte komplexe Singularitiiteuverteilung g -= q d- i 7 ausgedriickt, deren Realteil 
+eine Quellbelegung und deren Imaginarteil eine Wirbelbelegung bedeutet. 
+Da die Bereiche (Tg) einschlie$1ich ihrer Strombilder zueinander kongruent sind, kann die 
+Summation der Integrale in der Gleichung (3.9) auf die Summation der Werte yon 1/(~- ~) 
+zuriickgeftihrt werden. Die so gewonnene unendliche Summe stellt abe~ die Partialbruchzerlegung 
+der hyperbolischen Kotangensfunktion dar. So ergibt sich die in einem beliebigen Punkt ~ der 
+Ebene auftretende absolute Geschwindigkeit in folgender Form: 
+~(;)-- 
+2t 
+b ~cecth-i -(;-;')df 
+q- 
+(qq-iv) ethT(;--~j)ds-~? 
+~. 
+(3.10) 
+(s) 
+Dabei bedeutet (T) den Bereich zwischen zwei benachbarten Schaufeln, und (s) bezeichnet 
+die Skelettlinie, d.h. die singularitatentragende Kurve. Die konjugiert komplexe Geschwindig- 
+keit ~ 
+ist der arithmetische Mittelwert der als Randbedingungen gegebenen komplexen Ge- 
+schwindigkeiten ~1 und ~2 welt vor und weir hinter dem Gitter. 
+1 R. Rothe u. IV. Schmeidler, I-IShere Mathematik VII (1956) S. 34. 
+
+=== S5 ===
+XXXIIL Band 1964 
+T, Czibere: Bereehnung der Sehaufeiprofiie und der StrSmung um die Schaufein 
+219 
+Durch die Erfiillung der Randbedingungen ergeben sich zwischen den Singularit/itenvertei- 
+lungen und den als Randbedingung gegebenen Geschwindigkeitskomponenten die Zusammenhiinge 
+cz~ -- qr -- 
+~ 
+~- ~ 
+c~ df + 
+(T) 
+(~) 
+C2~1- Cln -- 
+t 
+Ir ds = -- ~ . 
+(~) 
+q ds, 
+(3.11a) 
+(3.lib) 
+Das erste Integral in der Gleichung (3.10) liefert uns die durch die Breitenver~nderung des 
+Teilkanals induzierte Geschwindigkeit 
+lffldb 
+cB(~) -- 
+2 t ~ 
+"b -d-~ cr cth -~- (~ -- ~') dr, 
+(3.]2) 
+(T) 
+und das zweite Integral ergibt die durch die 1/ings der Tr~gerkurve (s) untergebrachten Singu- 
+larit/iten induzierte Geschwindigkeit 
+~g(~) = ~ 
+(q + i 7) cth T (r -- ~;) ds. 
+(3.13) 
+(s) 
+Die Geschwindigkeit ~B(C) ist in der ganzen Ebene stetig, die Geschwindigkeit ~g(C) dagegen 
+/indert sich beim Uberschreiten der singularit/itentragenden Skelettlinie sprurghaft. In den 
+Punkten C, der Triigerknrve wird die letztere Geschwindigkeit auf Grund der Gleichung 
+-- " 
+. 
+f 
+cg(:s) = :~ ~-~e 
+,z @ 2~ 
+(q + iy)eth t 
+(:" --::)ds 
+(3.14) 
+berecknet, wobei sich das obere Vorzeichen auf die Saugseite und das untere auf die Druckseite 
+bezieht. Z bedeutet den Neigungswinkel der Tangenten der Tragerkurve (s) in dem Aufpunkt C,. 
+Das Integral (3.14) ist als Cauchyscher Hauptwert zu verstehen. 
+R(H) 
+J (ll) 
+0,8 
+~ 
+_ _ 
+_ 
+J _ 
+0 0 
+O,Z 
+44 
+O,G 
+0,8 
+~o 
+o 
+4Z 
+44 
+0,6' 
+0,8 
+i/ 
+~0 
+Abb. 3. Einflu0funktionen R(H) und I(H). 
+Um die Integrale (3.12) his (3.14) dutch nnmerische Methoden ermitteln zu kSnnen, wollen 
+wir folgende Einflul3funktion einfiihren: 
+H(~, ~'; t) = R(H) + i I(H) = ~- (~ -- ~') cth t 
+(~ -- ~')" 
+(3.15) 
+Da die hyperbolische Kotangensfunktion in dem Punkt ~'= ~ einen Pol erster Ordnung hat, 
+ist die so definierte EinfluBfunktion im Bereich (T) iiberall beschr~nkt (Abb. 3). Es sei hierbei 
+
+=== S6 ===
+220 
+T. Czibere: Bereehnung der Schaufeiprofile und der StrSmung um die Schaufeln 
+Ingenleur-Archlv 
+bemerkt, dab diese Einflul3funktion im Aufpunkt, wenn sich gleiehzeitig dieser Punkt und der 
+laufende Punkt an der singularit/itentragenden Kurve (s) befinden, den Wert 
+1 
+lira H(~, ~'~; t) -- 
+. df 
+annimmt. Ferner fiilaren wir noeh die Einflugfunktion 
+, 
+t 
+(H(~,,~;t ) 
+1 ) 
+.df 
+(3.16) 
+F(~, ~ ; t) ---- R(F) + i I(f) 
+~ (~ ~ ~') 
+1 +~ ~r 
+ein, die in jedem Punkt der Trfigerkurve (s) besehr/inkt ist. 
+Als erstes bestimmt man in den Punkten der Trggerkurve (s)eine Komponente der durcb 
+die langs derselben Kurve untergebrachten Singularitgten induzierten Gesehwindigkeit 1 
+i 
+i 
+: 
+d~' 
+~ f 
+j (q* + i7") ~_ ~,, 
+(3.17) 
+cE(~)- 2 ~ 1 ~- i d~ (~) 
+wobei die Beziehungen 
+V 
+V1 + 
+(df~ ~ 
+y* 
+[df l~ 
+(3.18) 
+q* = q 
+l + \d~ / , 
+=7 
+\d~ ] 
+gelten. Dann folgt die Bestimmung der als Gitterwirkung bezeiehneten Gesehwindigkeit in den 
+Punkten der Tr/igerkurve (s) zu 
+~G(r = ~ 
+(q* -t- i 7*) F(r ~;;t) d~'. 
+(3.19) 
+(~) 
+Auf Grund der Gleichungen (3.14) sowie (3.17) bis (3.19) ergibt sich also die in den Punkten 
+der Tr~igerkurve (s) durch die Singularit~iten q und 7 induzierte Geschwindigkeit in der Form 
+cg(~s) = :~2 ~ 
+e-iX @ cE(~s) @ cG(~s) . 
+(3.20) 
+Die durch die Singularit/iten q und 7 induzierte Geschwindigkeit ist in einem solchen Punkt, 
+dermit keinem Punkt der Tr~igerkurve (s) zusammenflillt, mit Hilfe des Integrals 
+~g(~) = ~ 
+(q* + i 7") eth ~- (r -- ~;) d~' 
+(3.21) 
+(~) 
+zu bereehnen. Da ~', nieht gleich ~ sein kann, ist die bier vorkommende hyperbolische Kotangens- 
+funktion im Bereich der Integration iiberall beschr~inkt, und so kann auch diese Geschwindigkeit 
+/ihnlich der Gesehwindigkeit ~ ermittelt werden. 
+Die Bereehnung der dureh die Breitenver~inderung des Teilkanals induzierten Geschwindigkeit 
+~B(~) wird auf Grund des Integrals (3.12) in zwei Schritten durehgefiihrt. Zuerst wird das Integral 
+f(~')4-t 
+ldb 
+tl 
+(3.22) 
+V(~; ~') = R(V) + i I(V) -- 
+b d~' 
+cd~', 7') H(~, ~';t) d n' 
+r 
+r 
+berechnet und nachher die Gesehwindigkeit CB dutch folgendes Integral ermittelt: 
+1 ( 
+d~' 
+(3.23) 
+~B(~) = ~ 
+[R(v) + i z(v)] ~ -~,. 
+J (,) 
+Es sei hierbei bemerkt, dab die Gesehwindigkeitskomponente Q, die in dem Integral (3.22) 
+auftritt~ aucIi die ~-Komponente der durch die Breitenver/inderung induzierten Geschwindigkeit cB 
+enthMt. Demzufolge ist die Geschwindigkeit Cz durch Iteration zu ermitteln, indem die Gesehwin- 
+digkeitskomponente c~ in dem Integral (3.22) dutch die $-Komponente yon CB schrittweise zu 
+korrigieren ist. 
+x Das Integral ist als Cauchyscher Hauptwert zu verstehen. 
+
+=== S7 ===
+XXXIII. Band 1964 
+T. Czibere: Berechnung der Schaufelprofile und der StrSmung um die Schaufeln 
+221 
+4. Die Liisung der ersten Hauptaufgabe. Bei der ersten Hauptaufgabe der GitterstrSmung sind 
+die Geschwindigkeiten nach GrSl3e und Richtung vor und hinter dem Gitter fiir den Auslegungs- 
+punkt der Maschine gegeben und ein Schaufelgitter gesucht, das diese Geschwindigkeiten ver- 
+wirklicht. Es handelt sich also urn den Entwurf eines Schaufelgitters fiir ein vorgegebenes Ge- 
+schwindigkeitsdreieck und um die Ermittlung der zugehfirigen Druckverteilung l~ngs der Schaufeln. 
+Dabei sind die Schaufelteilung, der Staffelungswinkel und die Singularitatenverteilungen langs 
+der Tragerkurve vorgegeben. 
+Um das vorliegende Berechnungsverfahren auch auf stark gewSlbte Profile erweitern zu kSnnen, 
+ordnen wir die die Schaufeln hydrodynamisch ersetzenden Singularit~tenverteilungen (die Quell- 
+Senkenverteilung q und die Wirbelverteilung 7) l~ings der nur durch Iteration zu bestimmenden 
+Skelettlinie an. 
+Die Skelettlinie ist niimlich in unserem Fall eine Stromlinie, die mittels der an ihr unterge- 
+brachten Singularit/iten sich selbst induziert. Demgegeniiber ist die Skelettlinie bei den sog. 
+linearen Verfahren, die auf Singularitaten langs der Schaufelsehne (also liings einer Geraden) be- 
+ruhen, eine solche Stromlinie, die durch die l~ings der Profilsehne, d.h. aui3erhalb des Profils 
+untergebrachten Singularit/iten induziert wird. Infolgedessen kSnnen die linearen Verfahren nur 
+auf schwach gewSlbte Profile angewandt werden. In unserem Fall ist die Skelettlinie durch Ite- 
+ration zu berechnen, well man zuerst jenes induzierte Geschwindigkeitsfeld ermitteln mul~, das 
+die Singularit/iten induzieren. Zur Berechnung der induzierten Geschwindigkeiten aber miigte 
+man als erstes die singularitiitentragende Kurve kennen, die im Falle stark gewSlbter Profile 
+nicht mehr die Schaufelsehne, also eine Gerade aul3erhalb des Profils, sein kann. 
+Langs einer entsprechend ermittelten Ausgangstragerkurve (sl), die noch keine Stromlinie ist, 
+werden die Quell- und Wirbelsingularitaten q und y angeordnet, die durch diese induzierten Ge- 
+schwindigkeiten berechnet, und dann wird daraus eine Stromlinie ($1) der relativen StrSmung 
+als die erste Annaherung der Skelettlinie bestimmt. Im zweiten Iterationsschritt werden die 
+Singularit~iten q und y auf diese Kurve ($1)~ (se) transfornfiert, die induzierten Geschwindig- 
+keiten bestimmt und eine neue Stromlinie ($2), die zweite Annaherung der Skelettlinie, berechnet. 
+Die Iteration wird soweit fortgesetzt, bis die i-te Tr~igerkurve (si) und die durch dieselbe induzierte 
+Stromlinie (St) praktisch zusammenfallen. 
+Um eine relativ schnelle Konvergenz bei der Iteration der Skelettlinie zu erhalten, soll man 
+die Ausgangstr/igerkurve in solcher Weise ermitteln, dab sie und die an ihr untergebrachten 
+Singularitatenverteilungen q und 7 sich gegenseitig entsprechen. Deshalb wollen wir nun die 
+Ausgangstragerkurve (sl) mittels der Integralmittelwerte der induzierten Geschwindigkeitsvertei- 
+lungen zwiscl~en zwei benachbarten Schaufeln ernfitteln. Diese Mittelwerte nennen wir Durch- 
+schnittsgeschwindigkeiten. 
+Bedeuten R den nominellen Halbmesser des Schaufelrades, b R die zugehSrige Breite des Teil- 
+kanals, cR, , die zugehSrige Meridiangeschwindigkeit, so lauten die nominelle Meridian-und 15mlauf- 
+geschwindigkeiten in der Bildebene, wie folgt: 
+a 
+R c R m, 
+U -- 
+a 
+R2 
+Cm -- / COS~. 
+I COS2 
+I ~ 
+(4.1) 
+Mit diesen Bezeichnungen erhalt man die dimensionslosen Durchschnittsgeschwindigkeitskcm- 
+ponenten in der Bildebene: 
+CD~--bR( l ~ 
+b 
+~- .]~,~(q* b d~i) , 
+(4.2) 
+= 
+1 [ 
+(4.3) 
+era 
+C m 
+t 
+J 
+r 
+Auf Grund dcr kinematischen StrSmungsbedingung beztiglich des Feldes der Durchschnitts- 
+geschwindigkeixen ergibt sich die Differentialgleichung 
+dA(~)z c,~ 
+Cm 
+(4.4) 
+d~ 
+c3 
+Cm 
+znr Ermittlung der Ausgangstr~gerkurve. 
+16 
+
+=== S8 ===
+222 
+T. Czibere: Berechnung der Schaufelprofile und der StrSmung um die Schaufeln 
+Ingenleur-Arehiv 
+Die in den Gleichungen (4.2) und (4.3) auftretenden Singularitatenverteilungen q* und 7" 
+sind so anzunehmen, dab q* der geforderten Profilform und 7" der erforderten Schaufelbelastung 
+und somit dem im voraus gewiihlten Zentriwinkel q~z des Schaufelschnittes entsprechen. Die 
+Wirbelverteilung ist wegen der AbfluBbedingung an der Hinterkante und wegen der stofSfreien 
+Zustrfmung auch an der Vorderkante gleich Null zu wfihlen. An der Vorderkante mug die Quell- 
+verteilung bei einer abgerundeten Profilnase wie 1/~x gegen cc gehen. AuBerdem ist es zweck- 
+m~iBig, ehe die Berechnung weitergeffihrt wird, die angenommene Quellverteilung mittels der 
+Gleichung 
+q* b 
+Nt dRp b CD~ 
+1-{- 
+1- 
+1 
+y* 
+~m bR d~' ~--- ~ 
+-i 
+bR cm 
+, idfl\ 2 2 c~ 
+(4.5) 
+~ 
+1 ~- I~ ) 
+zu kontrollieren. 
+Nachdem die Ausgangstriigerkurve und die Singularitfitenverteilungen festgelegt wurden, 
+werden die induzierten Geschwindigkeiten berechnet. 
+Wenn die Koordinatentransformation 
+2~ 
+1 cos 2 -- 
+cos 0 
+(4.6) 
+in die Gleichung (3.17) eingeffihrt wird und wenn die Singularit/itenverteilungen q* und 7" auch 
+auf den Bereich 7~ ~< 0 ~< 2 7~ fortgesetzt werden, wobei sie hinsichthch 7~ zentralsymmetrisch 
+sein miissen, dann kann die Geschwindigkeit cE nach Gleichung (3.17) unter u 
+der 
+Bezeichnungen 
+2zt 
+cEq~ __ 
+1 
+r q* ctgO'-- O 
+cm 
+4 a j c,, 
+~ 
+dO', 
+(4.7) 
+0 
+2zt 
+r 
+1 f Y* 
+O'-- O 
+. . . . . 
+j 
+ctg ~ 
+dO' 
+(4.8) 
+Cm 
+4 7g 
+Cm 
+0 
+in folgender Form geschrieben werden: 
+l_idf 
+cE 
+d~ [CEq~ 
+i CErnl. 
+(4.9) 
+Cm 
++ td / 
+fiir die Berechnung der Komponenten der Geschwindigkeit nach Gleichung (3.19) stehen uns 
+die Integrale 
+~2 
+co._ 
+17I q* 
+""<'] 
+c,~ 
+2 t 
+~ 
+I(F) -t- c~ 
+zur Verfiigung. Dabei sind R(F) und I(F) sich auf Grund der Gleichungen (3.15) bis (3.16) er- 
+gebende EinfluBfunktionen 
+sh 2z (~ _ ~,) 
+t 
+t 
+1 
+2 ~r 
+~ (~ _ ~,) 
+[dfl2, 
+(4.12) 
+R(F) -~ ch 2ztt (~ -- ~') -- cos ~/- [f(O --f(~')] 
+1 + ~d~ ] 
+df 
+sin ~ 
+[f(O --f(~')] 
+t 
+d~: 
+-- 
++ z~ (~ -- ~'~ 
+[df~ 2 . 
+(4.13) 
+I(F) --~ 
+2zt 
+2~ [f(O --f(~')] 
+1 + ~d~] 
+ch -~ (~ -- ~') -- cos -~- 
+
+=== S9 ===
+XXXIII. Band 196'4 
+T. Czibere: Berechnung der Schaufelprofile und der StrSmung um die Schaufeln 
+223 
+Da die Integralausdriicke (4.7) und (4.8) sowie (4.10)und (4.11) mit den aus derlinearen Theorie 
+bekannten Formeln der induzierten Geschwindigkeiten der Einzelschaufel und des Restgitters 
+formal iibereinstimmen, kannen sie mittels derselben tabellarischen Methode berechnet werden 1. 
+Wird die dutch die Breitenver/inderung des Teilkanals induzierte Geschwindigkeit nach den Glei- 
+chungen (3.22) und (3.23) in erster Annaherung mittels der Durchschnittsgeschwindigkeitskompo- 
+nente nach Gleichung (4.2) berechnet, so ergibt sich ihre $-Komponente in der Form 
+c~)~ + cc0~ __ bR 
+1 
+q* d~' -- 1 
+q* d~' -~ 
+d~', 
+(4.14) 
+co* 
+co* 
+b +~ 
+cT 
+T 
+c~ 
+TTJ~,~ bR 
+w/ihrend die ~-Komponente verschwindet. 
+Um diese Geschwindigkeit in hSherer Annghernng 
+berechnen zu kSnnen, mul] man zuerst die ~-Komponente der Geschwindigkeit nach Gleichung 
+(3.21) in den Punkten zwischen zwei benachbarten Schaufeln bestimmen: 
+c,rt 
+2t J ~ R(H*) ----co, I(H*) d~'. 
+(4.15) 
+$1 
+Diese Komponente wird /ihnlich der Komponente nach Gleichung (4.10) ermitteh. Die zugehS- 
+rigen EinfluBfunktionen 
+2~ 
+sh T 
+(~ - ~') 
+R(H*) = ch --2 
+z (~ _ ~,) _ cos 2z__ [~1 _ f(},)] ' 
+(4.16) 
+t 
+t 
+V [~J -- f(~')] 
+I(H*) = 
+-- 
+ch 2 r 
+2 z 
+~, 
+(4.17) 
+T 
+(~ - -~') - cos T- ['q - f( )] 
+sind wieder iiberall beschr~nkt, da der durch die Koordinaten ~, ~ bezeichnete Aufpunkt in diesem 
+Fall mit dem Laufpunkt der Integration nicht zusammenfallen kann. 
+Die Iteration der durch die Breitenveriinderung des Teilkanals induzierten Geschwindigkeit 
+wird folgenderweise durchgefiihrt: Mit der /-ten Ann/iherung der Meridiangeschwindigkeitsver- 
+teilung 
+c~ ') ($, ~) _ c~ (~, V) ? Coo~ + c~)} (~, V) 
+(4.18) 
+CO* 
+Girt 
+Clrt 
+Crlt 
+werden die Funktionen R(V) und I(V) mittels der aus der Gleichung (3.22) sich ergebenden Integrale 
+f(~')+t 
+R(V)-- 
+1 db(~') f 
+c(i)(~',~')R(H)d~, ' 
+(4.19) 
+b(~') 
+d~' 
+~ 
+c~ 
+f(~')+t 
+. 
+I(V) =- -- 1 db(~'} [" c~i)(~',V' ) I(H)d~' 
+(4.20) 
+b(~') 
+d~' 
+.j 
+c., 
+ermittelt, wobei R(H) und 1(1-1) den Real- and Imagin/irteil der ]~influBfunktion H nach Glei- 
+chung (3.15) bedeuten: 
+2z 
+sh T 
+(~ - 
+~') 
+(4.21) 
+ch T 
+(~ - ~') - cos T 
+(~ - ~') 
+2~z 
+si. T 
+(r~ - 
+~') 
+I(H) =- 
+~ 
+(4.22) 
+5- (~ - 
+~') --2L~ 
+2 
+ch T (~ -- ~') -- cos T (q -- ~') 
+a Siehe FuBnote 1 yon Seite 215. 
+16' 
+
+=== S10 ===
+224 
+T. Czibere: Berechnung der Sehaufelprofile und der StrSmung um die Sehaufeln 
+Ingenleur-Archlv 
+Und schlieBlich werden aus den/-ten Anniiherungen der Funktionen R(V) und I(V) die darauf- 
+folgenden 5Tiiherungen der durch die Breitenveriinderung induzierten Geschwindigkeitskomponenten 
+2at 
+1 j R(V)etg 0-0' 2~--0 dO' 
+(4.23) 
+cm 
+4 ~. 
+0 
+2~ 
+c(~+l)c,~ -- 4--1~ f I(V) ctg ~-~ 
+dO' 
+(4.24) 
+0 
+berechnet. Aus dem formalen Aufbau der beiden letzten Integrale ist ersichtlich, dab sie ahnlich 
+den induzierten Geschwindigkeiten der Einzelsehaufel ermittelt werden; die Funktionen R(V) 
+und I(V) hi~ngen abet hierbei nicht nut yon dem Laufpunkt der Integration, sondern auch yon 
+dem Aufpunkt ab. 
+Nun betrachten wir die als Gitterwirkung bezeichnete Geschwindigkeit ~c und die dutch die 
+Breitenver~inderung des Teilkanals induzierte Geschwindigkeit cB in den einander entsprechendcn 
+Punkten der Trfigerkurve (s) und der Skelettlinie (S). Wir begehen keinen grof~en Fehler, wenn 
+wir diese Geschwindigkeiten yon der Kurve (s), in deren Punkten sie mittels der vorhergehenden 
+Integralausdrficke bestimmt werden, auf die Kurve (S) unver/indert iibertragen. 
+Die beiden 
+Kurven liegen n/imlick einander geniigend nahe, und die Abweichungen zwischen diesen Knrven 
+bzw. den in den entsprechenden Punkten auftretenden Werten dieser Geschwindigkeiten werden 
+sich durch die erw~ihnte Iteration der Skelettlinie stets vermindern und endlich verschwinden. 
+Zwischen den langs der Kurven (s) und (S) auftretenden Werten der Geschwindigkeit ~E gelten 
+die sich aus der Gleichung (4.9) ergebenden Zusammenhange 
+V 
+(dd~) 
+]//1 
+(d'ls~2= cEq~ 
+(4.25) 
+%0)c,. 
+1 + 
+~ _ %,(S)c~ 
++ \ d~ / 
+%,~ ' 
+1/ _~ {df l2 
+CE},~I 
+-- CE~(S) Wl 
+-- 
+(4.26) 
+1 
+- 
+c~ 
+~ 
+\d~/ 
+c,. 
+wobei die Geschwindigkeitskomponenten CEq ~ und cEr ~, wie aus den Gleichungen (4.7) his (4.8) 
+ersichtlich ist, nut yon den Singularitiitenverteilungen q* und 7" abh~ngen. Die Funktionen q* 
+und 7* bleiben abet bei der Iteration der Skelettlinie unveriindert, da die Linienintegrale der 
+Quell- und Wirbelverteilungen sowohl l~ings der Skelettlinie (S), wie auch lfings der Tr~gerkurve (s) 
+gleich sein miissen, was durch die Gleichungen 
+q(s)~ 
+(df~2 
+q(S)l//1 
+Ida?F2 q* 
+-- 
+1 -~- 
+= 
++ [~-) = c~' 
+(4.27) 
+r 
+[d~/ 
+c,~ r 
+(d~12 
+7* 
+(4.28) 
+gewfihrleistet wird. Demzufolge bleiben auch CEq ~ nnd cEv n bei der Iteration unverfindert. 
+Da die Skelettlinie (S) der Schaufel eine Stromlinie der Relativstr6mung ist, muB die ~qormal- 
+komponente der Geschwindigkeit der Absolutstrfmung mit der 1Normalkomponente der Umlauf- 
+geschwindigkeit in jedem Punkt dieser Kurve iibereinstimmen: 
+c~ 
+~-2- 
+~ / 
+~ c~ 
+~-~- 
+~ 
+/ 
+~ 
+- 
+~ [~) 
+s~gn ~ cos Zs, 
+wobei Zs den Neigungswinkel der Tangenten der Kurve (S) bedeutet. Daraus ergibt sich die 
+Differentialgleichung 
+ten 
+con 
+cE~n 
+U /r'l~ 
+&Is 
+c,, 
+(4.29) 
+d~ 
+coo ~ +_ c B~ _~_ cc_ ~ 
+' 
+Cm, 
+Cm 
+" 
+Cm 
+aus der die Skelettlinie (S) mittels der erwfihnten Iteration als eine singularitiitentragende relative 
+Stromlinie der Gitterstr(imung ermittelt wird. 
+Nachdem die Skelettlinie bestimmt ist, kann die zu ihr tangentiale Komponente der relativen 
+Geschwindigkeit berechnet werden: 
+U/r\2 . 
+]&Is 
+~* [ 
+1 + (~-) 
+(4.30) 
+
+=== S11 ===
+XXXIII. Band 1964 
+T. Czibere: Berechnung der Schaufelprofile und der StrSmung um die Schaufeln 
+225 
+wobei das obere Vorzeichen des letzten Gliedes sich auf die Saugseite und das untere sich auf die 
+Druckseite bezieht. 
+Die Dickenverteilung des Schaufelprofils wird mittels der Quell-Senkenverteilung q, die l~ings 
+der Skelettlinie untergebracht ist, berechnet. Die Fliissigkeitsmenge, die aus der Quellbelegung q 
+yon der Schaufelnase bis zur Stelle ~ hinausstr6mt, muB zwischen der Kontur und der Skelett- 
+linie bleiben (Abb. 4). Daraus ergibt sich in dem krummlinigen, rechtwinkligen Koordinaten- 
+system (S, (~) als Bedingung fiir die Profilkoordinate 6K die Gleichung 
+~K 
+S 
+I 
+1 f 
+., b(S, 5) Ws,(S, (~) d5 = ~- 
+q b dS. 
+(4.31) 
+0 
+0 
+Abb. 4. 
+Abb. 5. 
+Linearisiert man die Funktion b(S, d) und Ws,(S , (~) in der (5-Richtung, so erh/ilt man unter 
+Verwendung des fiir die wirbelhafte RelativstrSmung in der Bildebene giiltigen Zusammenhanges 
+~Wst 
+~wsn _ 
+a 
+dr 2 
+~-6- -- ~- -- 1 cos~ 09 ~ = ~ 
+(4.32) 
+die Gleichungen 
+~b(s, 0) 
+~(s, 6) = ~(s, 0) + ~ 
+v, 
+aWst(S, O) 
+(l 
+dq 
+) 
+Ws,(S, 6) = Ws,(S, 0) + 
+~ 
+6 = Ws,(S, o) + 
+-~ + t2 6. 
+Danach ergibt sich als Bestimmungsgleichung fiir die Profilkoordinate 
+bs 
+1{[1 
+d(c~) 
+U d(R)2 
+]b 
+d(b~) 
+} 
+1 f 
+Wst 
+6K ~- y 
+~ 
+-~ c--m ~ 
+sign o9 ~ + Ws~t 
+sin Zs dR = 
+-- 
+d~' 
+(4.33) 
+C m 
+cm'd ~ 
+-2 
+cmbR R 
+" 
+So erh/ilt man die Dickenverteilung des Profils in N/iherung erster bzw. zweiter Ordnung: 
+1 c,~ b R ~ q* b dg' 
+~(~) -- 2 Wst -b J % ~ 
+" ' 
+(4.34a) 
+h 
+~-M(-- 1 ~ ]/1 -k 4 M~(~)), 
+(4.34b) 
+wobei M den Quotienten der Koeffizienten der Glieder yon zweitem und erstem Grad in der Glei- 
+chung (4.33) bedeutet. Aus den vorigen Formeln der Dickenverteilung ist ersichtlich, dab die 
+Konturlinie der Saugseite der Skelettlinie n/iher liegt als der Druckseite, d. h., die singularit/iten- 
+tragende Skelettlinie f/illt mit der Symmetrielinie des Profils nicht zusammen. 
+Auf Grund der Gleichnng (4.31) ergibt sich die Bedingung der geschlossenen Profilkontur: 
+f c~ 
+q~* b~R d~' = 0. 
+(4.35) 
+Wird nun die Zirkulation und dann der Durchflul] der Relativstrtimung, die gleichzeitig wirbel- 
+und quellenhaft ist, beziiglich der in Abb. 5 durch ABCDA bezeichneten geschlossenen Kurve 
+aufgeschrieben, so ergeben sich 
+6K 
+~K 
+wst(S, O) + Wsn(S , dK) ddK 
+[" ~Wsn -~ 
+dSz~ 
+a 
+I 
+dr2 "~ 
+-dS Jr- ./ ~- 
+dd -- zv K ~ 
+-- 
+l cos ~. 09 
+~ dd, 
+J 
+0 
+0 
+
+=== S12 ===
+226 
+T. Czibere: Berechnung der Schaufelprofile und der StrSmung um die Schaufeln 
+Ingenieur.Archiv 
+flK 
+flK 
+-Ws.(S,O)+ws,(S, OK)~+ j as dO=-- 
+~wdS, O)dO. 
+0 
+0 
+Daraus erh/ilt man nach Integrieren und Zusammenfassen die Gleiehungen 
+Ws,(S, OK) + Ws.(S, dK) a~ 
+o, 
+oK) + 
+oK) =o 
+und somit die Konturgeschwindigkeit 
+1/ 
+ws: 
+VI @ \ dS ] 
+c,~ 
+(4.36) 
+C m 
+Es sei hierbei bemerkt, daB die Formel (4.36) der Konturgeschwindigkeit fiir die mit dem 
+Nasenpunkt nicht zusammenfallenden Punkte gilt. Im Nasenpunkt befindet sich n~imlich eine 
+Polstelle der Quellverteilung q* und demzufolge verlieren die soeben als Ausgang benutzten Glei- 
+chungen ihre Giiltigkeit in diesem Punkt. Aus strSmungsphysikalischen Bedingungen folgend ist 
+die Konturgeschwindigkeit im Nasenpunkt bei stogfreier Zustrfimung gleich Null. 
+Nachdem die Schaufelformen fiir einen jeden Teilkanal der 1Vfaschine in der Bildebene 2, 
+ermitteh wurden, miissen sie mittels der Abbildungsfunktionen (3.3) auf die entsprechenden mitt- 
+leren Stromflachen zuriicktransformiert werden. So erhalt man die doppeh gekrfimmte Schaufel 
+des Lauf- oder Leitrades, welche die in der Aufgabe gestelhen Bedingungen erfiillt. 
+5. Die L~sung der zweiten Itauptaufgabe. Bei der zweiten Hauptaufgabe der GitterstriSmung 
+sind die geometrischen Daten eines Schaufelrades gegeben und die StriSmungs- und Druckver- 
+hahnisse um die Schaufeln in Abh/ingigkeit yon der absoluten ZustrSmrichtung und der Drehzahl 
+des Schaufelrades gesucht. Dabei sind also die Singularit/itenverteilungen q* undo* zu bestimmen, 
+w/ihrend sie bei der ersten IIauptaufgabe vorgegeben sin& Die zweite Hauptaufgabe finder bei der 
+in der PraMs h~iufig vorkommenden Nachrechnung eines vorgegebenen Schaufelrades Anwendung. 
+Dabei kSnnen die theoretischen Kennlinien der Maschine bestimmt werden. 
+Die exakte Lfisung dieser Aufgabe fiihrt, wie aus der Theorie des ebenen Gitters bekannt 
+ist 1, auf ein Integralgleichungssystem, dessert LSsung hinsichtlich der praktischen, d.h. konkret 
+rechnungstechnischen Durchfiihrung derzeit noch auf Schwierigkeiten st•Bt. Sieht man yon der 
+exakten LSsung ab, welche die vorgeschriebenen kinematischen Bedingungen in jedem Punkt 
+der Schaufelkontur erfiillt, und ist man mit einer die kinematischen Bedingungen in einigen dis- 
+kreten Punkten erfiillenden N/iherungsl6sung zufrieden, dann kann die L~sung der zweiten Haupt- 
+aufgabe auf ein lineares Gleichungssystem zuriickgefiihrt werden. Fiir unsere nachfolgenden 
+Er~rterungen w/ihlen wit den letzten einfacher gangbaren Weg. 
+Die Singularitatenverteilungen q* und )p*, die die Schaufeln hydrodynamisch ersetzen, werden 
+nun in trigonometrische Reihen entwickeh. Die Reihe der Wirbelverteilung~* wird mit der 
+Winkelkoordinate O nacll Gleichung (4.6) in der Form 
+y*=2% A0ctg~-d- ~ 
+A. sin#O 
+(5.1) 
+p=I 
+angenommen. Die Reihe der Quellverteilung q* abet mug in einer anderen Form gewghlt werden: 
+q*=2%~B~ 
+k setgO-sin#O 
+; 
+(5.2) 
+dabei ist k s naeh der Gleiehung 
+.;~ sinlzOsinOdO 
+k~: ~ 
+f 
+(l+ 
+ao 
+0 
+zu bestimmen. Durch den Ansatz (5.2) fiir die Reihe der Quellverteilung werden die nedingung 
+der Kontinuitilt der GitterstrSmung und gleichzeitig die der gesehlossenen Profilkontur erfiillt. 
+Die Koeffizienten A s und BI~ der Reihen (5.1) und (5.2) werden im naehfolgenden durch die LS- 
+sung des auf Grund der kinematisehen StrOmungsbedingungen aufgestellten Gleiehnngssystems 
+bestimmt. 
+i Siehe FuBnote 2 yon Seite 215. 
+
+=== S13 ===
+XXXIII. Band 1964 
+T. Czibere: Berechnung der Schaufelprofile und der StrSmung um die Schaufeln 
+227 
+Setzt man die Reihen (5.11 und (5.2) in die Integralformeln (4.7) und (4.8) der induzierten 
+Geschwindigkeitskomponenten c~ und c~r ~ ein, so erhah man nach Integration die trigono- 
+metrischen Reihen 
+n 
+CEq~ -- S 
+gtt (ktt+ cos # 0), 
+(5.3 / 
+ctrt 
+s=l 
+n-1 
+%~- 
+A0+ ~AseostzO. 
+(5.4) 
+r 
+S=I 
+)[hnlich erh/ih man fiir die zwei Komponenten der als Gitterwirkung bezeichneten Gesclxwin- 
+digkeit % nach den Gleichungen (4.10) und (4.11) die Reihen mit den freien Koeffizienten A s 
+und B s 
+CG ~ 
+n--1 
+cm - 
+~y A,~,, + 
+B s (k, m0 -- ms), 
+(5.5/ 
+s=O 
+p=l 
+n--1 
+ZI 
+%~ -- 
+_~ A s mg -- 
+Bs (ks m0 -- h~s), 
+(5.6) 
+C m 
+s=O 
+S=t 
+wobei die Abkiirzungen 
+f 
+o 
+,r 
+o 
+m~ = T1 
+R(F) etg ~- d~' , 
+~0 = ~ ~ I(f) etg ~- d~', 
+I fR(F) sin 
+O' 
+, 
+- 
+1 fI(F) sin,uO, d~, 
+ms = -t~ 
+# 
+d~e' 
+ms = ~- 
+' 
+gelten. 
+# = 1, 2,..., n 
+Wird die Reihe der Quellverteilung q* in die Gleichung (4.14) eingesetzt, so erh~lt man ffir 
+die erste Ann~iherung der durch die Breitenveriinderung des Teilkanals induzierten Geschwindigkeit 
+(1) 
+~B~+~ 
+bR 
+~ 
+, 
+c m 
+% -- b +,-~ B sm~,, 
+(5.7) 
+/1=1 
+wobei abkiirzend 
+O 
+, 
+/ cos2 [~ f(kletgOi 
+)_~ 
+(z 
+) 
+:~ 
+69 
+sin 2 0] 
+ml-- 
+t 
+--sinO' 
+sin 0' d0' -F kl ~ -- 6) -- sin O ---~-+ 2 
+4 
+0 
+O 
+, 
+/cos~ bR;/. 
+0' 
+~RsiuO'dO" 
+k, 
+--sinO) 
+m, = ~ 
+[-~ J[t~, etg y -- sin # 69') 
++ 
+(2-- 0 
++ 
+0 
+sin (# -- 1) O 
+sin (/t + 1) O i 
+-}- 
+2 (be 
+1) 
+2 (tt + 1) 
+' 
+#----- 2, 3 ..... n 
+I 
+gesetzt wurde. Die Komponente CB~ ist in erster Annaherung, wie bereits erwiihnt, gleich Null. 
+Zur LSsung der zweiten Hauptaufgabe wird nur diese erste Anniiherung yon cBr angewendet. 
+Die zaklenmal3igen Auswertungen ergaben n/imlich, dab die weiteren Anniiherungen der dutch 
+die Breitenveriinderung induzierten Geschwindigkeit die Gestalt des Profils im Verh~iltnis zu der 
+mit dieser ersten Ann/iherung berechneten Profilgestalt nur kaum veriinderten und diese Ver- 
+iinderung kleiner ist als die Abweichung der Skelettlinie yon der Symmetrielinie des Profils. Folg- 
+lich ist es bei der LSsung der zweiten Hauptaufgabe hinreichend, die Berechnungen allein mit 
+dieser ersten Anniiherung nach Gleichung (5.7) durchzufiihreu. 
+Die freien Koeffizienten ~4g und B s der Singularitiitenverteilungen q* und y*, die fiir die 
+induzierten Geschwindigkeiten Parameter darstellen, werden nun auf Grund der als kinematische 
+Bedingungen vorgeschriebenen Gleichungen (4.29)und (4.34a) ermitteh. Nach Einsetzung der 
+Lieferzahl ~ ---- cm/U in die Gleichung (4.29) erh~ilt man ffir diesen Fall die erste kinematische 
+Bedingung 
+- 
+d'TSd~ \~(c~ -[- -~c(B1) 
+~ -~ Ccj / 
+c~cm -]- C G~c~ -~ CErnc, 
+~1 
+sign 09. 
+(5.8) 
+Dabei bedeutet ~s die Funktion der Skelettlinie. Im Falle eines vorgegebeuen Schaufelrades 
+ist abet die Skelettlinie unbekannt, deshalb muB man den Differentialquotienten d~s/d ~ aus der 
+
+=== S14 ===
+228 
+T. Czibere: Berechnung der Schaufelprofile und der StrSmung urn die Schaufeln 
+Ingeideur-Arehiv 
+Symmetrielinie des Profils berechnen, welche die Skelettlinie gut anniihert. Dies ist auch in Ver- 
+bindung mit der Gleichung (4.34a), die uns als zweite kinematische Bedingung zur Verfiigung 
+steht, in Betracht zu ziehen. Dementsprechend sind nun die Werte yon (~K an den beiden Seiten 
+der Skelettlinie gleich, und start der Geschwindigkeit Wst, deren Werte nach Gleichung (4.30) 
+an tier Saug- und Druckseite verschieden sind, wird der Mittelwert dleser Geschwindigkeits- 
+werte genommen. Auf Grund der Gleichungen (4.34a) und (4.30) ergibt sieh also die zweite kine- 
+matische Bedingung in der Form 
+c(B)~-~ cG~ 
+-~[ c~n 
+cG~ 
+1[r~2 ' 
+]dr/s 
+]/1 
+[d~s-]Z l-~-~ f q*--b d~' 
+(5.9) 
+cc~ -~- -- 
+-- + CEq~ 
+-- + 
+-~ t~ } sign ~oJ ~ 
+= 
++ \ d~ ] 2 6 K 
+c,~ b~ 
+" 
+Cm 
+Cm 
+grit 
+. 
+Cm 
+[ Cm 
+Cm 
+Wenn man in jeder der beidcn Reihen yon q* und 7" n Koeffizienten bestimmen will, dann 
+muB man 2 n Unbekannte aus einem linearen Gleichungssystem von 2 n Gleichungen berechnen. 
+Diese 2 n Gleichungen kSnnen in solcher Weise angegeben werden, dab die beiden kinematischen 
+Bedingungen nach den Gleichnngen (5.8) und (5.9) in n diskreten Punkten der Syrnmetrielinie des 
+vorgegebenen Schaufelprofils erffillt werden. Diese n Aufpunkte w011en wir l~ings der Schaufel 
+so vertei]en, dab die Abszisse des r-ten Aufpunktes durch die Gleichung 
+~(.) __ 4v-- 
+1 leos2 
+(v = 
+1, 2 ..... 
+n) 
+4n 
+bestimmt werden soll 1. So ergibt sich das in Frage kommende Gleichungssystem in der Form 
+g=O 
+tt=l 
+Z 
+Ag o;-i~ v ~- Z 
+Bl~t" -- 
+bR 
+1 /r~\ z . 
+{d~s i 
+(5.10b) 
+#=0 
+ff=l 
+wobei Ag und B. die zu bestimmenden Unbekannten sind und ~.~, fl.~, ~.,, ft.. die durch die 
+gegebene Gittergeometrie bestimmten Koeffizienten des Gleichungssystems bedeuten: 
+= 
+too. - 
+o, 
+L" 
+1, 
+= 
+/~s\ 
+cos ff 0,,, 
+- 
+v-, 
+f ( 
+o, 
+) 
+- 
+, 
+[d~s]2 l cos2 b~ 
+b k ctg 
+-- sin # O' sin O' dO'. 
+fit,,' = k. a o ~ -- a. ~ + m.. -- 
++ k d~ 1,, 2 6~, b. 
+~ 
+" 
+Y 
+0 
+Auf den rechten Seiten der Gleichungen (5.10) treten die Werte z-= c~/c~ und ~ als freie 
+Parameter auf, wiihrend die anderen GrSBen aus den geornetrischen Daten des Schaufelrades in 
+den festgestelhen Aufpunkten berechnet werden kSnnen. Da die Ausdriicke auf den rechten Seiten 
+der Gleichungen (5.10) von den GrSfJen ~ nnd II~ linear abh/ingen, sind auch die Unbekannten Ag 
+und Bg, d, h. die Koeffizienten der Reihen (5.1) und (5.2) der Singularitiitenverteilungen lineare 
+Funktionen dieser beiden GrSgen. Entsprechend werden diese Koeffizienten Ag und B# in folgender 
+Form gesucht : 
+A~ -= A~0 + A.~ ~- At,~ -- 
+(ff = 0, 1 ..... 
+1), 
+(5.11a) 
+/1 
+B 
+1 
+B~ = B.o + B#,~;r -~- 
+~ ~ 
+(ff ~-- 1, 2 ..... 
+n), 
+(5,11b) 
+wobei Ag 0, Au~, At.~, und B~0, B.~, Bu~ neue, zu ermittelnde Konstanten sind. Endlich muB 
+man also zur Bestirnmung der yon dem Betriebszustand der Maschine abhiingigen Koeffizienten 
+1 Siehe FuBnote 2 yon Seite 215, 
+
+=== S15 ===
+XXXIII. Band 1964 
+T. Czibere: Berechnung der Schaufelprofile und der StrSmung um die Schaufeln 
+229 
+der Singularitiiten q* und 
+* drei lineare 
+rt--1 
+A~o a~ + 
+~=0 
+n--1 
+~' A~ o at,~ + 
+11=0 
+n--1 
+g=0 
+n--1 
+u=O 
+n -- 1 
+F=0 
+rt--1 
+A.~ ~. + 
+p=O 
+Gleiehungssysteme mit je 2 n Unbekannten 15sen: 
+tt 
+bR 
+~" 
+' 
+(5.13) 
+B~ fip~ = -- 
+sign m, 
+#=1 
+.-=1 
+\R/ idS/v 
+(5.12) 
+(5.14) 
+Diese drei Gleichungssystem e beziehen sich auf den allgemeinen Fall des rotierenden Schaufel- 
+rades mit Profilschaufeln. Wenn es sich um ein stehendes Leitrad mit Profilschaufeln handeh, 
+mug man nur die ersten zwei Gleichungssysteme auflSsen, weil die Koeffizienten A~ und B~ in 
+diesem Fall nur yon dem Parameter x abMngen. Sind die Schaufeln beim rotierenden Schaufel- 
+rad ,,unendlich dfinn", d. h. nicht profiliert, so verschwinden die Koeffizienten Bg undes miissen 
+drei Gleichungssysteme mit je n Unbekannten aufgelSst werden. Und endlich fSllt im Falle eines 
+stehenden Leitrades mit nicht-profilierten Schaufeln das dritte Gleichungssystem weg, da die 
+Winkelgeschwindigkeit co in diesem Fall gleich ?gull ist. 
+Nach der Bestimmung der Koeffizienten der Singularit~iten kiSnnen die Geschwindigkeitswerte 
+in den Aufpunkten ermittelt werden: 
+ct Ov 
+n--1 
+ov 
+A oet~ ~ +,~ A vsinuOv 
+{ws~ I _/cos 2 b. 
+B,~ 
+etg 
+sin F O' 
+O' 
+.=1 
+\%/,, 
+20K,,b,, 
+~ 
+. 
+~--- 
+sin 
+aO'• 
+]/ 
+(d'sl ~ 
+o 
+1 + \~g-] 
+wobei das obere Vorzeichen vor dem zweiten Glied der rechten Seite sich auf die saugseitige und 
+das untere Verzeichen sich auf die druckseitige Geschwindigkeit bezieht. 
+Fiir die Berechnung der Konturgeschwindigkeit steht uns die bei der ersten Hauptaufgabe 
+abgeleitete Formel (4.36) zur Verfiigung. 
+Die Ablenkung, die durch das Schaufelrad gew~hrleistet wird, kann durch Integrieren der 
+Wirbelverteilungy* zwischen den Ein- und Austrittspunkten berechnet werden. Naeh der Ein- 
+fiihrung der Bezeichnungen 
+2G~ -~Teos2 
+Ao~+ 
+ergibt sieh die Ablenkung in Abh~ngigkeit yon dem dureh ~ und q) gekennzeiehneten Betriebs- 
+zustand in der Form 
+G 
+Ac~=! f ~d~=2(Go+G"z+G~o~ 
+m 
+t 
+. 
+(5.15) 
+Es ist zweckm~iBig, start des Parameters z die absolute ZustrSmrichtung, d.h. den Weft yon 
+ctg al, als Parameter einzuflihren und die das Schaufelrad hydraulisch kennzeichnenden GrSBen 
+in Abhangigkeit yon den Parametern ctg c h und ~ anzugeben. Zwischen den Parametern ~, ctg a I 
+und z gilt 
+-- 
+G 
+1 
+(a.16) 
+G~+I ~ctgaa--G 0- 
+~- 
+. 
+
+=== S16 ===
+230 
+T. Czibere: Berechnung der Schaufelprofile und der StrSmung urn die Schaufeln 
+Ingenleur-Archiv 
+Die dimensionslosen Meridiangeschwindigkeiten sind vor nnd hinter dem Gitter wegen der 
+ver~nderlichen Breite des Teilkanals verschieden: 
+cl ~ _ bR 
+c2 ~ 
+bR 
+- 
+(5.17) 
+Cm 
+b 1 ~ 
+Cm 
+b e 
+Die Umfangskomponente der absoluten Geschwindigkeit vor bzw. hinter dem Gitter ergibt 
+sieh auf Grund des Gesehwindigkeitsdreieeks unter u 
+der Ablenkung naeh Gleiehung 
+(5.15) zu 
+cln--bnetgal'c~ 
+bx 
+C2~cm ll--G~bRetgc~l--~GG,.(G~ 
+1 
+1 
+. 
+(5.18) 
+Im Falle stogfreier Zustrfmung verschwindet der Koeffizient A 0 des ersten Gliedes der trigo- 
+nometrischen Reihe yon 7", da in diesem Falle keine Saugspitze im Nasenpunkt des Profils auf- 
+tritt, die sonst beim Stog immer hervorspringt. Bei einer yon dem stogfreien Zustand abweichenden 
+ZustrSmung mug n/imlich die Profilnase entweder yon unten oder yon oben umstrSmt werden, 
+infolgedessen tritt im Nasenpunkt ein sehr groger Geschwindigkeitswert und damit gleichzeitig 
+eine Saugspitze auf. Bei stogfreier ZustrSmung gilt also die Gleichung 
+A 
+1 
+0, 
+(5.19) 
+Ao= Aoo 4- Ao~* 4- 
+o~(v,= 
+wobei die zum stof~freien Zustand gehSrigen Gr6gen mit Stern bezeichnet sind. Es gilt auch dabei 
+der Zusammenhang (5.16), mittels dessen nach Einsetzen in die Gleichung (5.19) die zur stogfreien 
+Zustr6mung gehSrige Lieferzahl ~* in Abhfingigkeit yon der ZustrSmrichtung erhalten wird 
+~, = 
+A0~ (G, + 1) - Ao~ G~ 
+(5.20) 
+A0 z (G o 
+bnbl ctg ~1/, 
+1) 
+- 
+! - A0o (G~ + 
+Bei Turbinen ist der Fall der drallfreien Abstrfmung ein ausgezeichneter StriJmungszustand, 
+bei dem der absolute Austrittswinkel a e eben 90 ~ bzw. ctg ae Null betrfigt. Die Lieferzahl ~d fiir 
+diesen Fall ergibt sich in Abh~ngigkeit yon der ZustrSmrichtung in der Form 
+~d ~-- 
+2 G~ 
+(5.21) 
+bR 
+(1--G.)~-I ctg~l--2G O 
+Mit Hilfe der Wurzeln der Gleichungssysteme (5.12) bis (5.14) kann die Druckzahl~th als 
+Funktion der Lieferzahl ~, d.h. die theoretische Kennlinie der Maschine ermittelt werden. Auf 
+Grund der Eulerschen Turbinengleichung ergibt sich die theoretische Druckzahl ~th mit Hilfe 
+der dimensionslosen Ein- und Austrittsgeschwindigkeit in der Form: 
+2 g Hth 
+2 sign co ( c1-~ -- c2 ~\ -- 
+Y)th -- R ~ ~o 2 -- 
+\% 
+c~) q~" 
+(5.22) 
+Wird die Ablenkung nach Gleichung (5.15) in die vorige Gleichung eingesetzt, so wird die 
+theoretische Druekzahl ~th als Funktion der Lieferzahl ~ erhalten: 
+__ 4 sign ~ 
+(GoGbRctg~l)~], 
+(5.23) 
+wobei der absolute Zustrfmwinkel~l als Parameter auftritt. 
+Die theoretischen Kennlinien beziiglich eines Teilkanals sind also Geraden, deren Neigung yon 
+der ZustrSmrichtung abhangt. Dies bedeutet, dab je eine Kennlinie zu jeder Stellung der Leit- 
+vorrichtung vor dem Gitter gehSrt. Die Kennlinien des ganzen Laufrades kSnnen mit Hilfe der 
+Kennlinien der Teilkan~ile bestimmt werden, indem die Teilkanale als zueinander parallel geschal- 
+tete Maschinen betrachtet werden. 
+6. Zusammenfassung. Die vorliegende Arbeit befaBt sich mit einem Berechnungsverfahren, 
+dem unter der Voraussetzung einer reibungslosen und inkompressiblen Fliissigkeit die Theorie der 
+hydrodynamischen Singularit~iten zu Grunde gelegt ist. Es ist einerseits zum Entwurf der Be- 
+schaufelung, andererse~ts Zur Berechnung der StrSmung um die Schaufeln yon halbaxial durch- 
+strSmten Masehinen mit ver~inderlicher Breite geeignet. Das dargelegte Verfahren kann auch im 
+Fall stark gewSlbter Schaufelprofile verwendet werden, und es enthalt als Spezialfall den Fall 
+sowohl der axialen wie auch der radialen Beschaufelung. 
+(Eingegangen am 1. August 1963.) 
+Ansehrift des Verfassers: Dr. techn. Tibor Czibere, Hungaria krt. 12--14/A, Budapest VIII (Ungarn). 

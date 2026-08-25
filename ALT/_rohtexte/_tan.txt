@@ -1,0 +1,1664 @@
+
+===== S1 =====
+C. S. Tan 
+Gas Turbine and Plasma 
+Dynamics Laboratory, 
+Massachusetts Institute of Technology, 
+Cambridge, Mass. 02139 
+W. R. Hawthorne 
+Cambridge University 
+Engineering Laboratory, 
+Cambridge, England 
+J. E. McCune 
+Gas Turbine and Plasma 
+Dynamics Laboratory, 
+Massachusetts Institute of Technology, 
+Cambridge, Mass. 02139 
+C.Wang 
+Tsing Hua University, 
+People's Republic of China 
+Theory of Blade Design for Large 
+Deflections: Part II—Annular 
+Cascades 
+A method of designing highly loaded blades to give a specified distribution of swirl 
+is presented. The method is based on a newly developed, three-dimensional 
+analysis. In the present application, the flow is assumed to be incompressible and 
+inviscid (the annulus has constant hub and tip radii), and the blades are of 
+negligible thickness. A simple free vortex swirl schedule is assumed. The flow 
+velocity is divided into circumferentially averaged and periodic terms. The Clebsch 
+formulation for the periodic velocities is used, and the singularities are represented 
+by periodic generalized functions so that solutions may be obtained in terms of 
+eigenfunctions. The blade profile is determined iteratively from the blade boundary 
+condition. Results from the computer program show how blade number, aspect, 
+and hub-tip ratios affect the blade shape. The blade profiles for a given swirl 
+schedule depend not only on the aspect ratio but also on the stacking position (i.e., 
+the chordwise location at which this thin blade profile is radial), and so too do the 
+mean axial and radial velocities. These effects occur whether the number of blades 
+is large or small, and we conclude that even in incompressible flow the blade 
+element or strip theory is not generally satisfactory for the design of high-deflection 
+blades. The analysis derives the geometrical conditions for the blade profiles on the 
+walls of the annulus which are needed to satisfy the wall boundary conditions in the 
+idealized flow, but which in any practical example will be modified by the presence 
+of wall boundary layers and blade thickness. In the limit when the number of blades 
+approaches infinity, a bladed actuator duct solution is obtained. The conditions for 
+the blade profile at the walls are absent, but the stacking position and aspect ratio 
+still affect the axial and radial velocity distributions for the same swirl schedule. 
+1 
+Introduction1 
+This is the second of two papers describing the first stage in 
+the development of an analytical method for designing three-
+dimensional blade profiles for axial compressors and turbines 
+to produce large deflections and specified whirl or tangential 
+velocities. Several authors [2-5] have described methods of 
+designing three-dimensional blade profiles 
+for 
+small 
+deflections in which the blade introduce only small velocity 
+perturbations and a linearized theory may be used. The large 
+deflection nonlinear theory has been developed in the first 
+instance for a single row of blades in annular ducts of con-
+stant hub and tip radius. The fluid is assumed to be in-
+compressible and inviscid and the blades are assumed to have 
+zero thickness and incidence so that there are no stagnation 
+points at the leading edges. After geometrical parameters such 
+as hub-tip ratio, number of blades, blade axial width, and 
+For the nomenclature, see Part I [1] or as explained in text or as shown in 
+figures. 
+Contributed by the Gas Turbine Division of THE AMERICAN SOCIETY OF 
+MECHANICAL ENGINEERS and presented at the 28th International Gas Turbine 
+Conference and Exhibit, Phoenix, Arizona, March 27-31, 1983. Manuscript 
+received atASME Headquarters December 22,1982. Paper No. 83-GT-125. 
+rotational speed have been chosen, as well as the overall 
+deflection, the schedule of pitchwise averaged tangential 
+velocity, Ve, is prescribed at all points within the blade row. 
+We have adopted the Clebsch formulations of the equations 
+of motion as in previous work by the authors and others on 
+the nonaxisymmetric flows entering axial compressor blade 
+rows, as well as blade wake flows and secondary flows [6-10]. 
+The equations and the nonlinear boundary condition on the 
+blade surface are solved for the blade shape in a simple 
+iterative manner. The resulting solution not only gives the 
+blade shape but also the pressure distribution — and the entire 
+flow field if desired. 
+The calculation procedure does not rely on any of the 
+numerical schemes based, for instance, on the finite dif-
+ference or finite volume methods which have been developed 
+for the calculation of flow through blades of given shape 
+[11,12]. The governing equations are solved by classical 
+methods, i.e., all the variables determining the flow and blade 
+profiles are expanded in series of smooth eigenfunctions [13], 
+e.g., 
+Fourier 
+and Bessel functions 
+and 
+Chebyshev 
+polynomials. These spectral methods [14] are capable of 
+giving accurate results and establishing blade profiles which 
+354/Vol. 106, APRIL 1984 
+Transactions of the ASME 
+Copyright © 1984 by ASME
+Downloaded From: http://gasturbinespower.asmedigitalcollection.asme.org/ on 01/28/2016 Terms of Use: http://www.asme.org/about-asme/terms-of-use
+
+===== S2 =====
+can then be used to test finite difference and other numerical 
+methods. 
+In the first paper ]1] the development of the method for the 
+two-dimensional flow through a linear cascade has been 
+reported; and it has been shown that the shape of the thin 
+blade profile can be obtained by an iterative method using a 
+Clebsch formulation of the equations for the velocity. In this 
+paper the method is extended to the three-dimensional an-
+nular blade row. The boundary conditions at the annular 
+walls, i.e., at the hub and tip, and the Kutta condition at the 
+trailing edge require special consideration. It was found 
+necessary to introduce an appropriate blade shape near the 
+walls if computational difficulties were to be avoided. The 
+determination of the blade shape from the boundary con-
+dition, i.e., no flow normal to the blade surface,, requires the 
+specification of some stacking condition, for example, that 
+the leading edge be radial. When the number of blades ap-
+proaches infinity, a limiting case described as the "bladed-
+actuator duct" is obtained. It is shown that even in this case 
+the shape of the blade profile depends on the way in which 
+each blade profile is stacked radially in relation to the ad-
+jacent blade profiles. 
+2 
+Formulation of Equations and Boundary Con-
+ditions 
+In the Clebsch formulation, the velocity vector V is written 
+in terms of three scalars 4>, X, n arranged in the form 
+Y=V<£ + \VAt 
+(1) 
+where <j> is the "potential" or irrotational part and term XV/i 
+accounts for the rotationality of the flow (see Lamb [15], 
+p. 248). By taking the curl of equation (1), we obtain the 
+vorticity as 
+fl=V\xVfi 
+(2) 
+The Clebsch formulation has been used extensively in 
+studies of rotational flows, e.g., shear and skew flow [10] 
+wake flows [6,8,9], and in nonaxisymmetric flows, i.e., inlet 
+distortion studies [6,7]. The scalars X and JX are related to 
+appropriate physical surfaces in the flow, e.g., Bernoulli 
+surfaces (constant stagnation pressure, etc.), sheets of vor-
+ticity (wakes from blades) and drift surfaces. In this paper, we 
+shall relate the scalars X and /* to the blade circulations and a 
+function of the blade shape. 
+In Part I [1] the Clebsch approach was developed for the 
+two dimensional cascade. The same approach will be further 
+developed here for the blade-to-blade flow in the annular 
+blade row. 
+2.1 Vorticity and Velocity in the Blade Row. 
+We assume 
+that the fluid is incompressible and inviscid and that a single 
+row of blades of specified axial extent and negligible thickness 
+is to be designed to produce a given mean tangential velocity 
+in a long annular duct of constant hub (inner) and tip (outer) 
+radii, i.e., r = h and 1, respectively (see Figs. 1 and 2). 
+The blade shape is given by 
+a = d-f(r,z) 
+= m2T/B 
+(3) 
+where B is the number of blades and m is zero or an integer. 
+The leading and trailing edges are at z = 0 and z = c, 
+respectively. 
+We shall assume that the flow is irrotational throughout so 
+that the only vorticity is the bound vorticity in the blade 
+surfaces and there is no trailing vorticity due to spanwise 
+variation of circulation about each blade. In the example to be 
+presented, constant circulation (free vortex) blading will be 
+assumed, and in fact we shall at first assume that 
+rV6=rVe(z) 
+(4) 
+Journal of Engineering for Gas Turbines and Power 
+within the blade row, where the superscript " - " defines a 
+tangential mean, viz., 
+P 
+(• 2-r/B 
+2TT J o 
+where the integral is taken over the complete blade pitch 
+including the blade. 
+As all the vorticity is contained in the blade surfaces, we 
+may express it in terms of a periodic delta function, following 
+closely the formulation in Part [1], 
+B = V x V = ( V f K ( X V # „ ( a ) 
+(6) 
+where 
+r. 
+00 
+OO 
+dp(a)=-^ 
+J^ 
+K<x-m2-K/B)= 
+]£ 
+exp(imBa) 
+(7) 
+" 
+m= -co 
+m= — oo 
+(seeLighthill[16]) 
+The mean value is then obtained by noting that 
+B r27r/B 2TT 
+5 ( a ) = _ 
+—8(a-m2T/B)da=l 
+(8) 
+27rJo 
+B 
+so that 
+fi = v xV = (VrF eX Va) 
+(9) 
+or 
+. 
+f l 3 
+- 
+8 - 
+d - l d - " ) 
+<-r dz 
+dz 
+dr 
+r dr 
+) 
+which offers a convenient check on the r- and z-components 
+of (9). 
+Similarly, the velocities can be split into a mean velocity, V, 
+and a periodioc velocity, v; when 0 < z < c. 
+y=vMr,z)+rVBVa=erVr 
++ etVe+ezVz 
+(11) 
+where er, e9, ez are unit vectors in the r-, 6- and z- directions, 
+directions. 
+In the region 0 < z < c, again following the analysis given 
+in Part I, we may write 
+v 2 = V02-S(a)VrK, 
+(12) 
+where 
+CO 
+S'(o;) = 2Re^e''" f i a 
+(13) 
+and 
+S(a) = 2 R e £ — - 
+(14) 
+We can now derive the complete expressions for the mean 
+and periodic velocities but, before doing this, we consider the 
+boundary conditions at the hub and tip and on the blades, and 
+the Kutta condition at the trailing edge. 
+2.2 A Kinematic Condition for the Blade Camber Line at 
+the Boundary Walls 
+At the hub and tip both the mean and the periodic velocity 
+normal to the walls must be zero. These boundary conditions 
+can and will be satisfied by appropriate adjustments to the 
+constants in the expressions for the velocities. It is, however, 
+possible and necessary to deduce an important condition 
+which materially assists in the computation of the blade shape 
+at the hub and tip. 
+We first write the Kutta-Joukowski relation between lift 
+and circulation in the form 
+p\blxq 
+= (p~-p 
++ )Va 5p(a) 
+(15) 
+APRIL 1984, Vol. 106/355 
+Downloaded From: http://gasturbinespower.asmedigitalcollection.asme.org/ on 01/28/2016 Terms of Use: http://www.asme.org/about-asme/terms-of-use
+
+===== S3 =====
+Fig. 1 Annular blade row of constant hub and tip diameter 
+0 
+© 
+Fig. 2 Annular blade row: notation 
+where p + is the pressure on the upper surface and p ~ is the 
+pressure on the lower surface. In other words, the pressure 
+goes from p~ to p + as 6 increases across the blade. Because 
+the (relative) stagnation pressure is constant 
+2 
+2 
+(16) 
+(17) 
+(18) 
+(Note that V W=(V+ + V")/2} so that (15) becomes 
+YWXQ = VW.(Y+ - V - ) V a 8 „ ( a ) 
+Further we note that 
+Y wXl].Va = Yw(Y + - Y ~ ) V a . V a 5 p ( a ) 
+or 
+Yw-fiX V a = Y w ( Y + - Y ~ ) | V a l 2 5 p ( a ) 
+from which we deduce that we may satisfy this equation by 
+writing 
+fix Va 
+(Y+ -Y")M«) = -TZT-TT +Kv<* 
+where K is an arbitrary function. However, we know that V + 
+and V ~ lie in the blade surface so that 
+(Y+-Y")'Va5p(a) = 0 
+Q x V a - V a 
+,,, 
+,, 
+= ^ - i 
+-.— 
++K\Va\2 
+IVal 2 
+The first term on the right-hand side is zero, being a triple 
+vector product with two vectors the same so that K = 0. 
+Hence 
+(Y+-Y~)s*(«)= 
+fix Va 
+IVal 2 
+(19) 
+If the blades are rotating, we substitute the relative velocity, 
+W, for the absolute velocity V, in equations (15) to (19) but 
+note that W + - W " = V - V ~, so that (19) applies to both 
+rotating and stationary blade rows. In physical terms (19) 
+represents the fact that the bound vorticity lies in the blade 
+surface and is at right angles to the vector difference between 
+the velocities on upper and lower surfaces. 
+We now introduce the wall boundary conditions at r = h 
+and 1 by letting n represent the unit vector normal to the wall 
+n . V + = !!• V 
+= Oor 
+n*(Y+-Y~)M«) = n. 
+!XVa 
+IVal 
+= 0 
+(20) 
+Now Q = VrVg x V a may be substituted for ft in the above 
+equation because the multiplying constant 2T/B does not 
+affect the result. 
+Hence 
+or 
+H'((VrF»XVa)xVa) = 0 
+n . ( ( V a . V r F 8 ) V a - ( V a ' V a ) V r F ( ) = 0 
+(21) 
+For the coordinate system of Fig. 1, n = e r and (21) becomes 
+, df 
+df_ drVg 
+/ , . _ , / df \ 2\ drV„ 
+dz 
+dr 
+dz • M f n ^ " (22) 
+which must be satisfied at the hub and tip, i.e., at r = h and 
+1.0. As rV$ is specified, (22) leads to a relationship between 
+df/dr and df/dz at the wall. If, as in the present example, 
+drVg/dr is zero at the wall (and indeed everywhere), then 
+df/dr must be zero there. At first sight, this condition may 
+seem surprising, since it appears to be possible to violate it in 
+practice without any ill effects. However, the flows studied 
+here are irrotational and inviscid, and there is no attempt to 
+model the wall boundary layers. In this idealized flow con-
+dition (22) is merely a consequence of applying the wall 
+boundary condition Vr = 0 at r = h,\. It is a consequence 
+which would be eventually arrived at in a convergent com-
+puting process. We use it to shorten computing time and 
+prevent divergence. 
+Condition (22) can be shown to be equivalent to the con-
+dition that the component of bound vorticity tangential to the 
+wall must vanish at the wall. Such a condition is required to 
+avoid the infinitely large induced velocities associated with 
+discrete vortices near the walls. It has been noted by L.H. 
+Smith [17], C.S. Tan [8,9], and A. Falcao [18], and is 
+discussed further in section 4. 
+When drVe/dr is not zero at the wall it appears to be 
+possible to obtain other values for df/dr, but it should be 
+noted that drVe/dz and df/dz may vanish at points on the 
+blade surface at the wall leading to absurdly large values of 
+df/dr. For the sake of convenience and pending further in-
+vestigations into methods of representing wall boundary 
+layers for design methods, it seems desirable to make drVg/dr 
+zero at the walls. This condition is not unfamiliar as it has had 
+to be imposed in the study of flows in blade wakes [8,9,17] 
+when no wall boundary layers are represented. 
+Although in practice there will be boundary layers and 
+viscous effects on the walls, failure to use functions for / 
+which satisfy the boundary condition (22) was found to lead 
+to instabilities in the numerical calculations. 
+2.3 
+Kutta 
+Condition 
+at the 
+Trailing 
+Edge 
+of 
+Blades. 
+Substituting for ft from equation (6) in equation 
+(15), we have 
+356/Vol.106,APRIL1984 
+Transactions of the ASME 
+Downloaded From: http://gasturbinespower.asmedigitalcollection.asme.org/ on 01/28/2016 Terms of Use: http://www.asme.org/about-asme/terms-of-use
+
+===== S4 =====
+2TT 
+PYb/X -g (VrK„X Va)5p(a) = (p- - / ? + ) V a«5„ (a) 
+or 
+V w x ( V r K , X V « ) = ^ ^ - ^ V a 
+(23) 
+By making use of vector product formulae, equation (23) 
+can further be rewritten as 
+( Y w ' V t t ) V r K < - ( V w . V r K 8 ) V t t = ^ 
+{P 
+~P + 
+)Va 
+2ir 
+p 
+However, the boundary condition at the blade requires 
+Y w V a = 0 
+so that this equation becomes 
+B 
+(P~-P+) 
+VW.V/-K, = -
+(24) 
+2ir 
+p 
+The Kutta condition demands that the pressure be con-
+tinuous at the trailing edge; thus, we have, at the trailing edge 
+that 
+V w.VrK, = 0 
+drVe 
+drVe 
+V 
++ V 
+=0 
+!» 
+dz 
+rb> dr 
+drV» 
+ds 
+= 0 
+(25a) 
+(25b) 
+where * denotes distance along the blade in the direction of 
+y«. 
+In the example chosen in the report drVe/dr 
+=0, hence 
+drVe/dz = 0 at the trailing edge. 
+2.4 Blade Boundary Conditions and Stacking. The 
+boundary condition on the blade may be written as for the 
+two-dimensional cascade, but allowing for blade rotation. 
+W w V a = 0 
+'bl 
+9/ 
+Va 
+- df 
+F , f 
+= - - u - K r - f + T w . V a 
+(26a) 
+dz 
+r 
+or 
+or 
+df 
+K ~ * - 
+r 
+" + ( K " 
+- 
+df 
+-V 
+) — 
+' 
+z) dz 
++ vw» Va 
+- df 
+r dr 
+(26b) 
+The equations are to be solved for/by iteration, subject to 
+the boundary conditions on the walls and at the leading and 
+trailing edges. 
+The solutions for / are obtained by integration of (26) 
+which cannot be completed without an integration constant in 
+the form of some initial condition on / . One such condition 
+would be, for instance, that the leading edges of the blades are 
+radial. We need therefore to define a "stacking position," z 
+= zs, where f(r,zst) 
+= fst(r) would give the required initial 
+condition for the generation of the blade profile. 
+At the stacking position the blade need not be radial but 
+may take any prescribed shape, but for radial stacking 
+position at z = zst, we put/(r,zJ() = 0. 
+3 
+Equations for Velocities and Blade Shape 
+In this section we obtain expressions for the mean and 
+periodic velocities which may then be used in the blade 
+boundary condition (26) to obtain the blade shape by 
+iteration. 
+3.1 The Mean 
+Velocity and the Bladed 
+Actuator 
+Duct. The mean velocity may either be formulated using the 
+Clebsch expression of (11) or in terms of the more familiar 
+Stokes' stream function which has been used in through-flow 
+and actuator disc calculations. 
+Both forms are useful and can be developed for the three 
+regions, the upstream region, the blade region and the 
+downstream region, corresponding to regions 1, 2, and 3 in 
+Fig. 2. We shall use the Stokes' stream function here; the 
+Clebsch expression is given in [20]. 
+Let 
+l av 
+- 
+l d\p 
+V = 
+— 
+V = 
+1 
+r dz ' 
+z 
+r dr 
+(27) 
+where \p = ip(r,z). These expressions satisfy the continuity 
+equation and give from (10) 
+b1^ 
+i a^ 
+d2i 
+dr2 
+r dr 
+dz2 
+(28) 
+Now Qe = 0 in regions (1) and (3) of Fig. 2 so that we can 
+construct solutions 
+^ . = V ^ » + D 
+Ape*?*rRp(r) 
+p=i 
+h='TK~+LCP<;-^ZrRp(r) 
+z
+ 
+P=i 
+(29) 
+(29) 
+In region (2) 
+S!, = e > V r K , X V a 
+(30) 
+so that the solution for \f/2 will contain an inhomogeneous part 
+r2 
+ife = 4- n - + £ rRp (r) (Bple^ 
++Bp2e~^+Zp 
+(z)) 
+L
+ 
+P=\ 
+(31) 
+The solution is then obtained conventionally by substituting 
+the expressions for \p in (28), separating the variables, ap-
+plying the boundary conditions on the walls of the annulus, 
+and matching the flow at the trailing and leading edges. 
+The results are for region (2) 
+Vr = 
+K-
+1 Y^ 
+fc 
+„ i „ drVe 
+~2 
+LR
+P(r)]oSgn(z-t)e-^^" 
+- ^ 
+f' 
+df 
+• r . - i E v M s ; . - ^ 
+(32) 
+\: 
+df 
+rRp(r)-fdrdt 
+p 
+dr 
+(33) 
+where 
+^ = ^ ( W > - ^ ^ . ( V ) ) 
+04*) 
+with 
+^=$>(w)-^r l (x W)V 
+7 1(\,A)r 1(X ;,)-7 1(\,)y 1(\,A)=0 
+(346) 
+(34c) 
+and 
+Journal of Engineering for Gas Turbines and Power 
+APRIL 1984, Vol. 10^/357 
+Downloaded From: http://gasturbinespower.asmedigitalcollection.asme.org/ on 01/28/2016 Terms of Use: http://www.asme.org/about-asme/terms-of-use
+
+===== S5 =====
+4.(V) -
+R°Ar): 
+YdK) r0(V) 
+Viv„ 
+(35) 
+and sgn (x) = + 1 for* > 0, = - 1 forx < 0. 
+In the above analysis we have written 
+rVe = rVe(z) 
+and set y = dr Ve/dz - 0 at z = 0 and c, to satisfy the Kutta 
+condition and to give zero incidence at the leading edge. 
+Before developing equations for the determination of the 
+periodic velocity, v, it is useful to consider the limiting case 
+when the number of blades, B, approaches infinity. As B — 
+oo, v — 0 so that the last term in (26), v w > V a - 0 , and 
+V" 
+" 
+'•' 
+(36a) 
+- df 
+V — 
+z dz 
+- a/ 
+. v — 
+r dr 
+This equation has two unknowns, / , and say, i^; it may be 
+written 
+r dr dz 
+W 
+df 
+Va 
+rdz dr 
+(36b) 
+If a unique solution is to be obtained, another equation 
+relating \p and/is also required. It is clearly given by (28), viz: 
+d2j, 
+'drT 
+d$ 
++ 
+d2J, _JdrVe 
+df 
+drV, df \ 
+V dz dr 
+dr dz ' 
+(37) 
+To complete the limiting case a stacking condition must be 
+prescribed and the Kutta condition (25) must be satisfied. 
+The wall boundary condition (22) does not apply to the 
+actuator duct because Y + an(A Y~ a r e n o t relevant. In fact, 
+(22) is now replaced by an equation obtained by dif-
+ferentiating (36ft) with respect to r, viz: 
+d / l d^ 
+dr V r dr / dz 
+r dr 
+3 2 / 
+d2i 1 
+drdz 
+drdz r 
+d\j/ d 1 df 
+dz dr r dr 
+1 drVe 
+r2 dr 
+df_ 
+dr 
+(38) 
+Substituting for d/dr [1/r d^/dr] in the first term from (37) 
+and putting dty/dz = 0 at the wall, we obtain for r = h and 
+1.0, 
+df 
+df d ... ( \ 
+/ df\2^ 
+d 
+dr dz dz ">-&<%)')*• 
+-rV» + 
+dz 
+d2^ 1 df_ 
+dr 
+-rV, 
+1 9^ 
+1S7 
+a2/ 
+(39) 
+drdz r dr 
+r dr drdz 
+Equation (22) is obtained when the r.h. s of the above equation 
+is zero, a condition which will not be normally obtained in the 
+actuator duct solution. In fact, if rVe = rVe (z) and we force 
+df/dr to zero as for the finite number of blades, then the 
+equation becomes 
+- ~ r F e = 0 
+which is unacceptable. We therefore conclude that in the 
+actuator duct df/dr is not generally zero on the walls. When 
+there is a finite number of blades the term d/dr(v bl • Va) 
+needs to be added to the r.h.s. of (38), and it may be shown by 
+lengthy analysis that the presence of this term reduces the 
+r.h.s. of (38) to zero. 
+We conclude therefore that in the limiting case of an in-
+finite number of blades one may specify the mean tangential 
+velocity, Ve, but neither of the other velocities Vz nor Vr may 
+be specified. This result has been recognized in the literature 
+[19] although not always used. This analysis shows how the 
+values depend for the present simple case on the blade 
+stacking condition. One may refer to actuator ducts which are 
+used to model blade rows as "bladed" actuator ducts, thereby 
+implying that they satisfy the above relationships. 
+3.2 The Periodic Velocity. We represent the velocities in 
+the three regions as 
+Vj = V0!, 
+V3 = V</>3 
+and from (12) 
+v2 = V02-S(a)V/-F„ 
+00 
+00 
+n = \ p=\ 
+Oo 
+oo 
+4>3= D 
+Y,cnPe-^zeinmRnp(r) 
+n=l p=l 
+(40) 
+(12) 
+(41) 
+(42) 
+and 
+4-2= £ 
+1Eei"BSZnp(z)R„p(r) 
+n = l 
+p=l 
+where 
+1 
+/ 
+( i 
+n B 
+\ 
+_n 
+R'np+-Rnp+ 
+\^np 
+13~ Rnpj ~ ° 
+JnBi\pr)-
+J!IB(\P) 
+v 
+, , 
+.") 
+InB(Kpn) 
+(43) 
+(44) 
+(45) 
+(46) 
+J'nB (\ n ph) y ( \ p )-J'nB(\p)Y'{\nph)=Q 
+(47) 
+so that the boundary conditions of vanishing radial velocity at 
+r = h and 1 are satisfied. The homogeneous part of </>2 has 
+been omitted from (43), since it may be made to vanish by 
+suitable choice of the limits of integration in the expressions 
+for Znp as shown in Part I.' 
+Now using (12) in the continuity relation 
+N„ -I'A JnB(\pr) 
+' 
+Y'nB(\p) 
+J'nB(\p) 
+y 
+Y'nB\Anp) 
+i ( V > ) 
+dr 
+and the values of \ „ p are determined from 
+V-v2 = 0, 
+V24>2 = 
+V(S(a)VrV,,) 
+00 
+= 
+R e V 2 ] £ 
+», JnB[0-XrM 
+y 
+~lnB-VrV° 
+which reduces to 
+" 
+2e~<nB-f 
+£ 
+(ZZp~\2
+pZnp)Rnp=V.-r^-VrVe 
+P=i 
+(48) 
+(49) 
+On multiplying by rR„p (r) and integrating from r = h to 1 we 
+obtain an equation for Z„p which may be solved by the 
+method of variation of parameters to give 
+2 f1 p 
+inB J A Jo 
+2X„ 
+X rRnp (V -e-inBfvrVg)dr 
+dt 
+For example if 
+rVe = 
+rVe(z), 
+L^\c
+e~KP\z-t\\l
+ 
+rR 
+B\„„ Jo 
+hi " 
+(50) 
+^np 
+— inBX„ 
+x 
+~y(t)e-inMr>'))drdt 
+(51) 
+358/Vol.106,APRIL1984 
+Transactions of the ASME 
+Downloaded From: http://gasturbinespower.asmedigitalcollection.asme.org/ on 01/28/2016 Terms of Use: http://www.asme.org/about-asme/terms-of-use
+
+===== S6 =====
+Table I Summary of three-dimensional computation for annular blade rows 
+Run no. 
+1 
+2 
+1000 
+1001 
+1002 
+1003 
+1005 
+1006 
+1007 
+1010 
+903 
+909 
+910 
+911 
+913 
+1100 
+h 
+— 
+dz 
+c 
+Inlet guide vanes 
+0.5 
+0.99 
+Fan 
+0.4 
+0.4 
+0.4 
+0.4 
+0.4 
+0.4 
+0.4 
+0.4 
+Turbine 
+0.6 
+0.6 
+0.6 
+0.6 
+0.6 
+Fan 
+0.4 
+0.2 
+0.2 
+0.2 
+0.2 
+0.2 
+0.2 
+0.2 
+0.2 
+0.2 
+0.1 
+0.13 
+0.13 
+0.13 
+0.13 
+0.06 
+d 
+_ 
+dz 
+0.2 
+rVe = 
+CoZ(c-z) 
+CO 
+0 
+0 
+V3 
+V5 
+V3 
+V3 
+V3 
+V3 
+V3 
+V3 
+5/3 
+5/3 
+5/3 
+5/3 
+5/3 
+=BWz(c-
+3 
+Co 
+562.5 
+746.25 
+120V3 
+120V3 
+120V3 
+120V3 
+120V3 
+120V5 
+120V3 
+960V3 
+-3037.5 
+-3037.5 
+-3037.5 
+-3037.5 
+-24.300 
+-z)(c-z) 
+B, 
+120V3/ir 
+rVei 
+0 
+0 
+0 
+0 
+0 
+0 
+0 
+0 
+0 
+0 
+1.2 
+1.2 
+1.2 
+1.2 
+1.2 
+0 
+B 
+30 
+30 
+20 
+10 
+10 
+5 
+7 
+7 
+7 
+14 
+20 
+00 
+00 
+oo 
+40 
+7 
+^ stack 
+0 
+0 
+0 
+0 
+0.2 
+0.095 
+0 
+0.095 
+0.2 
+0 
+0.063 
+0.13 
+0.003 
+0.063 
+0.0316 
+0.095 
+1.20 
+.30 
+.40 
+-.40 
+— 
+-.80 
+•1.20 
+T 
+T 
+I 
+h = 0.4 
+a - /3 
+r = 0-657 
+c = 0-2 
+c0 = 207.85 
+z = 0-108 
+B = 1 0 
+z „ = 0 
+A 
+£ 
+A 
+y 
+v 
+V 
+.03 
+.02 
+.01 
+.40 
+.80 
+1.20 
+I.SO 
+2.00 
+2.40 
+TANGENTIAL DIRECTION (RADIANS) 
+Fig. 3 
+Fan: circumferential variation of axial velocity, 7 <x z(c-z) (Run 
+1001) 
+If we integrate by parts with the assumption (25), namely 7(0) 
+= 0, we obtain 
+-.01 
+-.02 
+-.03 
+I 
+h = 0.4 
+c = 0-2 
+B = 10 
+] 
+1 
+u = J3 
+c0 = 207-85 
+z r t = 0 
+\ 
+^ 
+\ 
+\ 
+r = 0-657 
+z = 0-179 
+I 
+I 
+I 
+2.40 
+0 
+.40 
+.80 
+1.20 
+1.60 
+2-00 
+TANGENTIAL DIRECTION (RADIANS) 
+Fig. 4 
+Fan: circumferential variation of radial velocity, 7 « z(c~z) (Run 
+1001) 
+Z"* = 
+-^l
+e~
+KpU~'
+)m 
+3 Jo 
+nB iz 
+(jhpRnp(P)e-»'W»-»dp)dt 
+x„„ u-o 
+(jjtPRnp(f>)e-i"B^dp)dt 
++ -^y(z) 
+[h pRnp 
+(p)e-inB^dP 
+(53) 
+(52) 
+and 
+nB JO 
+(jAP/?„p(p)e-^c.')rfp|& 
+The above results satisfy the boundary conditions at the 
+hub and tip if df/dr = 0 and also the matching condition at 
+the leading and trailing edges, if 
+Cnp = Z„.(c)eVc, 
+The value of v u required in (26) is obtained by setting 8 = 
+/ in the expressions for the three components of v 2 derived 
+from (12) and noting that S(Q) = 0, The iterative procedure is 
+further described in [20]. 
+Journal of Engineering for Gas Turbines and Power 
+APRIL 1984, Vol. 106/359 
+Downloaded From: http://gasturbinespower.asmedigitalcollection.asme.org/ on 01/28/2016 Terms of Use: http://www.asme.org/about-asme/terms-of-use
+
+===== S7 =====
+.40 
+.20 
+0 
+.20 
+.40 
+1 
+h = 0.4 
+— 
+c = 0.2 
+8=10 
+— 
+i 
+i 
+u =VT 
+c0 = 207.85 
+Zsf =0 
+1 
+1 
+1 
+1 
+r = 0.657 
+z = 0.02 
+— 
+— 
+r -
+i 
+i 
+A X I A L 
+D I S T A N C E , Z 
+.40 
+.80 
+1.20 
+1.60 
+2.00 
+TANGENTIAL DIRECTION (RADIANS) 
+2.40 
+Fig. 5 
+Fan 
+(Run 1001) 
+circumferential variation of tangential velocity, y a z(c-z) 
+. 2 
+— 
+z < 
+< 
+h = 0.5 
+c = 0.2 
+8 = 30 
+c0= 562.5 
+— 
+— 
+— 
+I 
+RADIUS' 
+/ / 
+. 5 0 0 0 0 ^ 
+/ / 
+.5357 I - A 
+/ / 
+. 64286 - A \ / / 
+/ 
+. 75000 A w y / 
+/ 
+.85714—AW 
+/ 
+.964 2 9 ^ W \ 
+J 
+pL/ 
+yy^/^\- 
+ooooo—^ 
+1 
+1 
+0 
+.1 
+.2 
+AXIAL DISTANCE, Z 
+Fig. 6 Three-dimensional inlet guide vane profiles y oo zfc -z) (Run 1) 
+4 Results 
+Programs were written for the computation of the thin 
+blade profiles in a fixed or rotating cascade in an annulus of 
+constant inner and outer radius. As already noted, the fluid 
+was assumed to be inviscid and incompressible. The variation 
+along the chord of the strength of the bound vortices 
+representing the blades was assumed initially to be parabolic, 
+i.e., proportional to z(c—z). The zero values of the vorticity 
+at the trailing and leading edges given by this expression 
+satisfy the Kutta condition at the trailing edge and give zero 
+incidence at the leading edge. The dependence of the vorticity 
+on the axial distance only and not on the radius prescribes a 
+constant circulation or "free vortex" type of blading with no 
+trailing vorticity. Some results have been obtained with 
+another loading distribution, i.e., 
+7<x(sin/3- -sin2/3) 
+Fig. 7 
+Inlet guide vane: blade profile comparison between three-
+dimensional (mean diameter) and two-dimensional for same nominal 
+flow angles and pitch-axial width ratios, ft = 0.5, c = 0.2, B = 30, 
+C 0 = 562.5, r = 0.75, ff1 = 0, a2 = 45, y <x> z(c-z) (Run 1) 
+— 
+— 
+— 
+— 
+I 
+I 
+h * 0.99 
+c » 0.2 
+B = 30 
+r ' 0.995 
+I 
+I 
+I 
+! 
+3D—y 
+/ 
+// ^~2D 
+-
+— 
+— 
+Fig. 8 
+Inlet guide vane: blade profile comparison between three-
+dimensional (mean diameter) and two-dimensional for same nominal 
+flow angles and pitch-axial width ratios. (1 = 0.99, c = 0.2, S = 30, 
+C 0 = 746.25, r = 0.995, a-\ = 0, a 2 = 45, 
+y°oz(c-z) 
+where 
+z = c(l+cos/3)/2 
+(55b) 
+(54a) 
+This expression brings the point of maximum loading, i.e., 
+bound vortex strength, forward to one-quarter chord from the 
+leading edge. 
+The computations which have been performed using the 
+three-dimensional program are summarized in Table 1 and 
+Fig. 23. 
+The three-dimensional program was tested first to shown 
+that it gave the required periodic discontinuity in velocity 
+across the blade. Figures 3, 4, and 5 show the circumferential 
+(^-direction) variation of axial, radial and tangential velocities 
+for a fan (Run 1001, Table 1) at a radial position r = 0.65714 
+and differing axial positions, chosen to show significant 
+360/Vol. 106, APRIL 1984 
+Transactions of the ASME 
+Downloaded From: http://gasturbinespower.asmedigitalcollection.asme.org/ on 01/28/2016 Terms of Use: http://www.asme.org/about-asme/terms-of-use
+
+===== S8 =====
+R =0.4 
+0.7 
+h=0.4, c=0.2, 
+^20, ro=/3, 
+rV0i=O.O, 
+CQ=207.8461, 
+z =0, R=radius 
+f-= nean stre-
+am line 
+f, ,= blade 
+profile 
+Run 1002 
+:1.0 
+Fig. 9 
+Fan: 20 blades h=0.4, c = 0.2, B = 20, « = V3, rV^ =0.0, 
+C 0 =207.8461, z s ( = 0 , R = radius f 0=mean stream line ibl = blade 
+profile Run 1002 
+h=0.4, c=0.2, B=7, w= 
+(0 =/3, rVfl =0.0, z s t=0. 
+0.05 
+0.1 
+0.15 
+Z AXIAL DISTANCE 
+Fig. 11 
+Fan: 7 blades, radial leading edge h = 0A, c = 0.2, B = 7, 
+u = w=V3,rV M = 0.0, z s,=0., C 0 = 207.85 Run 1005 
+uP 
+h=0.4, c=0.2, B=5, to =/S, 
+- j - 
+rV 6 i=0.0, CQ=207.85, 
+Z s t=0.095 
+2 AXIAL DISTANCE 
+Fig. 10 
+Fan: 5 blades h = 0.4, c = 0.2, B = 5, <o = V3, r^91 =0.0, 
+C 0 = 207.85, z s, = 0.095 Run 1003 
+periodic jumps in velocities across the blades. Their values 
+may be computed from equation (19), i.e., 
+_ 2ir ( V r F , X V « ) X V a 
+'" 
+~ 1 
+IVal2 
+(56) 
+from which the jumps in velocity may be obtained using the 
+values of df/dr and df/dz obtained from the computer 
+program. For instance, there is a jump in axial velocity of 
+-0.72 units measured from the curve in Fig. 3. The 
+corresponding value calculated from equation (4.2) is -0.71. 
+The plotted and calculated values of the radial velocity jump 
+from Fig. 4 are 0.019 and 0.023, respectively, and for the 
+tangential velocity jump, from Fig. 5, are 0.27 and 0.24, 
+respectively. The test is a severe one because the Gibbs 
+phenomenon will occur in the determination of the velocities 
+on a surface of the blades from a Fourier series in 8. For-
+tunately, the calculations for the blade surface do not suffer 
+from this phenomenon because only the mean of the two 
+velocities (i.e., Vw) is required. 
+.10 
+0 
+z < 
+S --IO 
+K 
+« 
+-.20 
+-.30 
+— 
+T 
+m 
+C " 
+•I » 
+r'Z 
+1 
+0.2 
+•V3 
+( C - 2 ) 
+R»0.4 
+/ 
+0.486 
+/ ^ 
+0 - 7 / / 
+/A.o 
+' 
+/ 
+$ 
+—r 
+1 
+-
+— 
+-
+0.1 
+AXIAL DISTANCE, 
+0.2 
+Fig. 12 
+Fan: 7 blades, radial trailng edge same data as Fig. 10, but 
+B = 7,zs,=0.2,Run1007 
+The results for an inlet guide vane (Run 1, Table 1) are 
+shown in Fig. 6. These vanes were designed for hub tip ratio 
+of 0.5, a purely axial inlet velocity, i.e., an inlet flow angle of 
+zero, and to give a nominal outlet angle of 45 deg at the mean 
+diameter. The computed blade profile at the mean diameter is 
+compared in Fig. 7 with a two-dimensional cascade profile for 
+the same flow angles and pitch-chord ratio. As the hub-tip 
+ratio is increased keeping the same flow angles at the mean 
+diameter as before, the profile obtained should approach the 
+two-dimensinal profile for the same flow angles and pitch-
+chord ratio. As a further test of the program, the inlet guide 
+vane profile at the mean diameter for a hub-tip ratio of 0.99 
+was computed (Run 2) and is compared in Fig. 8 with the 
+corresponding profile for a two dimensional cascade with the 
+same pitch-chord ratio. On comparing Figs. 7 and 8, the 
+convergence to the two-dimensional profile as the hub-tip 
+ratio is increased is very apparent and in fact the difference 
+Journal of Engineering for Gas Turbines and Power 
+APRIL 1984, Vol. 106/361 
+Downloaded From: http://gasturbinespower.asmedigitalcollection.asme.org/ on 01/28/2016 Terms of Use: http://www.asme.org/about-asme/terms-of-use
+
+===== S9 =====
+Fig. 13 
+Fan, 7 blades: effect of stacking on profile shape (Run 1005, 
+1006,1Q07) 
+Blade Profile 
+Mean Streamline 
+Fig. 14 Turbine rotor, 20 blades, stacked near midchord. 
+ft=0.6, 
+C = 0.13, B = 20, a = 5/3, rVn = 1.2, C 0 = - 3037.5,zs, = 0.063, y o° z(c-z) 
+0-05 
+0.05 
+0,10 
+Fig. 15 
+Turbine, actuator duct, infinite number of blades: radial 
+leading edge 
+between the three-dimensional and two-dimensional curves in 
+Fig. 8 may be within the accuracy of the program. The two 
+dimensional profiles were calculated by the method described 
+in Part I [1]. 
+0.16 
+0.12 
+RADIUS 
+Dsta same as Fig. 14, but 
+B = " ' 
+z s t = 0 - 1 3 ' 
+Run 909 
+<I> 0.08 
+0.04 
+Fig. 16 Turbine, actuator duct: infinite number of blades, radial 
+trailing edge 
+—I 1.2 
+0.2 
+Fig. 17 
+Turbine, actuator duct: effect of stacking position on blade 
+profiles and mean axial velocity at the hub. (T), stacking at .003 Run 
+910; d ) , stacking at .063 Run 903; (3), stacking at .13 Run 909 
+During these computations the importance of satisfying the 
+condition df/dr = 0 at the walls, derived from equation (22), 
+was clearly demonstrated by a failure of the iterative 
+procedure to converge without this condition. 
+Several calculations were done for a fan with hub-tip ratio 
+of 0.4, a relative air inlet angle at the tip of 60 deg, and a 
+relative outlet angle of 0 deg at the hub. The results for 20 
+blades, Fig. 9, show a relatively small difference between the 
+blade profiles and the mean streamlines, a difference which 
+rapidly grows larger as the number of blades is reduced. With 
+five blades, Fig. 10, convergence was only satisfactory when 
+the blades were stacked radially near the midchord. However, 
+results for a fan with seven blades were obtained for three 
+different stacking positions. Figure 11 shows the profiles 
+obtained when the leading edge is radial, and Fig. 12, when 
+the stacking point is at the trailing edge. 
+The profiles obtained with the different stacking points are 
+compared in Fig. 13 in which all three profiles have been made 
+to start at the origin by translating them in the 0-direction. 
+Results were obtained for a turbine with no exit swirl, i.e. 
+362/Vol. 106, APRIL 1984 
+Transactions of the ASME 
+Downloaded From: http://gasturbinespower.asmedigitalcollection.asme.org/ on 01/28/2016 Terms of Use: http://www.asme.org/about-asme/terms-of-use
+
+===== S10 =====
+Data same as Fig. 14, 
+but B = °°, 
+Curve (1) 
+Run 910 
+Curve (2): z =.1 
+Run 909 
+-50 
+-40 
+-30 
+-20 
+-10 
+ANGLE TO RADIAL DIRECTION , 
+0 
+10 
+DEGREES 
+Fig. 18 
+Turbine, actuator duct: effect of stacking position on blade 
+inclination near midchord 
+-
+HUB 
+RUN 1005 
+TIP 
+/ / 
+RUN 1010 
+I 
+,/ 1 
+C = 0 ^ 
+B = 7 
+C = 0.1 
+B=14 
+1 
+Data same as 
+Fig. 11 for Run 
+1005, but c=0.1 : 
+B=14 for Run 
+1010. 
+0 
+0-5 
+1.0 
+z/c 
+FRACTION AXIAL WIDTH 
+Fig. 19 
+Fan: effect of aspect ratio at fixed pitch-chord ratio on blade 
+profiles 
+i.o 
+R = radius. Data same as 
+Fig. 14 for Curve (1), 
+Rurt903, butc = 0.06, B=40 
+for Curve (2), run 913. 
+Fig. 20 
+Turbine: effect of aspect ratio at fixed pitch-chord ratio on the 
+blade profiles 
+Vel = 0 , and a nominal 90 deg deflection impulse blade at the 
+hub. The hub-tip ratio was 0.6, and the axial width was 0.13 
+to give an aspect ratio of 3 as on the fan. Figure 14 shows the 
+profiles obtained with 20 blades stacked radially near the 
+midchord position. Although convergence was obtained for 
+this stacking position, it was not obtained with 20 or 30 blades 
+stacked at the leading edge. To explore the reasons for the 
+failure to converge, the number of blades was increased to 
+infinity, i.e., the bladed actuator duct solutions were obtained 
+with stacking at or near the leading and trailing edges and at 
+the midchord position. Figures 15 and 16 show the blade 
+profiles for stacking at leading and trailing edges, respec-
+tively. The large effect of stacking position on the blade 
+Run 1006: 
+1006 
+T = C o Z(o-z). 
+0.4 
+Run 1300: 
+, . ., 
+1300 
+Y = B I [ Z ( C - Z ) J ] ± / Z -
+0.1 
+AXIAL 
+DISTANCE 
+Fig. 21 
+Fan, 7 blades; effect of loading on the blade profiles. 
+R = radius, zst =.095 
+Curve (1): Run 1006 
+Curve_ (2) : Run 1 3 ^ 
+y = B [z(c-z) ] 
+AXIAL 
+DISTANCE, 
+Z 
+Fig. 22 
+Fan, 7 blades; effect of loading on pressure distribution at 
+hub, z s ( = 0.095 
+(A) INLET GUIDE VANE 
+1-0 
+c j O . 2 
+MEAN 
+RADIUS 
+T = r -
+FAN 
+e-
+1.0 
+(O TURBINE 
+V . = 0 . , 
+0J = / 3 
+01 
+Axial Leaving Velocity 
+(rVQ)2=0. 
+Impulse at Hub 
+Bi = Ba = 3 
+ail = tan B 
+VQ = 2 tan 6 
+9 l h 
+Fig. 23 
+Computational examples: (a) inlet guide vane, (b) fan rotor, (c) 
+turbine rotor 
+profile at the hub is shown in Fig. 17. More striking is the 
+effect on the mean axial velocity Vz at the hub also shown in 
+Fig. 17. The curve labeled (1) shows that it falls to less than 30 
+percent of its upstream value when the blades are stacked 
+Journal of Engineering for Gas Turbines and Power 
+APRIL 1984, Vol. 106/363 
+Downloaded From: http://gasturbinespower.asmedigitalcollection.asme.org/ on 01/28/2016 Terms of Use: http://www.asme.org/about-asme/terms-of-use
+
+===== S11 =====
+radially 0.025c from the leading edge. Convergence was not 
+obtained for a stacking position at the leading edge, but at zst 
+= 0.05c it was obtained with a reduction of axial velocity at 
+the hub to about half the upstream value. This steep decrease 
+in axial velcoity as the stacking position approaches the 
+leading edge suggests that the failure to converge is due to the 
+reduction of the hub axial velocity to very small or even 
+negative values. The physical explanation for this low axial 
+velocity at the hub is that close to the hub df/dr reaches large 
+values. In Fig. 18 we have taken a section of the blade at the 
+plane z = 0.5c and plotted the angle of inclination of the 
+blade to the radial direction for the two cases of the bladed 
+actuator duct turbine (Runs 909 and 910) stacked at or near 
+the leading and trailing edges, respectively. This angle is given 
+by arctan-(rd//d/-). At the hub for zst = 0.025c the blade 
+makes an angle of —47 deg with the radial direction. This 
+large angle, coinciding with a high value of the bound vor-
+ticity which is at its maximum at z = 0.5c, leads to a high 
+value of the tangential component of vorticity Cie near the hub 
+which is negative, as may be seen by studying Fig. 15 and 
+either applying the right-hand screw rule or using the 
+relationship 
+d 
+. 
+df 
+dz 
+dr 
+and remembering that drVe/d is negative. The high negative 
+value of % close to the hub induces a strong negative axial 
+velocity at the hub and gives the result shown in Fig. 17. 
+As we have already seen from (22), when there is a finite 
+number of blades it is necessary to make df/dr and therefore 
+the angle of inclination of the blade zero at the walls to avoid 
+infinite velocities. Nevertheless the inclination of the blade 
+can still be large a short distance from the hub, see, for in-
+stance, Fig. 14 where there is a large average inclination 
+(about 15 deg) between the midspan and the hub at the leading 
+edge. 
+Because the flow near a wall may be represented by a vortex 
+line and its image in the wall, a vortex line entering a wall at 
+an angle from the radial direction other than zero is 
+represented by a vortex line with a sharp kink, giving infinite 
+velocities in the kink. If straight vortices are used to model 
+swept wings, a similar problem arises at the junction between 
+them. 
+As shown in (39), the actuator duct does not have the same 
+wall boundary condition. A similar fundamental difference is 
+found when first actuator discs and then spoke, i.e., radial 
+vortices or lifting lines are used to represent a blade row. The 
+rate of change of circulation around a spoke vortex in the 
+direction normal to the wall must vanish at the wall if infinite 
+velocities are to be avoided [8,9,17]. However, this condition 
+need not be applied to the actuator disk because in the ac-
+tuator disk and the actuator duct the vorticity is continuous 
+and invariant in the tangential, 8, direction, and infinite 
+velocities due to kinked vortex lines or discrete trailing 
+vortices at the walls are not developed. 
+The effect of changes in aspect ratio was explored in Run 
+1010 for the fan with 7 blades by halving the chord and 
+doubling the number of blades to keep the pitch chord ratio 
+the same. Figure 19 shows that there is an appreciable increase 
+in the camber at the hub as the aspect ratio is reduced. The 
+results for the turbine Run 913 with 40 blades and a chord of 
+0.06 are shown in Fig. 20. 
+The effect of loading was explored in Run 1100 using 
+equation (56) for the fan with blades stacked near the mid 
+chord. Some of the results for the blade profiles and surface 
+pressure distributions are shown in Figs. 21 and 22. 
+5 
+Summary and Conclusions 
+It has been shown that an iterative solution for the blade 
+profiles of a large deflection three-dimensional cascade of 
+normal solidity can be obtained by expanding the flow 
+variables and the blade profile in series of smooth eigen-
+functions (Fourier series, Chebyshev polynomials, and Bessel 
+functions). This result has been shown for blades of zero 
+thickness, invisicid ad incompressible flow, and the simple 
+geometry of cylindrical annular walls. The Clebsch trans-
+formation has been used because it allows one to cast the 
+equations of motion into a useful and convenient form in 
+which the blades are represented by singularities; periodic 
+generalized functions have been used to describe these 
+singularities analytically. 
+Typical calculations for determining the blade profile are 
+carried out for a free vortex annular cascade of constant hub 
+and tip radii. In the course of the work, it was found 
+necessary to introduce a geometrical condition for the blade 
+shape at the annular walls (e.g., df/dr = 0 at r = h,\), except 
+when the number of blades is assumed to be infinite. In the 
+determination of the blade shape for the annular cascade, a 
+stacking requirement is needed, e.g., the choice of the axial 
+distance at which the blade profile is radial, for instance. It 
+has been shown that the stacking position can have a 
+significant effect on the blade profile, the pressure 
+distribution, and the radial and axial velocities. Changes in 
+stacking position can lead to very small or possibly negative 
+axial velocities. 
+The representation of blades by an actuator disk is well 
+understood. By taking the number of blades to the limit of 
+infinity, we obtain an actuator duct which, with the exception 
+of the blade shape very close to the walls of the annulus, can 
+be used to represent a row of blades, and it is shown that the 
+radial and tangential velocities are dependent on the stacking 
+position as well as on the swirl velocity schedule. 
+In the earlier work using the linearized theories and 
+cascades of small deflection, it was shown that the three-
+dimensional effects were practically negligible in in-
+compressible flow and that the "strip" theory was a fair 
+approximation. However, in cascades of large deflection, this 
+is not generally true. Several examples when strip theory does 
+not apply have been demonstrated in the paper, for instance,' 
+by showing that changes of aspect ratio and stacking position 
+affect the blade profiles. 
+The work needs to be extended to compressible flow, ducts 
+of arbitrary geometry, and blades of finite thickness, in-
+cluding the effects of a stagnation point at the leading edge. 
+Acknowledgments 
+This research was partially supported by the Air Force 
+Office of Scientific Research under contract no. F49620-82-K-
+0002, Dr. J. D. Wilson, Program Manager. The authors are 
+also grateful to the staff of the Gas Turbine and Plasma 
+Dynamics Laboratory, M.I.T., and the Whittle Laboratory, 
+University of Cambridge, and E.R. Beggs for their assistance. 
+References 
+1 Hawthorne, W. R., Wang, C , Tan, C. S., and McCune, J. E., "Theory 
+of Blade Design for Large Deflections, Part I: Two-Dimensional Cascade," 
+ASME JOURNAL OF ENGINEERING FOR GAS TURBINES AND POWER, Vol. 
+106, 
+April 1984, pp. 346-353. 
+2 McCune, J. E., "A Three-Dimensional Theory of Axial Compressor 
+Blade Rows—Subsonic, Supersonic and Transonic,' Ph.D. thesis, Cornell 
+Univ, 1958, (see also USAFOSR TN-58-72, J. Aerospace Sc., 544 and 616, 
+1958. 
+3 Okuroumu, O., and McCune, J. E., "Lifting Surface Theory of Axial 
+Compressor Blade Rows: Part I Subsonic Compressor: Part II—Transonic 
+Compressor," AIAA Journal, Vol. 12,1974, pp. 1363 and 1372. 
+4 Namba, M., "Lifting Surface Theory for a Rotating Subsonic or 
+Transonic Blade Row,'' ARC R&M, #3740, 1974. 
+5 Homicz, G. F., and Lordi, J. A., "Three-Dimensional Lifting-Surface 
+364/Vol. 106, APRIL 1984 
+Transactions of the ASME 
+Downloaded From: http://gasturbinespower.asmedigitalcollection.asme.org/ on 01/28/2016 Terms of Use: http://www.asme.org/about-asme/terms-of-use
+
+===== S12 =====
+Theory for an Annular Blade Row," AIAA Journal, Vol. 19, No. 4,1980, pp. 
+492-500. 
+6 Tan, C. S., "Three-Dimensional, Vorticity-Induced Flow Effects in 
+Highly-Loaded Axial Compressors," Ph.D. thesis, Massachusetts Institute of 
+Technology, June 1978, (also GT&PDL Report Nos. 131 and 151). 
+7 Hawthorne, W. R., McCune, J. E., Mitchell, N. A., and Tan, C. S., 
+"Non-axisymmetric Flow Through an Annular Actuator Disk; Inlet Distortion 
+Problem," ASME JOURNAL OF ENGINEERING FOR POWER, Vol. 100, 1978, p. 
+604. 
+8 Tan, C. S., "Vorticity Modelling of Blade Wakes Behind Isolated An-
+nular Blade-Rows: Induced Disturbances in Swirling Flows," ASME JOURNAL 
+OF ENGINEERING FOR POWER, Vol. 103, No. 2, Apr. 1981. 
+9 Tan, C. S., "Three-Dimensional Incompressible and Compressible 
+Beltrami Flow Through a Highly-Loaded Isolated Rotor," MIT GT&PDL 
+Report 147,1980. 
+10 Hawthorne, W. R., "On The Theory of Shear Flow," MIT GTL Report 
+88. 
+11 Thompkins, W., "An Experimental and Computational Study of the 
+Flow in a Transonic Compressor Rotor," PhD thesis, Massachusetts Institute 
+of Technology, 1976 (also Massachusetts Institute of Technology GTL Report 
+No. 129,1976. 
+12 Denton, J., "A Time-marching Method for Two-and Three-Dimensional 
+Blade-To-BladeFlows," ARCR&M3775, 1975. 
+13 Hildebrand, F. B., "Advanced Calculas for Applications," Prentice-
+Hall, 1976. 
+14 Gottlieb, D., and Orszag, S. A., "Numerical Analysis of Spectral 
+Methods: Theory and Applications," CBMS-NSF Regional Conference Series 
+in Applied Mathematics, SIAM, Philadelphia, 1977. 
+15 Lamb, H., Hydrodynamics, 6th ed., Dover, 1945. 
+16 Lighthill, M. J., "An Introduction to Fourier Analysis and Generalized 
+Functions," Cambridge University Press, 1969. 
+17 Smith, L. H., "Secondary Flow in Axial-Flow Turbomachinery," ASME 
+Transactions, 1955, p. 1065. 
+18 Falcao, A., "Three-Dimensional 
+Flow Analysis in Axial Tur-
+bomachines," Ph.D. thesis, Cambridge University, 1970. 
+19 Marsh, H., "A Digital Computer Program for the Through-flow Fluid 
+Mechanics in An Arbitrary Turbomachine Using a Matrix Method," ARC 
+R&M #3509, 1968. 
+20 Tan, C. S., Wang, C , McCune, J. E., and Hawthorne, W. R., "Three-
+Dimensional Blade Design for Large Deflections Using An Analytical Theory," 
+GT & PDL report No. 168, M.I.T., 1982 (also CUED/ATurbo/TR 115, 
+Cambridge University Engineering Laboratory, 1982). 
+Journal of Engineering for Gas Turbines and Power 
+APRIL 1984, Vol. 106/365 
+Downloaded From: http://gasturbinespower.asmedigitalcollection.asme.org/ on 01/28/2016 Terms of Use: http://www.asme.org/about-asme/terms-of-use

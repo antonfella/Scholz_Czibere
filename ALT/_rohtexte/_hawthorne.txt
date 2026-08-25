@@ -1,0 +1,1354 @@
+
+===== S1 =====
+W. R. Hawthorne 
+Cambridge University Engineering 
+Laboratory, 
+Cambridge, England 
+C. Wang 
+Tsing Hua University, 
+People's Republic of China 
+C S. Tan 
+J. E. McCune 
+6as Turbine and Plasma 
+Dynamics Laboratory, 
+Massachusetts institute of 
+Technology, 
+Cambridge, Mass. 021.39 
+Theory of Blade Design for Large 
+Deflections: Part I—Two-
+Dimensional Cascade 
+As a step in the development of an analytical method for designing highly loaded, 
+three-dimensional blade profiles for axial compressors and turbines, a simple two-
+dimensional method was first investigated. The fluid is assumed to be in-
+compressible and inviscid, the blades of negligible thickness, and the mean 
+tangential velocity is prescribed. The blades are represented by a distributed bound 
+vorticity whose strength is determined by the prescribed tangential velocity. The 
+velocity induced by the bound vortices is obtained by a conventional Biot-Savart 
+method assuming a first approximation to the blade profile. Using the blade surface 
+boundary condition, the profile is then obtained by iteration. It is shown that this 
+procedure is successful even for large pitch-chord ratios and large deflections. In 
+order to develop a method for use in three dimensions, the velocity is divided into a 
+pitchwise mean value and a value varying periodically in the pitchwise direction. By 
+using generalized functions to represent the bound vorticity and a Clebsch for-
+mulation for the periodic velocity, series expressions are obtained which can be 
+adapted to three-dimensional problems. Several numerical results were obtained 
+using both approaches. 
+1 Introduction 
+This paper and its companion (Part II) [1] describe the first 
+stage in the development of a method for designing three-
+dimensional blade profiles for axial compressors and turbines 
+to produce large deflections and specified whirl or tangential 
+velocities. Several authors, [2,3, 4,5] have described methods 
+of designing three-dimensional blade profiles for small 
+deflections in which the blades introduce only small velocity 
+perturbations and a linearized theory may be used. The large 
+deflection nonlinear theory has been developed here in the 
+first instance for the two-dimensional flow through a linear 
+cascade, primarily in order to explore and test methods which 
+would be suitable for use in the design of annular cascades. 
+The fluid is assumed to be incompressible and inviscid and the 
+blades are assumed to have zero thickness and incidence so 
+that there are no stagnation points at the leading edges. The 
+overall deflection and the schedule of pitchwise averaged 
+tangential velocity Vy is prescribed at all points within the 
+blade row. 
+The paper presents first the development of a theory in 
+which the effect of the blades is represented by a distribution 
+of bound vorticity whose strength is determined from the 
+prescribed tangential velocity schedule and which is 
+distributed along assumed blade profiles. The velocity in-
+duced by bound vorticity is determined by familiar methods. 
+Contributed by the Gas Turbine Division of T S E AMERICAN SOCIETY OF 
+MECHANICAL ENGINEERS and presented at the 28th International Gas Turbine 
+Conference and Exhibit, Phoenix, Arizona, March 27-31, 1983. Manuscript 
+received at ASME Headquarters December 22, 1982. Paper No. 83-GT-124. 
+The expression for the blade profile obtained from the 
+boundary condition at the blade surface is then solved 
+iteratively. 
+The foregoing procedure which we called the Biot-Savart 
+method is geometrically complicated for use in the three-
+dimensional case, so we have adopted the Clebsch for-
+mulation of the equations of motion as in previous work by 
+the authors and others on the nonaxisymmetric flows entering 
+axial compressor blade rows, as well as in blade wake flows 
+and secondary flows [6-10]. 
+When the problem is formulated in terms of the Clebsch 
+transformation, it enables the flow field, periodic in the 
+pitchwise direction, to be expressed in the form of a series. As 
+before, the equations and the nonlinear boundary condition 
+on the blade surface can be solved for the blade shape in a 
+simple iterative manner. The resulting solution not only gives 
+the blade shape but also the pressure distribution—and the 
+entire flow field if desired. 
+It should be emphasized that it is not the intention in this 
+paper to present a two-dimensional design method in com-
+petition with those of Costello [11], Wilkinson [13], or of 
+Novak and Haymann-Haber [14], the latter of which is 
+similar in spirit to the method based on the Clebsch for-
+mulation. 
+2 Two-Dimensional Cascade Theory 
+2.1 The Biot-Savart Approach. A common con-
+ventional analysis of the potential flow of an incompressible 
+fluid through a two-dimensional cascade assumes that thin 
+blades may be represented by bound vortices of strength y(x) 
+346 /Vol. 106, APRIL 1984 
+Transactions of the ASME 
+Copyright © 1984 by ASME
+Downloaded From: http://gasturbinespower.asmedigitalcollection.asme.org/ on 01/29/2016 Terms of Use: http://www.asme.org/about-asme/terms-of-use
+
+===== S2 =====
+Fig. 1 Two-dimensional cascade: notation 
+distributed along the camber lines, Fig. 1. The complex 
+potential for the flow induced by such an array of vortices 
+may be written 
+2ir Jo 
+Here 
+— | y(t)lnsinh 
+— (z-
+w = <t> + i\p, 
+-z0)dt 
+(1) 
+z=x+iy, 
+Z0 = t + if(t) 
+where z0 defines the location of the vorticity of strength 7 ( 0 
+on the blade with the leading edge at the origin. The blade 
+spacing or pitch is s, the leading edge of each blade is at x = 0, 
+and the trailing edge at x = 1, so that all dimensions are 
+scaled by the axial width. We use a right-hand rule to define 
+the sign of the vorticity which is here opposite to that used in 
+conventional two-dimensional airfoil theory. This is done to 
+avoid confusion in the three-dimensional analysis. 
+We define the blade surfaces by 
+a=y-f(x)=0, 
+±ns 
+(2) 
+where n is an integer. 
+In conventional cascade theory the flow velocity, v, induced 
+by the vortices given by (1), is superimposed on a mean flow 
+which is the vector mean of the upstream and downstream 
+flow so that 
+V = 
+exVx+ey 
+K„, + Vv-
++ v 
+(3) 
+where ex and e^ are unit vectors in the x- and .^-direction, 
+respectively, the subscripts x and y denote axial and tangential 
+directions, respectively, 1 and 2 are far upstream and 
+downstream values, and a bar superscript denotes a pitchwise 
+mean value, i.e., 
+V = 1 
+J o
+V * 
+(4) 
+The velocity v in (3) induced by the bound vorticity is given 
+by 
+dw 
+„ 
+/ f1 
+it 
+= vx-ivy 
+= - ~ \ 
+y(t) coth— 
+(z-z0)dt 
+2s Jo 
+s 
+dz 
+-irllw 
+2ir 
+2ir 
+sinh— (x-t) —i sin— \y— f(t)] 
+s 
+s 
+2% 
+2% 
+cosh— (x-t) 
+- c o s — 
+\y-f(t)\ 
+s 
+s 
+dt 
+(5) 
+The boundary conditions upstream and downstream are 
+satisfied by (3) and (5) provided that 
+yl' 
+Vyi = 
+1 f1 
+= — 
+y(x)dx 
+s Jo 
+and, defining a mean boundary vorticity 
+dVy 
+y(x)=y(x)/s 
+= —z 
+dx 
+we may also write 
+Vy = Vyl + ! o * ' > dt 
+(6) 
+(7) 
+(8) 
+The remaining boundary condition is on the thin blades. 
+The condition for a zero velocity normal to the blade surface 
+may be written 
+V w«Va = 0 
+(?) 
+where 
+V w = ( V + + V - ) / 2 
+(10) 
+i.e., the mean of the velocities on the upper (pressure) surface, 
+V + , and the lower (suction surface, V" , Fig. 1, respectively. 
+We note that 
+| V " - V + 
+\ = y(x) 
+(11) 
+e 
+i 
+Im 
+m 
+n 
+P 
+Re 
+s 
+S 
+V 
+V 
+w 
+(x,y) 
+z 
+Zo 
+= unit vector 
+= imaginary number \A-^1 
+= imaginary part of 
+= integer 
+= integer 
+= pressure 
+= real part of 
+= blade spacing or pitch 
+= periodic saw tooth function 
+= velocity vector 
+= velocity induced by the bound 
+vorticity 
+= complex potential 
+= Cartesian coordinate system 
+as shown in Fig. 1 
+= coordinate of a point in the 
+complex x—y plane 
+= location of bound vorticity 
+a 
+8 
+7 
+X 
+/* 
+<f> 
+i 
+a 
+on blade with leading edge at 
+the origin 
+= without subscript refers to 
+blade surface with subscript 1 
+or 2 refers to the blade angle 
+= Dirac delta function 
+= strength of bound vorticity 
+along camber lines 
+= scalar 
+= scalar 
+= real part of complex potential 
+or velocity potential 
+= imaginary part of complex 
+potential or stream function 
+= vorticity 
+Subscripts 
+bl = at the blade 
+x = in the x-direction or dif-
+ferentiation wrt x 
+y = in the ^-direction or dif-
+ferentiation wrt y 
+1 = far upstream or upstream of 
+the blade leading edge 
+2 = within 
+the blade 
+or far 
+downstream 
+3 = downstream of the blade 
+trailing edge 
+Superscripts 
+— = pitchwise mean value 
++ = pressure surface 
+— = suction surface 
+' = differentiation wrt argument 
+Journal of Engineering for Gas Turbines and Power 
+APRIL 1984, Vol. 106/347 
+Downloaded From: http://gasturbinespower.asmedigitalcollection.asme.org/ on 01/29/2016 Terms of Use: http://www.asme.org/about-asme/terms-of-use
+
+===== S3 =====
+(12) 
+We may write the blade boundary condition (9) in the form 
+df _ Vyl + P, 
+etc 
+2 
+Now 
+= 
+Re(vxbi-iv}lb,)(/-/') 
+= - / « ( ! + i / ' ) - fife 
+(13) 
+where/' = 
+df/dx. 
+Writing w = 
+F(z), 
+dw I 
+fife I *' =F'(*+(/) 
+Hence (13) becomes 
+vw« V a = 
+—Im—F(x+if) 
+dx 
+so that (12) becomes 
+rf/ 
+t a n a , + t a n a 2 
+1 d 
+— 
+= 
+Im j - 
+—F(x+if) 
+dx 
+2 
+Vx dx 
+or, using (5), 
+dx 
+2ir 
+— \ -^ 
+/ « l c o s h — ( x - t ) - c o s — 
+4x Jo 
+Vy dx 
+\ 
+s 
+s 
+\ 
+[f(x)-f(t)]) 
+dt 
++ 
+tan a, +tan a2 
+(14) 
+If/ = 0 at x = 0, the leading edge, (14), may be integrated 
+to give 
+/ = 
+cosh — (x-t) 
+-cos — [f(x) 
+-f{t)] 
+i- [ ^ 4 
+s— 
+- 
+]* 
+4irJo 
+Vx 
+C 
+2Tf 
+2ir 
+> 
+cosh 
+cos—f(t) 
+s 
+s 
++x 
+tan «i +tan a2 
+(15) 
+The procedure for solution is to assume that y(x) or Vy is 
+known and substitute initial values of/and df/dx in the r.h.s. 
+of (14) and (15) and iterate. 
+It is convenient to use the mean streamlines to give the 
+initial values of/. It is found that up to quite large values of 
+the pitch, s, convergence can be obtained fairly rapidly 
+particularly if a relaxation factor is introduced. Details of the 
+numerical procedure are given in the Appendix. 
+3 
+The Clebsch Approach for Two- and Three-
+Dimensional Blade Rows 
+Section 2.1 shows the use of the Biot-Savart Law for the 
+determination of the camber line for 
+two-dimensional 
+cascade. However, its use for three-dimensional annular blade 
+rows is complicated and a simpler method is to be preferred. 
+For this reason, the Clebsch transformation was adopted in 
+the procedure for determining the blade shape required to 
+produce a specified mean tangential or swirl velocity schedule 
+in an annular blade row. The two-dimensional cascade was 
+the starting point for the development of this procedure. 
+3.1 
+Clebsch Formulation of Steady Rotational Flow. 
+In 
+the Clebsch formulation of steady rotational flow, the 
+velocity vector, V is decomposed into a "potential" part as 
+well as a rotational part. Thus V is written in the form of a 
+sum 
+v = 
+V(j>+Wn 
+(16) 
+where <f>, X, n are scalars, and the term \ V > is that part of the 
+velocity vector which accounts for the rotationality of the 
+flow (see Lamb [15], p. 248). By taking the curl of equation 
+(16), we obtain the vorticity as 
+Q= vXx Vfi 
+(17) 
+The Clebsch formulation has been used extensively in 
+studies of rotational flows, e.g., shear and skew flows, [10] 
+wake flows, [6, 7, 8, 9], and in nonaxisymmetric flows, i.e., 
+inlet distortion studies [7]. The scalars X and ^ are related to 
+appropriate physical surfaces in the flow, e.g., Bernoulli 
+surfaces (constant stagnation pressure, etc.), sheets of vor-
+ticity (wakes from blades) and drift surfaces. In this paper, we 
+shall relate the scalars X and ^ to the blade circulation and a 
+function of the blade shape. The Clebsch approach is 
+developed here for the two-dimensional cascade and then, in a 
+second paper [1], it is applied in the derivation of the flow in 
+annular blade rows. 
+4 
+The 
+Clebsch 
+Approach 
+for 
+Two-Dimensional 
+Cascades 
+The bound vorticity on the blades can be written in terms of 
+a periodic delta function, viz: 
+8 = ( V K , X V a ) s 
+Yi 
+Ha-ms) 
+(18) 
+m= —oo 
+Hence, in the blade row the mean vorticity becomes 
+i r v? 
+8 = ( V K , X V a ) — I 
+s 
+7,b(a-ms)dy 
+y 
+s Jo 
+" 
+= VK,,X V a 
+(19) 
+where the integral is taken over the complete blade pitch 
+including the blade. In equations (18) and (19), s is the blade 
+spacing. 
+A Clebsch formulation for the mean velocity is then 0 < x 
+< 1 
+V=V<A(x) + Kt,Va = exKc+eJ,Fy 
+(20) 
+We note that the curl of (20) gives (19) as it should. 
+We obtain the complete velocity field by adding a velocity 
+periodic in y 
+v 2 = V * 2 - S ( a ) V F , 
+(21) 
+Now 
+Q= V XV+ V XV2 
+= (VK,XV«)(1+S'(tt)) 
+On comparing this with (18), we find 
+S'(a)=s 
+£j 
+5{a—ms) 
+-I 
+m= —a> 
+Lighthill [16] shows that a periodic delta function may be 
+expressed in a Fourier series, i.e., 
+oo 
+oo 
+/ 
+1 
+\ 
+s \j 
+5(<x—ms)= 
+\j 
+expum 
+J 
+m = - o o 
+m=— oo 
+s 
+so that S(a) is the periodic "saw-tooth" function given by 
+348/Vol. 106, APRIL 1984 
+Transactions of the ASME 
+Downloaded From: http://gasturbinespower.asmedigitalcollection.asme.org/ on 01/29/2016 Terms of Use: http://www.asme.org/about-asme/terms-of-use
+
+===== S4 =====
+S( .>-+a.L.---IC-r) 
+(22) 
+£ e'V (XZ- \„2Xn) = V • (S(a) V K,) 
+(31) 
+We separate the flow regime into three zones (Fig. 1). 
+(0 upstream of the cascade in which the flow is irrotational 
+with velocity 
+V=Vxex+Vyiey+\l 
+where 
+Y, = V * , 
+(23) 
+represents a periodic velocity which vanishes far upstream of 
+the cascade. 
+(if) A flow within the blade row given by 
+V=Vx£x+Vy£y+v2 
+(24) 
+where v2 is given by (21). 
+(Hi) Downstream of the cascade in which the flow is 
+irrotational with velocity 
+V=Vx£x+Vy2£y+yi 
+where 
+v3 = V0 3 
+(25) 
+represents the periodic velocity which vanishes far down-
+stream of the cascade. 
+At the leading and trailing edges the boundary conditions 
+are 
+at* = 0 
+V l = V 2 
+and at x = 1 
+v 2=v 3 
+(26) 
+The remaining boundary condition is at the blade surfaces 
+which may be expressed as 
+V w - V a = 0 
+or 
+On substituting y(x) = dVy/dx and using (22) for the saw-
+tooth function series we obtain 
+i ; . ^ 4 2 4 ^ r ' V W 
+*-n 
+'V! ^*n 
+dx 
+fk, 
+The solution by the method of variation of parameters gives 
+(32) 
+" 
+J 
+2X„ 
+dt \ i\„ 
+) 
++ C\eKnx + c2e 
+V 
+(33) 
+The constants c, and c2 in the last two terms depend on the 
+limits in the integral and may be absorbed in the 
+homogeneous part of <j>2 (29b). A convenient choice of limits 
+gives 
+X„ (*) : i; 
+x gX„(x-0 tf 
+i\„2 
+dt 
+— 
+(y(t)e~^)dt 
+x e-\ix-t) 
+d 
+2— -j; 
+(y(t)e~'xnf)dt 
+Jo 
+iX„2 
+dt 
+On integrating by parts we obtain 
+XAx) = \ 
+/v 
+A "1 »v A 
+•x 
+e\(x-t) 
+(34) 
++ [* — 
+yWe-'W^dt 
+Ji 
+<X„ 
+•x e-X„(x-/) 
++ 
+-7(0e-'V(')rff 
+(35) 
+etc 
+^ + v w « V a 
+(27) 
+Applying the continuity condition to expressions (23), (24), 
+(25), and (26) we obtain 
+V 20i=O 
+(28a) 
+Jo 
+zX„ 
+At this point we observe that if the Kutta condition at the 
+trailing edge is to be satisfied then 
+7(1) = 0 
+(36) 
+(see section (2.3) in Part II [1]) and that y(x) is not likely to 
+become singular except at the leading edge, where at the most 
+it may have a logarithmic singularity since the total cir-
+culation round the blade must remain finite. For the moment, 
+we shall assume that in this design problem we shall specify 
+zero incidence at the leading edge so that 
+7(0) = 0 
+(37) 
+and 
+V2</.2 = V.(S(a)VK ),) 
+V24>3=0 
+(286) 
+(28c) 
+and leave nonzero and singular values of 7(0) for later con-
+sideration. Hence (35) becomes 
+Expressions satisfying these equations are of the form 
+4>i = Yd ^ « « ' V e V 
+(29a) 
+n = l 
+4>2 = £ 
+e ' V (B»/e V + B^e •- K"x+Xn(x)) 
+(29b) 
+Xn(x) = ~^- re-M*-'>e-;>v, 
+X„ Jo 
+AD y(t)dt 
+<t>i=Yi 
+CneiXnye~^ 
+(29c) 
++ — \ 'gM-*-') e->\At) 
+y(t)dt 
+X„ Jx 
+On differentiating 
+Xn ' (x) =i\ 
+y(t)e~>*]x-tle-W'>dt 
+i2y(x)e-ih»fM 
+(38) 
+(39) 
+where 
+X„ = n 2ir/s 
+(30) 
+and An, Bni, B„2, Cn are constants, and real parts are to be 
+taken. 
+The expressions (29a) and (29c) satisfy the boundary 
+conditions at infinity that the flow be uniform. The 
+inhomogeneous part of (296) may be obtained by substituting 
+(296) in (286) giving 
+Hence 
+and 
+X'n(Q) = KXn(0) 
+(40a) 
+X'n(\)=-\Xn(\) 
+(406) 
+Matching conditions at the leading edge x = 0 (equation 
+(26)) yields 
+Journal of Engineering for Gas Turbines and Power 
+APRIL 1984, Vol. 106/349 
+Downloaded From: http://gasturbinespower.asmedigitalcollection.asme.org/ on 01/29/2016 Terms of Use: http://www.asme.org/about-asme/terms-of-use
+
+===== S5 =====
+o 
+CO 
+LU 
+ec o" 
+UJ 
+en 
+cro 
+0 r j 
+°1 = °°' 
+a2 = 45° 
+Y = 6(tana -tana )x(l-x) 
+s = 0.0 
+0.5 
+) . 0 
+2.0 
+0.00 
+hence 
+and 
+or 
+0.25 
+0.50 
+0.75 
+RXIRL DIRECTION 
+Fig. 2 
+Two-dimensional guide vane: profiles 
+4>\y = <j>2y 
+A„=Bni+B„2+X„(0) 
+vXl=vX2=d-^-y(fl)S(a) 
+\An 
+= \„Bni - \„B„2 + X'n(0) 
+Equations (40a), (41a), (41b) yield 
+At the trailing edge, x = 1 
+4>iy = <j>2y 
+hence 
+Cne-*n=Bni^n+Xn(\) 
+and 
+-\nCne-^ 
+= 
+\nBnxe^+X'n{\) 
+Equations (406), (43a), and (436) yield 
+B„, =0 
+Hence 
+00 
+°° 
+P ' 
+= 2^ I 
+sgn(x-t)y(t)exp(-\„\x-t\ 
++ i X B C y - / ( 0 ) ) * 
+l D 
+a 
+= 0°, 
+a 
+= 45° 
+LU 
+a 
+cr 
+en 
+d o 
+-1 
+d o 
+CQ 
+- Y = 6(tana - tana )x(l-x) 
+1 
+1 
+,- 
+~ 
+-^ 
+—- s= 0 
+—-s = 0.5 
+~—s = 1.0 
+— s = 2.0 
+1 
+1 
+.00 
+0.25 
+0.50 
+0.75 
+RXIRL 
+DIRECTION 
+Fig. 3 Two-dimensional guide vane: blade surface angle 
+(41a) 
+(416) 
+(42) 
+(43a) 
+(436) 
+(44) 
+0 
+OJ 
+U J " 
+-z. 
+_J 
+0 
+OCco 
+LLJ^-;-
+IXJ 
+21 
+CE 
+(_> 
+.00 
+a l 
+Y = 
+= 60°, 
+6(tana 
+1 
+a 
+= -60° 
+2 
+- tana )x (1-
+1 
+-x) 
+s = 
+• 
+1.5 
+\ _ ~ 
+3-0 
+\\r-°-5 
+\ \ \ ^ 0 . 0 
+1 
+1 
+^D.OO 
+0.25 
+0.50 
+0.75 
+RXIRL DIRECTION 
+Fig. 4 
+Two-dimensional impulse turbine cascade 
+00 
+1 
+\-l 
+X 
+1 
+Lx" = -— = - 
+1 
+„ = i 
+l-x 
+l-x 
+so that the series of exponential terms in (45) and (46) may be 
+summed to give 
+£ e x p \-n— 
+(\x-t\-i(y-f(t)))\ 
+Z2"", 
+A 
+2ir 
+„ 
+2ir 
+expl — \x-t\ 
+I - c o s — (y-f) 
++1 sin— 
+(y-f) 
+\ s 
+/ 
+s 
+s 
+21 cosh— (x— t) — cos— 
+(y-f)) 
+V 
+s 
+s 
+/ 
+(45) 
+where for x > 0, sgn (x) = +1 and for x < 0, sgn (x) = 
+- 1 , a n d 
+vX2= 
+YiX'n(x)ei^-S(a)y(x) 
+From (22) and (39) 
+00 
+P ' 
+vx2= 
+E * 
+n 7 ( 0 e x p { - \ J x - f l + / A „ ( . y - / ( 0 ) } * 
+(46) 
+These results may be used in (27) by writing y = f(x) 
+to 
+obtain v w. 
+As in section 2.1, equation (27) may be solved by iterative 
+methods. Now 
+350/Vol. 106, APRIL 1984 
+Now noting that 
+s 
+(47) 
+/2ir, 
+A 
+27r 
+expl — \x—1\ I =cosh— (x—t) 
+\ s 
+/ 
+is 
+2-w 
++ sgn(x—£)sinh— (x—t) 
+s 
+the real parts of (45) and (46) become 
+1 
+f1 
+"2 Jo™ dt 
+2-w 
+smh— (x—t) 
+s 
+, 2ir 
+2ir 
+>cosh— (x—t) - c o s — (y—f) 
+s 
+s 
+-sgn(x-t) 
+(48a) 
+Transactions of the ASME 
+Downloaded From: http://gasturbinespower.asmedigitalcollection.asme.org/ on 01/29/2016 Terms of Use: http://www.asme.org/about-asme/terms-of-use
+
+===== S6 =====
+o 
+oo 
+o ~ 
+LU 
+-Z-
+t~—1 
+LU 
+m 
+21 
+d<=> 
+0 f \ i 
+u 
+" l = ° ° ' 
+a2 = 4 5 ° ' 
+3 1/2 
+/ 
+Y = 
+(16/TT) (tana 2 - tanttj^Jtxd-x) 
+] ' 
+y^ 
+s = 0.0 
+0.5 
+1.0 
+2.0 
+X ^ ^ ^ 
+J/JJ^^ 
+^ ^ _ — - ^ 
+i 
+i 
+|
+i 
+0.00 
+0.25 
+0.50 
+0.75 
+nXIHL DIRECTION 
+Fig. 5 Two-dimensional Inlet guide vane: profiles 
+1. 
+o 
+LUO 
+°1 " °°' 
+a2 = 4 5 ° ' 
+_J 0
+- 
+y = 
+(16/lt) (tana - tana ) [x (1-x) ] 
+3.1/2 
+CD to 
+QD 
+0 . 0 0 
+0.25 
+0.50 
+0 . 7 5 
+AXIAL DIRECTION 
+Fig. 6 Two-dimensional guide vane: blade surface angle 
+1.0 
+"x2 
+2 Jo 
+2ir 
+sin— 
+(y-f) 
+y(t)dt[ 
+, 2x 
+2TT 
+. cosh — (x—t) -cos — (y—f) 
+We note that 
+and that 
+ybi'Vot=vy2bl-f'(x)vx2bl 
+1 r1 
+y 
+^sgn(x-t)y(t)dt 
+= i-i(v,n-(vy)1
+x} 
+= Vy~ 
+V 
+-V 
+(50) 
+so that the result given in equation (14) may be recovered 
+from (27), (48a), (48ft), (49), and (50). 
+Most calculations were performed using the equations given 
+in section 2, but some numerical results were obtained from 
+the series solutions given above to explore results obtained 
+from the three-dimensional analysis. 
+5 Results 
+Programs were written for the computation of the thin 
+blade profiles in a two-dimensional cascade. As already 
+noted, the fluid was assumed to be inviscid and in-
+compressible. The variation along the chord of the strength of 
+the bound vortices representing the blades was assumed 
+initially to be parabolic, i.e., proportional to x(l -x). The 
+zero values of the vorticity at the trailing and leading edges 
+Curve (1): 
+y = 6(tana 2 - tana )x(l-x) 
+Curve (2): 
+y = 
+(16/ir) (tana 2 - t a n a ^ [x (1-x) ] 
+3.1/2 
+a 
+= 60°, 
+a_ = -60 
+0.00 
+0 . 2 5 
+0.50 
+0.75 
+nXIRL DIRECTION . 
+Fig. 
+7 Two-dimensional turbine 
+cascade: effect 
+of 
+loading 
+distribution 
+Curve (1): 
+6(tana 
+- tana )x(1-x) 
+3 1/2 
+.Curve (2): 
+Y = (16/ir) (tana - tana ) [x (1-x) ] 
+0.25- 
+0.50 
+0.75 
+flXIRL 
+DIRECTION 
+1.0 
+LU 0.00 
+az 
+Q_ 
+Fig. 8 Two-dimensional inlet guide vane: pressure distribution nor-
+malized by far upstream dynamic head 
+given by this expression satisfy the Kutta condition at the 
+trailing edge and give zero incidence at the leading edge. 
+As already noted the objective was not to produce a two-
+dimensional design method but to prepare the way for a three-
+dimensional method by checking first whether the proposed 
+iterative technique would be satisfactory, exploring the use of 
+the Clebsch method and providing some basic results for 
+comparison with three-dimensional solutions. For this reason, 
+equations (A10) and (All) were used in writing the programs 
+in order to separate mean and periodic velocities. Only a few 
+results are presented to show the limits reached in the 
+numerous calculations. 
+Figures 2 and 3 show the profile and blade angles for a two-
+dimensional cascade with air inlet angle cxy = 0 deg and air 
+outlet angle a2 = 45 deg, representing a row of inlet guide 
+vanes. The computation involves an integration by a Newton-
+Cotes formula (Appendix) with the integral evaluated at 101 
+equally spaced points on the axial chord. However, the results 
+given in Table I were obtained using 301 points and 18 
+iterations giving a maximum difference in the value of/(the 
+^-coordinate of the blade profile) between the 17th and 18th 
+iteration of 10 ~5 axial widths at any point. 
+It is of interest to note the reverse curvature of the blade 
+near the trailing edge and the large negative blade angles 
+required to obtain zero incidence at the leading edge. 
+A more stringent test of the iteration procedure is given by 
+the design of an impulse blade with 120 deg deflection, Fig. 4. 
+At pitch to the axial chord ratios above 1.5, convergence 
+Journal of Engineering for Gas Turbines and Power 
+APRIL 1984, Vol. 106/351 
+Downloaded From: http://gasturbinespower.asmedigitalcollection.asme.org/ on 01/29/2016 Terms of Use: http://www.asme.org/about-asme/terms-of-use
+
+===== S7 =====
+^ 
+1 
+= 45 , 
+10 
+= 1.0 
+•y « 6 (tana - tana ) x ( l - x ) 
+^ . 0 0 
+0.25 
+0.50 
+0.75 
+RXIRL 
+DIRECTION 
+Fig. 9(a) 
+Two-dimensional compressor cascade: profiles 
+Q^ = 45 , 
+10 
+1 . 0 
+y = 6 (tana, - tana ) x ( l - x ) 
+0.25 
+0.50 
+0.75 
+RXIRL DIRECTION 
+1.0 
+UJ 0.00 
+az 
+o_ 
+Fig. 9(b) 
+Two-dimensional compressor cascade: pressure distribution 
+normalized by far upstream dynamic head 
+becomes slow. Figures 5, 6, and 7 show the effect of a dif-
+ferent loading, i.e., 
+where 
+70c(sin/3—— sin2/3) 
+* = (l+cosi3)/2 
+(51a) 
+(516) 
+Figures 5 and 6 show curves similar to these of Figs. 2 and 3 
+for inlet guide vanes, and Fig. 7 compares high deflection 
+turbine cascades with different loadings. 
+The expression (51) brings the point of maximum loading, 
+i.e., bound vortex strength, forward to one-quarter chord 
+from the leading edge. Other loadings have been tried suc-
+cessfully, including one with a singularity at the leading edge 
+as in the Glauert series for the bound vortex strength on an 
+isolated aerofoil. 
+Some pressure distributions are shown in Figs. 8, 9, and 10 
+for two-dimensional cascades of inlet guide vanes, com-
+pressor cascades, and turbines with the different loadings. 
+Many other calculations were performed and the effect of 
+number of terms used in the Clebsch method was explored. It 
+was found that good accuracy was obtained with 15 or 20 
+terms. 
+6 
+Conclusions 
+The convergence of the iterative procedure for determining 
+the blade profile using both the Clebsch and the Biot-Savart 
+approach is satisfactory for the range of pitch-chord ratios 
+and deflections of practical importance. Hence the procedure 
+was adopted for use in the development of the theory of the 
+D 
+Curve (1): Y = 6(tana - tana )x(1-x) 
+-gcurve (2)s y = (16/TT) <tana2 - tana^ [x (1-x)3]1/2 
+0.75 
+60°, a2 = -60 
+CC i 
+o_ 0.00 
+0.25 
+0.50 
+0.75 
+RXIRL 
+DIRECTION 
+1.0 
+Fig. 10 Two-dimensional 
+turbine cascade: pressure 
+distribution 
+normalized by far upstream dynamic head 
+Table 1 Two-dimensional inlet guide vane, * 
+x 
+Mean streamline 
+B 
+^-coordinate 
+y 
+= 1.0 
+0 
+0.05 
+0.10 
+0.15 
+0.20 
+0.25 
+0.30 
+0.35 
+0.40 
+0.45 
+0.50 
+0.55 
+0.60 
+0.65 
+0.70 
+0.75 
+0.80 
+0.85 
+0.90 
+0.95 
+1.00 
+0 
+0.00012 
+0.00095 
+0.00312 
+0.00720 
+0.01367 
+0.02295 
+0.03537 
+0.05120 
+0.07062 
+0.09375 
+0.12062 
+0.15120 
+0.18537 
+0.22295 
+0.26367 
+0.30720 
+0.35312 
+0.40095 
+0.45012 
+0.50000 
+ilade profile 
+-coordinate 
+0 
+0.01174 
+0.02438 
+0.03535 
+0.04312 
+0.04658 
+0.04491 
+0.03749 
+0.02399 
+0.00424 
+0.02170 
+0.05360 
+0.09109 
+0.13369 
+0.18087 
+0.23204 
+0.28656 
+0.34374 
+0.40270 
+0.46230 
+0.52039 
+Blade angle 
+deg 
+-10.49768 
+-14.23379 
+-13.51160 
+-10.76986 
+-6.52426 
+-1.10216 
+5.14522 
+11.79599 
+18.40724 
+24.58522 
+30.08641 
+34.80161 
+38.73239 
+41.95433 
+44.55325 
+46.61130 
+48.18797 
+49.30482 
+49.92021 
+49.84225 
+47.93311 
+design of three-dimensional annular cascades reported in Part 
+II [1]. 
+The work has been extended to radial cascades, e.g., dif-
+fuser vanes for centrifugal compressors, and needs to be 
+extended to compressible flow and blades with thickness. 
+Acknowledgments 
+This research was partially supported by the Air Force 
+Office of Scientific Research under Contract No. F49620-82-
+K-0002, Dr. J. D. Wilson, Program Manager. The authors are 
+also grateful to the staff of the Gas Turbine and Plasma 
+Dynamics Laboratory, M.I.T., and the Whittle Laboratory, 
+University of Cambridge, and E. R. Beggs for their 
+assistance. 
+References 
+1 Tan, C. S., Hawthorne, W. R., McCune, J. E., and Wang, C , "Theory 
+of Blade Design for Large Deflections: Part II—Annular Cascades," ASME 
+JOURNAL OF ENGINEERING FOR POWER, Vol. 106, April 1984, pp. 354-365. 
+2 McCune, J. E., "A Three-Dimensional Theory of Axial Compressor 
+Blade Rows—Subsonic, Supersonic and Transonic," Ph.D. thesis, Cornell 
+Univ., 1958 (see also USAFOSR TN-58-72, /. Aerospace Sc., 544 and 616, 
+1958). 
+3 Okuroumu, O., and McCune, J. E., "Lifting Surface Theory of Axial 
+Compressor Blade Rows: Part I—Subsonic Compressor; Part II—Transonic 
+Compressor, "AIAA 
+Journal, Vol. 12,1974, pp. 1363 and 1372. 
+4 Namba, M., "Lifting Surface Theory for a Rotating Subsonic or 
+Transonic Blade Row," ARC R&M, #3740,1974. 
+5 Homicz, G. F., and Lordi, J. A., "Three-Dimensional 
+Lifting-Surface 
+Theory for an Annular Blade Row," AIAA Journal, Vol. 19, No. 4,1980, pp. 
+492-500. 
+352/Vol. 106, APRIL 1984 
+Transactions of the ASME 
+Downloaded From: http://gasturbinespower.asmedigitalcollection.asme.org/ on 01/29/2016 Terms of Use: http://www.asme.org/about-asme/terms-of-use
+
+===== S8 =====
+6 Tan, C. S., "Three-Dimensional, Vorticity-Induced Flow Effects in 
+Highly-Loaded Axial Compressors," Ph.D. thesis, Massachusetts Institute of 
+Technology, June 1978 (also GT&PDL Report Nos. 131 and 151). 
+7 Hawthorne, W. R., McCune, J. E., Mitchell, N. A., and Tan, C. S., 
+"Nonaxisymmetric Flow Through an Annular Actuator Disk; Inlet Distortion 
+Problem," JOURNAL OF ENGINEERING FOR POWER, Vol. 100,1978, p. 604. 
+8 Tan, C. S., "Vorticity Modelling of Blade Wakes Behind Isolated An-
+nular Blade-Rows: Induced Disturbances in Swirling Flows," ASME JOURNAL 
+OF ENGINEERING FOR POWER, Vol. 103, No. 2, Apr. 1981. 
+9 Tan, C. S., "Three-Dimensional Incompressible and Compressible 
+Beltrami Flow Through a Highly-Loaded Isolated Rotor," MIT GT&PDL 
+Report 147,1980. 
+10 Hawthorne, W. R., "On The Theory of Shear Flow," MIT GTL Report 
+88 
+11 Costello, G. R., Cummings, R. L., and Sinnette, J. T., "Detailed 
+Computational Procedure for Design of Cascade Blades With Prescribed 
+Velocity Distributions in Compressible Flows," NACA Report 1060,1952. 
+12 Stanitz, J. D., "Design of Two-Dimensional Channels With Prescribed 
+Velocity Distributions Along the Channel Walls," NACA Report 1115,1953. 
+13 Wilkinson, D. H., "A Numerical Solution of the Analysis and Design 
+Problems for the Flow Past One or More Aerofoils or Cascades," ARC R&M 
+3545,1968. 
+14 Novak, R. A., Haymann-Haber, G., "A Mixed-Flow Cascade Passage 
+Design Procedure Based on a Power Series Expansion," ASME Paper No. 82-
+GT-121. 
+15 Lamb, H., Hydrodynamics, 6th ed., Dover, 1945. 
+16 Lighthill, M. J., "An Introduction to Fourier Analysis and Generalized 
+Functions," Cambridge University Press, 1969. 
+Because 7(0) = 7(1) = 0, the last term on the right-hand side 
+of this equation vanishes at x = 0 and 1. The integrand Fx (x,t) 
+is now no longer singular as Fx(x, t=x) = 0 and the integral 
+can be computed by any of the standard methods. 
+When t — x the integral in equation (15) has a term 
+^ / „ [ c o s h ( f e ) 
+- c o . ( £ / W = 7 t f > ) j 
+which approaches 
+^) / w[(|^) 2
+( 1 + /- W ) / 2] (A6) 
+Equation (15) may then be written 
+f(x) =x(tan a, + tan a3)/2 + \ F2 (x,t)dt 
++ ^Kf2a+/-w)/2) 
++ \joln{(x-t)2)dt\i 
+(A7) 
+where Vx is assumed to be unity and 
+A P P E N D I X 
+The determination of the blade profile for the two-
+dimensional cascade by the Biot-Savart method requires the 
+integration of the functions in equations (14) and (15), each of 
+which has a singularity at / = x. As t — x 
+f(x)-f(t)~(x-t)f'(x) 
+(Al) 
+For t — x, the terms in the integral in equation (14) may be 
+expanded to give approximately 
+— ( x - 0 U + / ' 2 ( x ) ) 
+y(x) 
+s 
+2 J_/2x 
+2 
+s 
+Equation (14) then may be written 
+df 
+f1 
+—- =(tan «!+tan a3)/2+ 
+F,(x,t)dt 
+dx 
+Jo 
++ STT_0 f dt/(x_t) 
+( A 3) 
+2x Jo 
+where 
+Fl (x,t) 
+sinh — (*-/) +/' (*)sin — (f(x) -/(f)) 
+_ y(t) 
+s 
+s 
+cosh— (x-t) -cos— 
+(f(x)-f(t)) 
+s 
+s 
+2ir~ 
+2x~ 
+(y(*-')) d+/'2(x)) 
+(A2) 
+sy(x) 
+1 
+(A4) 
+2TT 
+(x-t) 
+and Vx is assumed to be unity. On taking the principal value 
+of the second integral we obtain 
+df 
+—— -(tan a, +tan a3)/2 
+dx 
+VFAx>t)dt^j^lln 
+x 
+Jo 
+2ir 
+\-x 
+(A5) 
+F2(x,t) = ——In 
+4w 
+cosh — x—t-cos—f{x) 
+—f(t) 
+s 
+s 
+, 1-K 
+2ir 
+cosh — f-cos—f(t) 
+s 
+s 
+_ 
+^4( 2J^)W>(*))/2} (A8) 
+The final expression for f(x) is obtained by taking the 
+principal value of the last integral in (A7), 
+f(x) =x(tan a! -Kan a 3)/2+ I 
+F2(x,t)dt 
+sy(x) r lie , 1 , 
+(\+f'2(x) 
+2ir i 
+s 
+2 
+\ 
+2 
+J 
++x lnx + 
+{l-x)ln(\-x)-l\ 
+(A9) 
+It was convenient to rewrite equations (14) and (15) in the 
+form 
+d^_ 
+x dx 'y 
+1 f' 
+"2 
+and 
+!>>[ 
+sinhfi+/' (x)sinA 
+coshB — cosA -sga(x-t)}dt 
+(A10) 
+Vydx+ 
+— 
+y(t)l—ln(coshB-cosA)-\x-t\) 
+dt 
+(All) 
+Where B = (2*/s) (x-t); A = (2r/s) (f(x) -f(t)). 
+The 
+singularities were removed from the integrals as before and 
+the expression for Vy and its integral obtained analytically 
+from the assumed value of the loading y(x). When 7(0) # 0, 
+a singularity occurs in the integral when t = 0 which may be 
+removed by similar techniques. 
+Journal of Engineering for Gas Turbines and Power 
+APRIL 1984, Vol. 106/353 
+Downloaded From: http://gasturbinespower.asmedigitalcollection.asme.org/ on 01/29/2016 Terms of Use: http://www.asme.org/about-asme/terms-of-use

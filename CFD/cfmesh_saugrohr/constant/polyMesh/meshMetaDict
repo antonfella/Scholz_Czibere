@@ -1,0 +1,114 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2406                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    arch        "LSB;label=32;scalar=64";
+    class       dictionary;
+    location    "constant/polyMesh";
+    object      meshMetaDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+surfaceFile     "MHN1680_saugrohr.fms";
+
+surfaceMeta
+{
+    nPoints         198536;
+    nFacets         397035;
+    nPatches        15;
+    nFeatureEdges   3276;
+    patches
+    {
+        blade
+        {
+            type            empty;
+            nFacets         92000;
+        }
+        hub_inlet
+        {
+            type            empty;
+            nFacets         12816;
+        }
+        hub
+        {
+            type            empty;
+            nFacets         31763;
+        }
+        hub_cone
+        {
+            type            empty;
+            nFacets         30794;
+        }
+        hub_outlet
+        {
+            type            empty;
+            nFacets         2492;
+        }
+        shroud_inlet
+        {
+            type            empty;
+            nFacets         12816;
+        }
+        shroud
+        {
+            type            empty;
+            nFacets         65664;
+        }
+        draft_tube
+        {
+            type            empty;
+            nFacets         30794;
+        }
+        draft_outlet
+        {
+            type            empty;
+            nFacets         2492;
+        }
+        inlet
+        {
+            type            empty;
+            nFacets         10502;
+        }
+        outlet
+        {
+            type            empty;
+            nFacets         10502;
+        }
+        per1
+        {
+            type            empty;
+            nFacets         27258;
+        }
+        per2
+        {
+            type            empty;
+            nFacets         27258;
+        }
+        per1_draft
+        {
+            type            empty;
+            nFacets         19942;
+        }
+        per2_draft
+        {
+            type            empty;
+            nFacets         19942;
+        }
+    }
+    pointSubsets
+    {
+    }
+    facetSubsets
+    {
+    }
+    featureEdgeSubsets
+    {
+    }
+}

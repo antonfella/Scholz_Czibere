@@ -1,0 +1,112 @@
+# ==============================================================================
+# LITERATUR UND EXTERNE QUELLEN (Urheberrecht)
+# ==============================================================================
+Literatur/
+# Keep only README for reference
+!Literatur/README.md
+
+# ==============================================================================
+# GPL-CODE (Clean-Room-Regel: nicht als Vorlage lesen, nur ausführen)
+# ==============================================================================
+Referenz/Leguizamon2020_MATLAB/
+
+# ==============================================================================
+# GENERIERTE DATEIEN (können neu erzeugt werden)
+# ==============================================================================
+*.rtzt
+Referenz/_mhn/*_vorhersage.csv
+Referenz/_mhn/*_eintritt.csv
+Referenz/_mhn/*_kanal.csv
+Referenz/_mhn/*_belastung.csv
+Referenz/_orakel/orakel_francis.mat
+*.mat
+
+# ==============================================================================
+# CFD-TESTLÄUFE (große, lokal generierte Dateien und Symlinks)
+# ==============================================================================
+CFD/lauf*/
+CFD/cfmesh/
+CFD/dynamicCode/
+
+# ==============================================================================
+# GROSSE GEOMETRIEDATEIEN (>50 MB, lokal generierbbar oder extern)
+# ==============================================================================
+*.stl
+*.vtu
+*.vtp
+*.vtm
+*.db
+.projectatlas/
+
+# ==============================================================================
+# PYTHON
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ==============================================================================
+# VIRTUELLE UMGEBUNGEN
+# ==============================================================================
+venv/
+ENV/
+env/
+.venv
+venv.bak/
+env.bak/
+
+# ==============================================================================
+# IDE UND EDITOR
+# ==============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+
+# ==============================================================================
+# TESTEN
+# ==============================================================================
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+
+# ==============================================================================
+# LOKALE EINSTELLUNGEN (Benutzer-spezifisch)
+# ==============================================================================
+.claude/settings.local.json
+.env
+.env.local
+*.local
+
+# ==============================================================================
+# BETRIEBSSYSTEM
+# ==============================================================================
+.DS_Store
+Thumbs.db
+.directory

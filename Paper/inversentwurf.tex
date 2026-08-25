@@ -1,0 +1,608 @@
+% Kompilieren:  pdflatex inversentwurf && pdflatex inversentwurf
+% Zweiter Durchlauf wegen der Querverweise.
+% 10pt haelt den Aufsatz sicher unter acht Seiten; 11pt ist lesbarer und kostet
+% etwa eine Seite mehr.
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{siunitx}
+\sisetup{locale = DE, per-mode = symbol, output-decimal-marker = {,}}
+
+\newcommand{\rcu}{r\bar{c}_\theta}
+\newcommand{\mhat}{\hat{m}}
+
+\title{Inverser Entwurf eines axialen Wasserturbinenlaufrades\\
+\large Verfahren, Verifikation und Anwendung auf eine Maschine mit
+$D_a = \SI{1680}{\milli\metre}$}
+
+% ---------------------------------------------------------------------------
+% Bitte eintragen: Autor und Zugehörigkeit. Bewusst leer gelassen.
+\author{\textit{[Autor, Zugehörigkeit]}}
+% ---------------------------------------------------------------------------
+
+\date{14.~August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Beschrieben wird ein dreidimensionales inverses Entwurfsverfahren vom Zangeneh-Typ
+für axiale Wasserturbinen und seine Anwendung auf ein konkretes Laufrad. Vorgegeben
+wird nicht die Schaufelgeometrie, sondern die \emph{Belastung} in Gestalt der
+Verteilung der Drehimpulsdichte $\rcu$ über Meridiankoordinate und Spannweite;
+gesucht ist die Schaufelmittelfläche. Das Verfahren zerlegt das Geschwindigkeitsfeld
+in einen umfangsgemittelten und einen umfangsperiodischen Anteil, löst für beide je
+eine elliptische Feldgleichung und bestimmt die Mittelfläche aus der Forderung, dass
+die Strömung ihr folgt. Die Umsetzung wurde unabhängig aus den publizierten
+Gleichungen erstellt und über Ordnungsmessungen, eine Drehmomentbilanz auf zwei
+unabhängigen Wegen sowie einen Zahlenvergleich gegen eine veröffentlichte
+Referenzimplementierung geprüft. Die Anwendung auf eine Maschine mit
+$D_a = \SI{1.68}{\metre}$, $H = \SI{5.2}{\metre}$, $Q = \SI{12}{\cubic\metre\per\second}$
+liefert ein Laufrad, dessen Schaufelwinkel an Nabe und Kranz eine vorhandene gebaute
+Maschine ohne jede Kalibrierung auf $\SI{2.3}{\degree}$ beziehungsweise
+$\SI{0.4}{\degree}$ treffen. Die verbleibende Abweichung von $\SI{6.3}{\degree}$ im
+Mittelschnitt wird als empirische Minderumlenkungszugabe der Vergleichsmaschine
+identifiziert und ausdrücklich \emph{nicht} wegoptimiert.
+\end{abstract}
+
+\section{Warum invers}
+
+Der klassische Entwurf einer Turbinenschaufel ist \emph{direkt}: man wählt eine
+Geometrie, rechnet die Strömung und beurteilt das Ergebnis. Die Rückkopplung von der
+gewünschten Wirkung auf die Gestalt bleibt dabei dem Erfahrungswissen überlassen --
+in Gestalt von Profilkatalogen, Umlenkungsregeln und, an entscheidender Stelle, einer
+empirischen \emph{Minderumlenkungszugabe}: die Schaufel wird stärker gekrümmt als der
+gewünschte Abströmwinkel verlangt, weil die reale Strömung ihr nicht exakt folgt.
+
+Das inverse Verfahren dreht die Aufgabe um. Vorgegeben wird die Größe, auf die es
+hydraulisch ankommt: die Verteilung der spezifischen Arbeit über die Schaufel,
+ausgedrückt durch die Drehimpulsdichte $\rcu$. Gesucht ist die Mittelfläche, die genau
+diese Verteilung erzeugt. Zwei Vorteile folgen daraus. Die Entwurfsparameter sind
+physikalisch deutbar -- wo die Schaufel Arbeit entnimmt, ist sichtbar und steuerbar --,
+und die Minderumlenkungszugabe entfällt, weil das Verfahren die Wirkung der endlichen
+Schaufelzahl explizit ausrechnet.
+
+Der Preis ist ein reibungsfreies Modell: Wirkungsgrad und Kavitationsverhalten liefert
+das Verfahren nicht (Abschnitt~\ref{sec:grenzen}).
+
+\section{Das Verfahren}
+
+\subsection{Zerlegung des Feldes}
+
+Grundlage ist die Clebsch-Formulierung nach Hawthorne und Tan
+\cite{hawthorne1984,tan1984}, für einen Meridiankanal beliebiger Geometrie
+verallgemeinert von Borges \cite{borges1990} und auf kompressible Strömung mit
+endlicher Schaufeldicke erweitert von Zangeneh \cite{zangeneh1991}. Die Schaufeln werden
+durch gebundene und freie Wirbelbeläge auf der Mittelfläche ersetzt. Das
+Geschwindigkeitsfeld zerfällt in einen über den Umfang gemittelten Anteil
+$\bar{\boldsymbol{C}}$ und einen umfangsperiodischen Anteil
+$\tilde{\boldsymbol{c}}$, der als Fourierreihe in der Umfangskoordinate angesetzt
+wird:
+\begin{equation}
+  \boldsymbol{V} = \bar{\boldsymbol{C}}(r,z) + \tilde{\boldsymbol{c}}(r,\theta,z),
+  \qquad
+  \tilde{\boldsymbol{c}} = \sum_{n=1}^{N} \tilde{\boldsymbol{c}}^{\,n}.
+\end{equation}
+Die Zerlegung ist der Kern der Methode: der gemittelte Anteil trägt die
+Durchsatzbedingung, der periodische die Wirkung der \emph{endlichen} Schaufelzahl. Im
+Grenzfall unendlich vieler Schaufeln verschwindet der zweite, und man erhält die
+schaufelkongruente Strömung der elementaren Stromfadentheorie.
+
+Die Schaufelmittelfläche wird durch den Umschlingungswinkel $f(r,z)$ beschrieben,
+also $\theta = f(r,z)$. Gerechnet wird auf einem körperangepassten krummlinigen Netz
+$(\xi,\eta)$ im Meridianschnitt, mit $\alpha,\beta,\gamma$ als inversen
+Metrikkoeffizienten und $J$ als Jacobi-Determinante.
+
+\subsection{Umfangsgemittelte Strömung}
+
+Für den gemittelten Anteil wird eine Stokessche Stromfunktion $\Psi$ eingeführt, die
+die Kontinuitätsgleichung einschließlich der Versperrung durch die Schaufeldicke
+identisch erfüllt:
+\begin{equation}
+  \bar{C}_r = -\frac{1}{r B_f}\,\frac{\partial \Psi}{\partial z},
+  \qquad
+  \bar{C}_z = \phantom{-}\frac{1}{r B_f}\,\frac{\partial \Psi}{\partial r}.
+  \label{eq:psivel}
+\end{equation}
+Der \emph{Versperrungsfaktor} $B_f$ beschreibt die Beschleunigung durch die endliche
+Schaufeldicke,
+\begin{equation}
+  B_f = 1 - \frac{t_\theta}{r}\,\frac{B}{2\pi},
+  \label{eq:blockage}
+\end{equation}
+mit der Schaufelzahl $B$ und der Dicke $t_\theta$ in Umfangsrichtung. Letztere folgt
+aus der Normaldicke $t_n$ und der Neigung der Mittelfläche:
+\begin{equation}
+  t_\theta = t_n \sqrt{1 + r^2\bigl(\alpha f_\xi^2 + 2\beta f_\xi f_\eta
+                                    + \gamma f_\eta^2\bigr)}.
+  \label{eq:tth}
+\end{equation}
+$\Psi$ genügt einer elliptischen Gleichung, deren rechte Seite die Schaufelkraft
+trägt:
+\begin{equation}
+  \alpha \Psi_{\xi\xi} + 2\beta \Psi_{\xi\eta} + \gamma \Psi_{\eta\eta}
+  + \mu \Psi_\xi + \nu \Psi_\eta
+  = -\,r B_f J \bigl[(\rcu)_\xi f_\eta - (\rcu)_\eta f_\xi\bigr].
+  \label{eq:psi}
+\end{equation}
+An Nabe und Kranz gilt $\Psi = 0$ beziehungsweise $\Psi = Q/2\pi$; an Ein- und
+Austritt wird das Randprofil aus der vorgegebenen Normalgeschwindigkeit integriert.
+Diese Form ist maschinenklassenunabhängig: gefordert ist nur eine vorgegebene
+Normalkomponente, bei einer Radialmaschine über eine Zylinderfläche, bei einer
+Axialmaschine über einen Kreisring.
+
+\subsection{Periodischer Anteil}
+
+Je Harmonische $n$ wird ein Potential $\Phi^n$ aus einer Helmholtz-artigen Gleichung
+bestimmt. Der Operator ist derselbe wie in~\eqref{eq:psi}, jedoch mit den
+Konvektionskoeffizienten $\tilde{\mu},\tilde{\nu}$ und einem Absolutglied:
+\begin{equation}
+  \alpha \Phi^n_{\xi\xi} + 2\beta \Phi^n_{\xi\eta} + \gamma \Phi^n_{\eta\eta}
+  + \tilde{\mu}\Phi^n_\xi + \tilde{\nu}\Phi^n_\eta
+  - \left(\frac{nB}{r}\right)^{\!2} \Phi^n = \mathcal{R}^n .
+  \label{eq:phi}
+\end{equation}
+Die rechten Seiten werden reell angesetzt, getrennt nach Kosinus- und Sinusanteil.
+Maßgeblich ist dabei die reelle Schreibweise von Borges \cite{borges1990}; die
+komplexe Form lässt die Aufspaltung nicht eindeutig erkennen, und eine falsche Wahl
+liefert eine spiegelverkehrte Tangentialgeschwindigkeit, ohne dass die Iteration
+divergiert:
+\begin{align}
+  \mathcal{R}^n_{\cos} &= -\,\frac{2\sin(nBf)}{nB}\,\nabla^2(\rcu) - 2\cos(nBf)\,\zeta,
+  \label{eq:rhscos}\\
+  \mathcal{R}^n_{\sin} &= +\,\frac{2\cos(nBf)}{nB}\,\nabla^2(\rcu) - 2\sin(nBf)\,\zeta.
+  \label{eq:rhssin}
+\end{align}
+Der Faktor~$2$ entsteht aus der Zusammenfassung der Harmonischen $+n$ und $-n$.
+
+Zwei Punkte verdienen Hervorhebung, weil sie in der Literatur uneinheitlich behandelt
+werden und sich Fehler dort nicht durch Divergenz äußern, sondern durch eine
+plausibel aussehende, spiegelverkehrte Geometrie. Erstens sind $\tilde{\mu}$ und
+$\tilde{\nu}$ \emph{nicht} aus $\mu,\nu$ durch Weglassen der Versperrungsterme zu
+gewinnen: der Vorzeichenunterschied im Term $\pm\frac{1}{r}\partial\xi/\partial r$
+folgt daraus, dass~\eqref{eq:psi} einen Stokes-, \eqref{eq:phi} dagegen einen
+Laplace-Operator trägt. Beide Koeffizientensätze werden deshalb getrennt hergeleitet.
+Zweitens sieht der periodische Anteil die Schaufeldicke nicht -- in~\eqref{eq:phi} und
+\eqref{eq:rhscos}/\eqref{eq:rhssin} tritt kein Versperrungsfaktor auf.
+
+\subsection{Mittelfläche}
+
+Die Mittelfläche folgt aus der Forderung, dass die Strömung ihr tangential ist. Das
+ergibt eine hyperbolische Gleichung erster Ordnung für $f$:
+\begin{equation}
+  (\bar{C}_\xi + \tilde{c}_\xi^{\,\mathrm{bl}})\, f_\xi
+  + (\bar{C}_\eta + \tilde{c}_\eta^{\,\mathrm{bl}})\, f_\eta
+  = \frac{\rcu}{r^2} + \frac{\tilde{c}_\theta^{\,\mathrm{bl}}}{r} - \omega,
+  \label{eq:camber}
+\end{equation}
+wobei der Index $\mathrm{bl}$ die auf der Schaufelfläche ausgewertete periodische
+Geschwindigkeit bezeichnet. Die Charakteristiken von~\eqref{eq:camber} sind die
+Meridianprojektionen der Stromlinien auf der Schaufel. Integriert wird entlang dieser
+Charakteristiken mit einem Prädiktor-Korrektor-Schritt nach Crank-Nicolson;
+Anfangsbedingung ist der Umschlingungswinkel an der Vorderkante, die
+\emph{Stapelbedingung}.
+
+Bemerkenswert an~\eqref{eq:camber} ist die rechte Seite: sie verschwindet, wo
+$\rcu/r^2 = \omega$ gilt. Dort wechselt die Mittelfläche ihren Krümmungssinn. Der
+Term $\tilde{c}_\theta^{\,\mathrm{bl}}/r$ ist genau der Beitrag der endlichen
+Schaufelzahl -- er ist der Grund, warum der Schaufelwinkel an der Vorderkante nicht
+mit dem Winkel der \emph{mittleren} Strömung übereinstimmt.
+
+\subsection{Schließung und äußere Iteration}
+
+Die drei Gleichungen sind gekoppelt: \eqref{eq:psi} braucht $f$, \eqref{eq:phi}
+braucht $f$ und $\rcu$, \eqref{eq:camber} braucht beide Geschwindigkeitsfelder. Gelöst
+wird iterativ mit Unterrelaxation, beginnend bei $f \equiv 0$. Die Änderung von $f$
+je Durchlauf dient als Konvergenzmaß.
+
+Die Vorgabe selbst wird über eine Dreisegmentform je Stromlinie
+parametrisiert \cite{zangeneh1999}:
+vordere Parabel, lineares Mittelstück, hintere Parabel, mit $C^1$-stetigen Übergängen.
+Vier Parameter genügen -- die Knickpunkte $N_C$ und $N_D$, die Steigung
+$\mathrm{SLOPE}$ des Mittelteils und die Belastung $\mathrm{DRVT}$ an der Vorderkante.
+An der Hinterkante geht die Belastung auf null; das ist die Kutta-Bedingung.
+$\mathrm{DRVT} = 0$ bedeutet zusätzlich stoßfreie Zuströmung.
+
+Zwei Festlegungen weichen bewusst von der Referenzimplementierung ab.
+
+\paragraph{Normierung statt Zusatzbedingung.} Die Euler-Gleichung fordert
+\begin{equation}
+  \omega\,\Delta(\rcu) = \eta_h\, g H .
+  \label{eq:euler}
+\end{equation}
+Statt dies als Nebenbedingung zu prüfen, wird die Belastungsform je
+Spannweitenstation auf das geforderte Integral \emph{skaliert}. Der Nutzer gibt damit
+nur die Form vor, nie den Betrag; die Konsistenz ist strukturell erfüllt.
+
+\paragraph{Glatte spannweitige Überblendung.} Zwischen den Parametersätzen an Nabe,
+Mitte und Kranz wird nicht linear überblendet, sondern über die glatte Stufe
+$u(s) = 3s^2 - 2s^3$, deren Ableitung an beiden Wänden verschwindet. Grund ist die
+Endwandbedingung: bleibt $\partial(\rcu)/\partial n \neq 0$ an der Wand, so
+verschwindet die wandtangentiale Komponente der gebundenen Wirbelstärke nicht, und die
+induzierte Geschwindigkeit wird singulär. Eine lineare Überblendung verletzt das,
+sobald sich die Verläufe an Nabe und Kranz unterscheiden.
+
+Die Wahl der Belastungsform ist nicht nur eine Frage der Fallhöhe: sie steuert die
+Sekundärströmung im Schaufelkanal, was den eigentlichen Hebel des Verfahrens
+ausmacht \cite{zangeneh1998}.
+
+Eine dritte Stützstelle in der Spannweite ist ebenfalls neu. Mit nur zwei Stationen
+ist die Überblendung eine Konvexkombination; der Mittelschnitt liegt stets
+\emph{zwischen} den Rändern. Eine Verteilung mit einem Höcker bei etwa einem Drittel
+der Spannweite -- wie sie an einer gebauten Maschine tatsächlich auftritt -- ist damit
+strukturell nicht darstellbar.
+
+\section{Numerische Umsetzung}
+
+Diskretisiert wird mit kompakten Differenzenformeln zweiter Ordnung, auch an den
+Rändern, wo einseitige Vierpunktformeln verwendet werden. Beide elliptischen Probleme
+-- \eqref{eq:psi} und \eqref{eq:phi} -- werden über \emph{denselben} Assemblierer
+aufgestellt, der einen allgemeinen Operator der Form
+$\alpha \partial_{\xi\xi} + 2\beta \partial_{\xi\eta} + \gamma \partial_{\eta\eta}
++ a\,\partial_\xi + b\,\partial_\eta + c$ mit wählbaren Randbedingungen zusammensetzt.
+Die Koeffizientensätze werden getrennt übergeben, nie voneinander abgeleitet. Diese
+Aufteilung ist die architektonische Antwort auf die oben genannte Vorzeichenfalle.
+
+Der periodische Anteil verlangt eine Auflösungsschranke, die über die reine
+Knotenzahl hinausgeht. Die Quellterme~\eqref{eq:rhscos}/\eqref{eq:rhssin} enthalten
+$\cos(nBf)$ und $\sin(nBf)$; aufgelöst ist das nur, solange sich die Phase von Knoten
+zu Knoten um weniger als $\pi$ ändert:
+\begin{equation}
+  \max_{\text{Nachbarknoten}} \bigl|\Delta(nBf)\bigr| < \pi .
+  \label{eq:nyquist}
+\end{equation}
+Wird~\eqref{eq:nyquist} verletzt, zerfallen die Amplituden der Harmonischen nicht mehr
+monoton mit $n$ -- ein Aliasing-Effekt, der ohne diese Prüfung unbemerkt bleibt.
+
+\section{Verifikation}
+
+Bei einem inversen Verfahren äußern sich Fehler selten als Absturz, sondern als
+plausibel aussehende, falsche Geometrie. Geprüft wird deshalb auf mehreren Ebenen
+unabhängig.
+
+\subsection{Ordnung der Diskretisierung}
+
+Gemessen wird die beobachtete Konvergenzordnung auf einem bewusst ungleichmäßigen
+Netz. Tabelle~\ref{tab:ordnung} zeigt die Ergebnisse.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Beobachtete Konvergenzordnung. Ungleichmäßiges Gitter
+           $x = s + 0{,}3\,s^2$ beziehungsweise verzerrtes Meridiannetz.}
+  \label{tab:ordnung}
+  \begin{tabular}{lcc}
+    \toprule
+    Operator & größter Fehler ($n=161$) & Ordnung \\
+    \midrule
+    erste Ableitung                    & $7{,}75\cdot10^{-4}$ & 2{,}01 \\
+    zweite Ableitung                   & $1{,}74\cdot10^{-4}$ & 2{,}37 \\
+    krummliniger Laplace, Inneres      & $1{,}65\cdot10^{-4}$ & 2{,}02 \\
+    krummliniger Laplace, mit Rand     & $2{,}93\cdot10^{-2}$ & 1{,}00 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Die Ordnungsmessung hat zwei echte Fehler gefunden, die kein Funktionstest gezeigt
+hätte: ein falsches Lagrange-Gewicht in der einseitigen zweiten Ableitung -- die
+gemessene Ordnung war $-2{,}00$ statt $+2$ -- und ein mit einer Riemann-Summe
+gebildetes Randprofil für $\Psi$, das als Dirichlet-Wert eingeht und damit die
+Genauigkeit der \emph{gesamten} Lösung auf erste Ordnung begrenzte.
+
+Die letzte Zeile der Tabelle ist ein offen zu benennender Vorbehalt: der krummlinige
+Laplace-Operator erreicht im Inneren die volle zweite Ordnung, fällt an den Rändern
+aber auf erste. Ursache ist der gemischte Term, der als zweifach angewandte erste
+Ableitung gebildet wird und dort einseitige Stencils verkettet. Betroffen ist der
+Quellterm $\nabla^2(\rcu)$ in~\eqref{eq:rhscos}/\eqref{eq:rhssin} an Nabe und Kranz.
+Auf die integralen Größen wirkt sich das nach den Messungen in
+Abschnitt~\ref{sec:drehmoment} nicht sichtbar aus; für eine Anwendung mit stark
+wandnah veränderlicher Belastung wäre eine kompakte Formulierung des gemischten Terms
+nachzuholen.
+
+\subsection{Drehmoment auf zwei unabhängigen Wegen}
+\label{sec:drehmoment}
+
+Der schärfste verfügbare Selbsttest vergleicht zwei Wege zum Drehmoment, die kein
+Zwischenergebnis teilen. Der erste integriert die Druckdifferenz über die Schaufel,
+\begin{equation}
+  p^+ - p^- = \frac{2\pi}{B}\,\rho\, \boldsymbol{W}^{\mathrm{bl}} \cdot \nabla(\rcu),
+  \qquad
+  T = -\int \Delta p \; r \,\mathrm{d}A,
+  \label{eq:torque_p}
+\end{equation}
+der zweite bilanziert den Drall über das Laufrad,
+\begin{equation}
+  T = \rho\,Q\,\bigl[(\rcu)_{\mathrm{ein}} - (\rcu)_{\mathrm{aus}}\bigr].
+  \label{eq:torque_e}
+\end{equation}
+Das Vorzeichen in~\eqref{eq:torque_p} ist herzuleiten und nicht zu raten: auf der
+Seite $+\theta$ drückt das Fluid mit $p^+$ in Richtung $-\theta$, auf der Seite
+$-\theta$ mit $p^-$ in Richtung $+\theta$; die Kraft \emph{auf} die Schaufel in
+$+\theta$ ist damit $(p^- - p^+)\,\mathrm{d}A$. Ohne das Minuszeichen stimmt der
+Betrag, und das Vorzeichen widerspricht der Drallbilanz.
+
+Tabelle~\ref{tab:gitter} zeigt beide Werte über drei Netzstufen.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Gitterstudie für die Auslegung aus Abschnitt~\ref{sec:anwendung}.
+           $M_p$ aus dem Druckintegral, $M_e$ aus der Drallbilanz.}
+  \label{tab:gitter}
+  \begin{tabular}{lcccc}
+    \toprule
+    Netz & Knoten & $M_p$ [\si{\newton\metre}] & $M_e$ [\si{\newton\metre}]
+         & Abweichung \\
+    \midrule
+    grob   & $41\times15$  & 26\,744{,}1 & 26\,878{,}5 & \SI{0.50}{\percent} \\
+    mittel & $61\times21$  & 26\,786{,}9 & 26\,878{,}5 & \SI{0.34}{\percent} \\
+    fein   & $101\times33$ & 26\,778{,}9 & 26\,878{,}5 & \SI{0.37}{\percent} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Die Abweichung bleibt unter einem halben Prozent und ist über die Netzstufen stabil.
+$M_e$ ist netzunabhängig, weil die Belastungsvorgabe exakt normiert ist -- die
+Streuung liegt vollständig im Druckintegral, also im schwächeren der beiden Wege.
+
+\subsection{Zahlenvergleich gegen eine Referenzimplementierung}
+
+Für den Radialfall existiert eine veröffentlichte, validierte Implementierung
+\cite{leguizamon2020}. Sie
+wurde \emph{ausgeführt}, um Vergleichszahlen zu erzeugen -- nicht als Vorlage gelesen;
+die eigene Umsetzung entstand unabhängig aus den publizierten Gleichungen. Der
+Vergleich hat eine offene Sachfrage entschieden: der Versperrungsfaktor auf der
+rechten Seite von~\eqref{eq:psi}, in einer Quelle vorhanden und in der anderen nicht,
+ergibt mit Versperrung exakte Übereinstimmung und ohne sie eine Abweichung von
+$1{,}58\cdot10^{-1}$. Er gehört also dorthin.
+
+Eine zweite Differenz blieb ungeklärt und wird in Abschnitt~\ref{sec:grenzen}
+behandelt.
+
+\section{Anwendung}
+\label{sec:anwendung}
+
+\subsection{Auslegungspunkt}
+
+Ausgelegt wurde ein axiales Laufrad mit den Daten in Tabelle~\ref{tab:betriebspunkt}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Auslegungspunkt und abgeleitete Größen.}
+  \label{tab:betriebspunkt}
+  \begin{tabular}{llll}
+    \toprule
+    Außendurchmesser $D_a$ & \SI{1.680}{\metre}
+      & Umfangsgeschw.\ am Kranz & \SI{17.59}{\metre\per\second} \\
+    Nabenverhältnis $\nu$ & 0{,}45
+      & Meridiangeschw.\ $c_m$ & \SI{6.79}{\metre\per\second} \\
+    Schaufelzahl $B$ & 6
+      & Winkelgeschw.\ $\omega$ & \SI{20.944}{\per\second} \\
+    Drehzahl $n$ & \SI{200}{\per\minute}
+      & spez.\ Drehzahl $n_q$ & 201{,}2 \\
+    Nettofallhöhe $H$ & \SI{5.2}{\metre}
+      & Eintrittsdrall $\rcu$ & \SI{2.2399}{\metre\squared\per\second} \\
+    Volumenstrom $Q$ & \SI{12.0}{\cubic\metre\per\second}
+      & Leistung & \SI{562.9}{\kilo\watt} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Der Eintrittsdrall folgt aus~\eqref{eq:euler} mit einem \emph{angenommenen}
+hydraulischen Wirkungsgrad $\eta_h = 0{,}92$. Diese Unterscheidung ist wesentlich und
+wird häufig übergangen: $H$ ist die Nettofallhöhe, aus der das Laufrad nur den Anteil
+$\eta_h$ als Euler-Arbeit entnehmen kann. Setzt man $\eta_h = 1$, so ist die Maschine
+auf \SI{5.2}{\metre} \emph{Euler}-Fallhöhe ausgelegt und benötigt netto rund
+\SI{5.65}{\metre}; bei tatsächlich \SI{5.2}{\metre} netto schluckt sie weniger als den
+Auslegungsvolumenstrom.
+
+Vorgegeben wurde ein Freiwirbel mit drallfreiem Austritt, also $\rcu = \text{const}$
+am Eintritt und $\rcu = 0$ hinter der Hinterkante. Die Belastungsparameter zeigt
+Tabelle~\ref{tab:belastung}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Belastungsparameter. $\mathrm{DRVT} = 0$ an allen Stationen
+           (stoßfreie Zuströmung).}
+  \label{tab:belastung}
+  \begin{tabular}{lccc}
+    \toprule
+    Station & $N_C$ & $N_D$ & $\mathrm{SLOPE}$ \\
+    \midrule
+    Nabe  & 0{,}150 & 0{,}550 & $+0{,}180$ \\
+    Mitte & 0{,}200 & 0{,}550 & $+0{,}350$ \\
+    Kranz & 0{,}350 & 0{,}600 & $+0{,}500$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Die Iteration konvergiert in 17 Durchläufen. Der kleinste Versperrungsfaktor beträgt
+$0{,}783$, der maximale Betrag der Druckdifferenz \SI{57.8}{\kilo\pascal}. Der
+Austrittsdrall wird bis auf Maschinengenauigkeit getroffen -- er ist Vorgabe, nicht
+Ergebnis, und dient insofern als Konsistenzprüfung der Normierung.
+
+\subsection{Vergleich mit einer gebauten Maschine}
+
+Für den axialen Fall stand kein publizierter Vergleichsfall mit veröffentlichten
+Zahlen zur Verfügung. An seine Stelle tritt eine \emph{gebaute} Maschine derselben
+Bauart mit $D_a = \SI{1550}{\milli\metre}$, deren Geometrie vollständig vorlag. Für
+den Vergleich wurde sie auf den Zieldurchmesser skaliert. Kantenlage, Sehnenlängen und
+Dickenverteilung des Entwurfs wurden von ihr übernommen; verglichen wird damit
+ausschließlich die \emph{Wölbung}, also genau das, was das Verfahren erzeugt.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../Referenz/_bilder/6_vergleich_schaufeln.png}
+  \caption{Entworfene Schaufel gegen die gebaute Vergleichsmaschine, beide auf
+           $D_a = \SI{1680}{\milli\metre}$. Da Kantenlage, Sehnenlängen und
+           Dickenverteilung übernommen wurden, zeigt der Vergleich allein die
+           Wölbung.}
+  \label{fig:vergleich}
+\end{figure}
+
+Tabelle~\ref{tab:umschlingung} stellt die Umschlingungswinkel an der Hinterkante
+gegenüber.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Umschlingungswinkel an der Hinterkante.}
+  \label{tab:umschlingung}
+  \begin{tabular}{lccc}
+    \toprule
+    Station & Entwurf & gebaute Maschine & Differenz \\
+    \midrule
+    Nabe  & $-67{,}2^\circ$ & $-64{,}9^\circ$ & $-2{,}3^\circ$ \\
+    Mitte & $-63{,}0^\circ$ & $-69{,}3^\circ$ & $+6{,}3^\circ$ \\
+    Kranz & $-57{,}1^\circ$ & $-56{,}7^\circ$ & $-0{,}4^\circ$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+An Nabe und Kranz trifft der Entwurf die gebaute Maschine ohne jede Kalibrierung --
+allein aus der Belastungsvorgabe und dem Auslegungspunkt. Das ist der belastbare
+Befund: die Kette aus~\eqref{eq:psi}, \eqref{eq:phi} und \eqref{eq:camber} liefert an
+zwei unabhängigen Spannweitenstationen eine real gebaute Geometrie.
+
+\subsection{Der Mittelschnitt}
+
+Die Abweichung von $\SI{6.3}{\degree}$ im Mittelschnitt ist kein Mangel des
+Verfahrens, sondern der Unterschied zweier Entwurfsphilosophien. Der Nachweis gelingt
+unabhängig, indem man die Belastung der gebauten Schaufel aus ihrer Geometrie
+zurückrechnet. Unter der Annahme schaufelkongruenter Strömung gilt
+\begin{equation}
+  \rcu = r\,\bigl(\omega r - c_m \tan\beta\bigr),
+  \qquad \beta = \arctan\!\left(r\,\frac{\partial\theta}{\partial m}\right).
+  \label{eq:rueck}
+\end{equation}
+Der Absolutwert aus~\eqref{eq:rueck} ist unzuverlässig -- bei $\SI{67}{\degree}$
+Schaufelwinkel schlägt eine Minderumlenkung von $\SI{5}{\degree}$ mit
+\SI{26}{\percent} auf die Umfangskomponente durch. Der \emph{Verlauf} über die Sehne
+ist dagegen belastbar, weil eine über die Sehne gleichmäßige Minderumlenkung das
+Niveau von $\beta$ verschiebt, nicht seinen Gradienten.
+
+Wertet man~\eqref{eq:rueck} an der Hinterkante aus, wo der Sollwert null ist, so
+ergibt sich für die gebaute Maschine an der Nabe
+$+\SI{0.04}{\metre\squared\per\second}$ und am Kranz
+$-\SI{0.18}{\metre\squared\per\second}$ -- beides nahezu null --, im Mittelschnitt
+dagegen $-\SI{1.56}{\metre\squared\per\second}$ bei einem Eintrittsdrall von
+\SI{2.62}{\metre\squared\per\second}. \emph{Die Minderumlenkungszugabe der gebauten
+Maschine sitzt konzentriert im Mittelschnitt} -- genau dort, wo der Geometrievergleich
+die $\SI{6.3}{\degree}$ zeigt. Zwei voneinander unabhängige Auswertungen zeigen
+denselben Sachverhalt.
+
+Daraus folgt eine methodische Konsequenz. Eine Anpassung der neun Belastungsparameter
+an die gebaute Schaufel wurde durchgeführt und endete bei $\SI{4.55}{\degree}$
+Restabweichung mit fünf von neun Parametern an ihren Grenzen -- einer extremen
+Vorderlastigkeit, die kein Auslegungsingenieur wählen würde. Das Ergebnis wurde
+\emph{verworfen}: die Optimierung versucht, eine empirische Zugabe nachzubilden, und
+das ist mit Belastungsparametern grundsätzlich nicht möglich. Verwendet wird der
+begründete Satz aus Tabelle~\ref{tab:belastung}; die Anpassung geht nur als
+Richtungsaussage ein.
+
+Aus der zurückgerechneten Belastung folgt zudem eine verwertbare
+Gestaltungsaussage: die gebaute Maschine ist an der Nabe deutlich vorderlastig, mit
+einem Maximum bei $\mhat \approx 0{,}12$, und am Kranz ausgeprägt hinterlastig. Das
+ist eine plausible Wahl -- an der Nabe, mit der kürzesten Sehne und der stärksten
+Umlenkung, wird die Arbeit früh entnommen; am Kranz hält man die Belastung vorn klein,
+um die Saugseite nicht zu übersteuern.
+
+\section{Grenzen und offene Punkte}
+\label{sec:grenzen}
+
+\paragraph{Reibungsfreies Modell.} Das Verfahren liefert weder den hydraulischen
+Wirkungsgrad noch die Thoma-Zahl. $\eta_h$ ist eine Eingabe; $\sigma$ wird bewusst
+\emph{nicht} aus der berechneten Schaufeldruckverteilung abgeleitet, da diese dafür zu
+ungenau ist -- die Schaufel ist im Modell unendlich dünn, es gibt keinen Staupunkt,
+und die Saugspitze an der Vorderkante, die die Kavitation tatsächlich auslöst, liegt
+vollständig außerhalb des Modells. Beide Größen sind einer Strömungsrechnung
+vorbehalten.
+
+\paragraph{Ungeklärte Skalierung des periodischen Anteils.} Zwischen den publizierten
+Gleichungen und einer veröffentlichten Implementierung besteht ein Unterschied um
+genau den Faktor $B$ in den rechten
+Seiten~\eqref{eq:rhscos}/\eqref{eq:rhssin}. Eine eigene Fourier-Herleitung stützt die
+publizierte Form. Die Auswirkung auf den vorliegenden Entwurf wurde vermessen: die
+beiden Skalierungen unterscheiden sich um $\SI{0.96}{\degree}$ Effektivwert und
+maximal $\SI{2.09}{\degree}$ im Umschlingungswinkel. Das liegt unter der
+Minderumlenkungszugabe einer gebauten Schaufel. Für diese Maschine ist die Frage damit
+zweitrangig; bei kleinerer Schaufelzahl oder höherer Belastung wäre sie es nicht.
+
+\paragraph{Meridiankontur und Dicke.} Beide werden vorgegeben, nicht erzeugt. Das
+Verfahren liefert die Wölbung; Kantenlage, Sehnenlängen und Profildicke stammen im
+vorliegenden Fall aus der Vergleichsmaschine.
+
+\paragraph{Ausstehende Validierung.} Der eigentliche Abnahmetest -- die entworfene
+Geometrie in ein unabhängiges Analyseverfahren zu geben und zu prüfen, ob die
+vorgegebene $\rcu$-Verteilung herauskommt -- steht aus. Auszuwerten wäre dabei
+$\rcu(r)$ unmittelbar hinter der Hinterkante, nicht Wirkungsgrad und Fallhöhe: die
+beiden Integralgrößen stimmen bei fast jedem vernünftigen Laufrad ungefähr und können
+das Verfahren nicht widerlegen. Die radiale Verteilung des Austrittsdralls dagegen ist
+punktweise vorgegeben, und jede Abweichung ist unmittelbar zuzuordnen -- ein
+gleichmäßiger Restdrall spräche für eine systematisch unterschätzte Minderumlenkung,
+ein auf den Mittelschnitt beschränkter dafür, dass die empirische Zugabe der gebauten
+Maschine dort berechtigt war.
+
+\section{Zusammenfassung}
+
+Ein dreidimensionales inverses Entwurfsverfahren wurde unabhängig aus den
+publizierten Gleichungen umgesetzt, über Ordnungsmessungen, eine Drehmomentbilanz auf
+zwei unabhängigen Wegen und einen Zahlenvergleich gegen eine Referenzimplementierung
+geprüft und auf ein axiales Wasserturbinenlaufrad angewendet.
+
+Das wesentliche Ergebnis ist nicht die Übereinstimmung mit einer gebauten Maschine an
+Nabe und Kranz, sondern die \emph{Erklärbarkeit der Abweichung} im Mittelschnitt. Dass
+zwei methodisch unabhängige Auswertungen dieselbe Minderumlenkungszugabe an derselben
+Stelle nachweisen, ist ein stärkeres Argument für die Richtigkeit der Implementierung,
+als eine bloße Übereinstimmung es wäre. Die Versuchung, die Abweichung durch
+Parameteranpassung zum Verschwinden zu bringen, wurde zurückgewiesen -- der Weg dorthin
+führt in einen Parametersatz an den Bereichsgrenzen, der physikalisch nicht zu
+rechtfertigen ist.
+
+Offen bleibt die Validierung durch eine unabhängige Strömungsrechnung. Erst sie
+entscheidet, ob der Verzicht auf die empirische Zugabe trägt -- und liefert die beiden
+Größen, die das reibungsfreie Modell grundsätzlich nicht hergibt.
+
+\begin{thebibliography}{9}
+\bibitem{hawthorne1984}
+  W.~R. Hawthorne, C. Wang, C.~S. Tan, J.~E. McCune:
+  \emph{Theory of Blade Design for Large Deflections: Part I -- Two-Dimensional
+  Cascade.}
+  J.~Eng.\ Gas Turbines Power \textbf{106} (1984), 346--353.
+\bibitem{tan1984}
+  C.~S. Tan, W.~R. Hawthorne, J.~E. McCune, C. Wang:
+  \emph{\dots{} Part II -- Annular Cascades.}
+  ebd., 354--365.
+\bibitem{borges1990}
+  J.~E. Borges:
+  \emph{A Three-Dimensional Inverse Method for Turbomachinery: Part I -- Theory.}
+  J.~Turbomach.\ \textbf{112} (1990), 346--354.
+\bibitem{zangeneh1991}
+  M. Zangeneh:
+  \emph{A compressible three-dimensional design method for radial and mixed flow
+  turbomachinery blades.}
+  Int.\ J.~Numer.\ Methods Fluids \textbf{13} (1991), 599--624.
+\bibitem{zangeneh1999}
+  M. Zangeneh, A. Goto, H. Harada:
+  \emph{On the role of three-dimensional inverse design methods in turbomachinery
+  shape optimization.}
+  Proc.\ IMechE Part~C \textbf{213} (1999), 27--42.
+\bibitem{zangeneh1998}
+  M. Zangeneh, A. Goto, H. Harada:
+  \emph{On the Design Criteria for Suppression of Secondary Flows in Centrifugal and
+  Mixed Flow Impellers.}
+  J.~Turbomach.\ \textbf{120} (1998), 723--735.
+\bibitem{leguizamon2020}
+  S. Leguizamón, F. Avellan:
+  \emph{Open-Source Implementation and Validation of a 3D Inverse Design Method for
+  Francis Turbine Runners.}
+  Energies \textbf{13} (2020), 2020.
+\end{thebibliography}
+
+\end{document}

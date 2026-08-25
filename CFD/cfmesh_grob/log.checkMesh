@@ -1,0 +1,147 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2406                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _1653fa08-20260127 OPENFOAM=2406 patch=260127 version=2406
+Arch   : "LSB;label=32;scalar=64"
+Exec   : checkMesh -allGeometry -allTopology
+Date   : Aug 15 2026
+Time   : 22:54:17
+Host   : DESKTOP-O6E3ITD
+PID    : 69670
+I/O    : uncollated
+Case   : /mnt/c/Users/Mr.X/Documents/GitHub/Scholz_Czibere/CFD/cfmesh_grob
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+--> FOAM Warning : 
+    From static Foam::instantList Foam::timeSelector::select0(Foam::Time&, const Foam::argList&)
+    in file db/Time/timeSelector.C at line 284
+    No time specified or available, selecting 'constant'
+Create mesh for time = constant
+
+Check mesh...
+    Enabling all (cell, face, edge, point) topology checks.
+    Enabling all geometry checks.
+
+Time = constant
+
+Mesh stats 
+    points:           356113
+    faces:            990890
+    internal faces:   932165
+    cells:            317431
+    faces per cell:   6.0581827
+    boundary patches: 7
+    point zones:      0
+    face zones:       0
+    cell zones:       0
+
+Overall number of cells of each type:
+    hexahedra:     294819
+    prisms:        7115
+    wedges:        0
+    pyramids:      2492
+    tet wedges:    0
+    tetrahedra:    1420
+    polyhedra:     11585
+    Breakdown of polyhedra by number of faces:
+        faces   number of cells
+            6   2528
+            7   2817
+            8   825
+            9   2854
+           12   1761
+           13   1
+           14   1
+           15   764
+           16   1
+           18   26
+           21   6
+           24   1
+
+Checking topology...
+    Boundary definition OK.
+    Cell to face addressing OK.
+    Point usage OK.
+    Upper triangular ordering OK.
+    Face vertices OK.
+    Topological cell zip-up check OK.
+    Face-face connectivity OK.
+    Number of regions: 1 (OK).
+
+Checking patch topology for multiply connected surfaces...
+                   Patch    Faces   Points  Surface topology  Bounding box
+                   blade    21842    22028  ok (non-closed singly connected) (0.16142958 -0.70976409 2.707107) (0.83999888 0.016511901 3.3045105)
+                     hub     8566     8869  ok (non-closed singly connected) (-0.173722 -0.37799732 2.1968) (0.37799951 0.216279 4.4639)
+                   inlet     1238     1313  ok (non-closed singly connected) (0.310012 -0.21343985 2.1922065) (0.83996038 0.596994 2.1968)
+                  outlet     1241     1315  ok (non-closed singly connected) (-0.324723 -0.83999334 4.4639) (0.508546 -0.318305 4.4681287)
+                    per1     5627     5940  ok (non-closed singly connected) (0.203877 -0.668567 2.1968) (0.83998672 0.596994 4.4639)
+                    per2     5176     5492  ok (non-closed singly connected) (-0.32523551 -0.83997875 2.1968) (0.812477 -0.160339 4.4639)
+                  shroud    15035    15470  ok (non-closed singly connected) (-0.324723 -0.83999681 2.1968) (0.83999888 0.596994 4.4639)
+                    ".*"    58725    58460      ok (closed singly connected) (-0.32523551 -0.83999681 2.1922065) (0.83999888 0.596994 4.4681287)
+
+
+Checking faceZone topology for multiply connected surfaces...
+    No faceZones found.
+
+Checking basic cellZone addressing...
+    No cellZones found.
+
+Checking basic pointZone addressing...
+    No pointZones found.
+
+Checking geometry...
+    Overall domain bounding box (-0.32523551 -0.83999681 2.1922065) (0.83999888 0.596994 4.4681287)
+    Mesh has 3 geometric (non-empty/wedge) directions (1 1 1)
+    Mesh has 3 solution (non-empty) directions (1 1 1)
+    Boundary openness (6.4728011e-16 2.0203678e-15 4.1117849e-17) OK.
+    Max cell openness = 1.0538216e-15 OK.
+    Max aspect ratio = 185.0544 OK.
+    Minimum face area = 2.1087215e-08. Maximum face area = 0.0014261723.  Face area magnitudes OK.
+    Min volume = 3.9401798e-12. Max volume = 3.963975e-05.  Total volume = 0.65375059.  Cell volumes OK.
+    Mesh non-orthogonality Max: 85.44496 average: 18.400259
+   *Number of severely non-orthogonal (> 70 degrees) faces: 9135.
+    Non-orthogonality check OK.
+  <<Writing 9135 non-orthogonal faces to set nonOrthoFaces
+    Face pyramids OK.
+ ***Max skewness = 26.819875, 4341 highly skew faces detected which may impair the quality of the results
+  <<Writing 4341 skew faces to set skewFaces
+    Coupled point location match (average 0) OK.
+ ***Error in face tets: 221 faces with low quality or negative volume decomposition tets.
+  <<Writing 221 faces with low quality or negative volume decomposition tets to set lowQualityTetFaces
+    Min/max edge length = 0.00013225785 0.047218334 OK.
+   *There are 64 faces with concave angles between consecutive edges. Max concave angle = 46.075048 degrees.
+  <<Writing 64 faces with concave angles to set concaveFaces
+    Face flatness (1 = flat, 0 = butterfly) : min = 0.802597  average = 0.99915536
+    All face flatness OK.
+    Cell determinant (wellposedness) : minimum: 1.0525739e-07 average: 0.77996767
+ ***Cells with small determinant (< 0.001) found, number of cells: 3661
+  <<Writing 3661 under-determined cells to set underdeterminedCells
+ ***Concave cells (using face planes) found, number of cells: 59
+  <<Writing 59 concave cells to set concaveCells
+    Face interpolation weight : minimum: 0.014903746 average: 0.43674745
+ ***Faces with small interpolation weight (< 0.05) found, number of faces: 68
+  <<Writing 68 faces with low interpolation weights to set lowWeightFaces
+    Face volume ratio : minimum: 0.0019370332 average: 0.75426933
+ ***Faces with small volume ratio (< 0.01) found, number of faces: 91
+  <<Writing 91 faces with low volume ratio cells to set lowVolRatioFaces
+Calculating AMI weights between owner patch: per1 and neighbour patch: per2
+AMI: Creating AMI for source:per1 and target:per2
+AMI: Patch source faces: 5627
+AMI: Patch target faces: 5176
+AMI: Patch source sum(weights) min:0.86743246 max:1.2475195 average:0.99958795
+AMI: Patch target sum(weights) min:0.86457698 max:1.085736 average:0.99915765
+
+Failed 6 mesh checks.
+
+End
+

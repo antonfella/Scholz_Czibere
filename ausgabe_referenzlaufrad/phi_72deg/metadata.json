@@ -1,0 +1,25 @@
+{
+  "etikett": "B -- Vorgabe 72 Grad",
+  "phi_r_vorgabe": 72.0,
+  "hk_anteil": 0.46,
+  "konvergiert": true,
+  "df_l2_deg": 0.058951549868415505,
+  "umschlingung": {
+    "min": 53.47879885319383,
+    "mittel": 65.63508531075269,
+    "max": 79.98964942601762
+  },
+  "kennzahlen": {
+    "Durchlaeufe": 22.0,
+    "konvergiert": 1.0,
+    "Versperrung min": 0.7147227376622276,
+    "Moment (Druck) [Nm]": 27795.267484447326,
+    "Moment (Drall) [Nm]": 27567.73444228599,
+    "Abweichung [%]": 0.8253599607094465,
+    "Leistung [kW]": 433.0329599999999,
+    "max |dp| [kPa]": 64.98002093820423,
+    "Austrittsdrall max": 2.6645352591003757e-15,
+    "n_q": 183.71173070873834
+  },
+  "ok": true
+}

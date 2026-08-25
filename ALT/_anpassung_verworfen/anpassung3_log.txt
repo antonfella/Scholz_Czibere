@@ -1,0 +1,59 @@
+Anpassung mit DREI Spannweitenstationen, neun Parameter
+  Startwert -> Abweichung 5.310 deg
+
+   Schritt  10   Abweichung 5.221 deg
+   Schritt  20   Abweichung 5.136 deg
+   Schritt  30   Abweichung 5.066 deg
+   Schritt  40   Abweichung 5.042 deg
+   Schritt  50   Abweichung 5.014 deg
+   Schritt  60   Abweichung 4.991 deg
+   Schritt  70   Abweichung 4.942 deg
+   Schritt  80   Abweichung 4.874 deg
+   Schritt  90   Abweichung 4.803 deg
+   Schritt 100   Abweichung 4.739 deg
+   Schritt 110   Abweichung 4.711 deg
+   Schritt 120   Abweichung 4.693 deg
+   Schritt 130   Abweichung 4.693 deg
+   Schritt 140   Abweichung 4.683 deg
+   Schritt 150   Abweichung 4.664 deg
+   Schritt 160   Abweichung 4.636 deg
+   Schritt 170   Abweichung 4.621 deg
+   Schritt 180   Abweichung 4.619 deg
+   Schritt 190   Abweichung 4.614 deg
+   Schritt 200   Abweichung 4.611 deg
+   Schritt 210   Abweichung 4.609 deg
+   Schritt 220   Abweichung 4.607 deg
+   Schritt 230   Abweichung 4.607 deg
+   Schritt 240   Abweichung 4.606 deg
+   Schritt 250   Abweichung 4.606 deg
+   Schritt 260   Abweichung 4.605 deg
+   Schritt 270   Abweichung 4.604 deg
+   Schritt 280   Abweichung 4.604 deg
+   Schritt 290   Abweichung 4.603 deg
+   Schritt 300   Abweichung 4.602 deg
+   Schritt 310   Abweichung 4.601 deg
+   Schritt 320   Abweichung 4.599 deg
+   Schritt 330   Abweichung 4.597 deg
+   Schritt 340   Abweichung 4.593 deg
+   Schritt 350   Abweichung 4.589 deg
+   Schritt 360   Abweichung 4.581 deg
+   Schritt 370   Abweichung 4.573 deg
+   Schritt 380   Abweichung 4.559 deg
+   Schritt 390   Abweichung 4.553 deg
+
+  Ergebnis nach 1606 s, 625 Auswertungen: Abweichung 4.553 deg
+
+  BELASTUNGSVERTEILUNG DER BESTEHENDEN MASCHINE
+             N_C     N_D    SLOPE
+    Nabe    0.050  0.450  +0.271
+    Mitte   0.050  0.450  +0.367
+    Kranz   0.051  0.756  +1.095
+    an der Grenze: [0, 1, 3, 4, 6]
+
+  Umschlingungswinkel an der Hinterkante:
+    Spann   Entwurf   bestehend   Abweichung
+    0.00    -66.15    -64.94      -1.21 deg
+    0.25    -68.20    -70.02      +1.82 deg
+    0.50    -64.71    -69.64      +4.92 deg
+    0.75    -58.93    -64.81      +5.88 deg
+    1.00    -56.33    -56.70      +0.37 deg

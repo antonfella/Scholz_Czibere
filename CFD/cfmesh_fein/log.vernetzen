@@ -1,0 +1,89 @@
+OpenFOAM: /usr/lib/openfoam/openfoam2406/etc/bashrc   (v2406)
+== surfaceFeatureEdges ==
+Writing : "MHN1680.fms"
+End
+
+== cartesianMesh (12 Kerne) ==
+Starting refining boundary layers
+Detecting layers
+Analysing mesh for bnd layer existence
+Finished with bnd layer detection
+Finished refining boundary - layer faces 
+Number of newly generated cells 433698
+Resizing cells!
+Finished generating new cells 
+Finished refining boundary layers
+Finished untangling the mesh
+Finished renumbering the mesh
+Finished renaming boundary patches
+== improveMeshQuality ==
+Iteration 3. Number of worst quality faces is 96
+Iteration 4. Number of worst quality faces is 86
+Iteration 5. Number of worst quality faces is 87
+Iteration 6. Number of worst quality faces is 89
+Iteration 7. Number of worst quality faces is 89
+Iteration 8. Number of worst quality faces is 88
+Iteration 9. Number of worst quality faces is 84
+Finished untangling the mesh
+== transformPoints: mm -> m ==
+== per1/per2 -> cyclicAMI ==
+type            cyclicAMI;
+neighbourPatch  per2;
+transform       rotational;
+rotationAxis    ( 0 0 1 );
+rotationCentre  ( 0 0 0 );
+inGroups        1 ( cyclicAMI );
+type            cyclicAMI;
+neighbourPatch  per1;
+transform       rotational;
+rotationAxis    ( 0 0 1 );
+rotationCentre  ( 0 0 0 );
+inGroups        1 ( cyclicAMI );
+== checkMesh ==
+
+---------------- Ergebnis ----------------
+Mesh stats 
+    points:           1071088
+    faces:            2987253
+    internal faces:   2832571
+    cells:            958168
+    faces per cell:   6.0739077
+    boundary patches: 7
+    point zones:      0
+    face zones:       0
+    cell zones:       0
+
+--- Patches ---
+--- Geometrie ---
+    Overall domain bounding box (-0.324723 -0.83999754 2.1968) (0.83999944 0.596994 4.4639)
+    Max aspect ratio = 108.88449 OK.
+    Mesh non-orthogonality Max: 85.412945 average: 14.057207
+ ***Max skewness = 20.0738, 5855 highly skew faces detected which may impair the quality of the results
+ ***Error in face tets: 346 faces with low quality or negative volume decomposition tets.
+ ***Cells with small determinant (< 0.001) found, number of cells: 3310
+ ***Concave cells (using face planes) found, number of cells: 48
+ ***Faces with small interpolation weight (< 0.05) found, number of faces: 17
+ ***Faces with small volume ratio (< 0.01) found, number of faces: 8
+Failed 6 mesh checks.
+
+--- Grenzschichtlagen (aus dem cfMesh-Log) ---
+Finished untangling the mesh
+Starting refining boundary layers
+Found 134522 boundary faces 
+Found 8 corners at the surface of the volume mesh
+Found 3312 edge points at the surface of the volume mesh
+Detecting layers
+Analysing mesh for bnd layer existence
+Generating hair edges
+Finished with bnd layer detection
+Resizing points!
+--
+Finished refining boundary layers
+Found 154682 boundary faces 
+Found 8 corners at the surface of the volume mesh
+Found 3384 edge points at the surface of the volume mesh
+Iteration 0. Number of bad faces is 307
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceDotProduct(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 1925
+    Error in non - orthogonality detected

@@ -1,0 +1,74 @@
+/*---------------------------------------------------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  13
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+Build  : 13-58ed5c2046ef
+Exec   : surfaceFeatures
+Date   : Aug 15 2026
+Time   : 11:23:18
+Host   : "DESKTOP-O6E3ITD"
+PID    : 18106
+I/O    : uncollated
+Case   : /mnt/c/Users/Mr.X/Documents/GitHub/Scholz_Czibere/CFD/snappy
+nProcs : 1
+sigFpe : Enabling floating point exception trapping (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Reading "surfaceFeaturesDict"
+
+Surface            : "blade.stl"
+
+
+Feature line extraction is only valid on closed manifold surfaces.
+Statistics:
+Triangles    : 93600
+Vertices     : 47200
+Bounding Box : (159.46742 -713.74194 2703.645) (845 16.876963 3305.9131)
+
+
+Constructing feature set from included angle 2.6179939
+Selecting edges purely based on geometric tests: no
+Removing all non-manifold edges (edges with > 2 connected faces) unless they cross multiple regions
+
+Initial feature set:
+    feature points : 6
+    feature edges  : 1182
+    of which
+        region edges   : 800
+        external edges : 380
+        internal edges : 2
+
+
+Final feature set:
+points      : 1195
+edges       : 1182
+boundingBox : (159.46742 -713.74194 2703.645) (845 16.876963 3305.9131)
+point classification :
+    convex feature points          :        0
+    concave feature points         :        0
+    mixed feature points           :        6
+    other (non-feature) points     :     1189
+edge classification :
+    external (convex angle) edges  :      380
+    internal (concave angle) edges :        2
+    flat region edges              :        0
+    open edges                     :      800
+    multiply connected edges       :        0
+
+Writing extendedFeatureEdgeMesh to "constant/extendedFeatureEdgeMesh/blade.extendedFeatureEdgeMesh"
+
+Writing extendedEdgeMesh components to "/mnt/c/Users/Mr.X/Documents/GitHub/Scholz_Czibere/CFD/snappy/constant/extendedFeatureEdgeMesh/blade"
+
+Writing featureEdgeMesh to "constant/geometry/blade.eMesh"
+
+ExecutionTime = 0.105448 s  ClockTime = 0 s
+
+End
+

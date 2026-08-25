@@ -1,0 +1,31 @@
+FoamFile { version 2.0; format ascii; class dictionary; object createPatchDict; }
+pointSync false;
+patches
+(
+    {
+        name per1;
+        patchInfo
+        {
+            type            cyclicAMI;
+            neighbourPatch  per2;
+            transform       rotational;
+            rotationAxis    (0 0 1);
+            rotationCentre  (0 0 0);
+        }
+        constructFrom patches;
+        patches (per1);
+    }
+    {
+        name per2;
+        patchInfo
+        {
+            type            cyclicAMI;
+            neighbourPatch  per1;
+            transform       rotational;
+            rotationAxis    (0 0 1);
+            rotationCentre  (0 0 0);
+        }
+        constructFrom patches;
+        patches (per2);
+    }
+);

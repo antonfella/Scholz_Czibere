@@ -1,0 +1,25 @@
+{
+  "etikett": "A -- Vorlagenwert",
+  "phi_r_vorgabe": 66.5,
+  "hk_anteil": null,
+  "konvergiert": true,
+  "df_l2_deg": 0.02442050227039882,
+  "umschlingung": {
+    "min": 59.9233845880329,
+    "mittel": 61.419874603894094,
+    "max": 63.25990862402546
+  },
+  "kennzahlen": {
+    "Durchlaeufe": 18.0,
+    "konvergiert": 1.0,
+    "Versperrung min": 0.36112428633844107,
+    "Moment (Druck) [Nm]": 27710.56162320551,
+    "Moment (Drall) [Nm]": 27567.73444228599,
+    "Abweichung [%]": 0.5180954612666299,
+    "Leistung [kW]": 433.0329599999999,
+    "max |dp| [kPa]": 73.8787515346989,
+    "Austrittsdrall max": 2.6645352591003757e-15,
+    "n_q": 183.71173070873834
+  },
+  "ok": true
+}

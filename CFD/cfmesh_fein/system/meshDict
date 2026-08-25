@@ -1,0 +1,107 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| cfMesh (cartesianMesh) — MHN-1680, ein Schaufelkanal, 60-Grad-Sektor         |
+|                                                                             |
+| Geometrie: Referenz/_mhn/_stl/MHN1680.stl -> MHN1680.fms, Laengen in mm.     |
+| Solverkonvention: Stroemung +z, omega +20,944 1/s um +z.                     |
+|                                                                             |
+| Zellbudget 500 000 ... 750 000. Der teuerste Posten sind die Lagen:          |
+| Wandflaechen x nLayers. Deshalb ist die Wandzellgroesse der eigentliche      |
+| Hebel, nicht maxCellSize:                                                    |
+|                                                                             |
+|   Schaufel  0,785 m2 bei 5 mm ->  31 400 Flaechen x 6 Lagen ~ 190 000       |
+|   Nabe+Kranz 2,9 m2 bei 12 mm ->  20 100 Flaechen x 6 Lagen ~ 121 000       |
+|   Grundnetz 0,65 m3 bei 12 mm                            ~ 300 000          |
+|                                                    zusammen ~ 610 000        |
+|                                                                             |
+| WANDFUNKTIONEN, nicht y+ = 1: erste Lage 0,25 mm -> y+ 37...63.              |
+| Der Lagenstapel misst damit 0,25*(1,2^6-1)/0,2 = 2,48 mm, also 0,5 der       |
+| Wandzelle auf der Schaufel -- extrudierbar. (Ein Stapel, der dicker ist als  |
+| die Zelle, in die er hinein soll, wird abgebrochen; genau daran ist          |
+| snappyHexMesh hier gescheitert.)                                             |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      meshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+surfaceFile     "MHN1680.fms";
+
+// Ohne Lagen ergaben 13/10 bereits 1 033 021 Zellen -- cfMesh graduiert von
+// boundaryCellSize aus weit ins Innere. 16/16 trifft das Budget.
+maxCellSize      18;
+boundaryCellSize 18;
+
+// KEIN minCellSize. Der Eintrag schaltet die automatische Verfeinerung nach
+// Kruemmung und Featurekanten ein und laeuft bis auf diesen Wert herunter --
+// mit 2,0 mm ergab das 233 922 Flaechen auf der Schaufel statt der 31 400,
+// die 5 mm entsprechen, und ein Netz von mehreren Millionen Zellen. Ohne den
+// Eintrag gelten nur maxCellSize, boundaryCellSize und localRefinement.
+
+localRefinement
+{
+    blade   { cellSize 4.5; }
+    hub     { cellSize 9; }
+    shroud  { cellSize 9; }
+}
+
+boundaryLayers
+{
+    nLayers                 4;
+    thicknessRatio          1.2;
+    maxFirstLayerThickness  0.15;
+
+    patchBoundaryLayers
+    {
+        // allowDiscontinuity 1: die Lagenzahl darf sich von Patch zu Patch
+        // unterscheiden. Mit 0 muessen Schaufel, Nabe und Kranz an ihren
+        // Schnittkanten dieselbe Zahl tragen -- an der Schaufelwurzel und
+        // an den 90-Grad-Ecken der Hinterkante ist das nicht erfuellbar und
+        // cfMesh erzeugte dort 582 Zellen mit negativem Volumen.
+        blade   { nLayers 4; thicknessRatio 1.2; maxFirstLayerThickness 0.15;
+                  allowDiscontinuity 1; }
+        hub     { nLayers 4; thicknessRatio 1.2; maxFirstLayerThickness 0.15;
+                  allowDiscontinuity 1; }
+        shroud  { nLayers 4; thicknessRatio 1.2; maxFirstLayerThickness 0.15;
+                  allowDiscontinuity 1; }
+    }
+
+    optimiseLayer   1;
+    optimisationParameters
+    {
+        nSmoothNormals     10;
+        maxNumIterations   20;
+        featureSizeFactor   0.2;
+        reCalculateNormals  1;
+        relThicknessTol     0.15;
+    }
+}
+
+renameBoundary
+{
+    defaultName     walls;
+    defaultType     wall;
+
+    newPatchNames
+    {
+        blade   { newName blade;  type wall; }
+        hub     { newName hub;    type wall; }
+        shroud  { newName shroud; type wall; }
+        inlet   { newName inlet;  type patch; }
+        outlet  { newName outlet; type patch; }
+
+        // Konforme Periodizitaet ist mit einem unstrukturierten Vernetzer
+        // nicht zu haben. Die beiden Flaechen sind geometrisch exakt um
+        // -60 Grad gegeneinander gedreht (geprueft: 2,8e-13 mm), die
+        // AMI-Zuordnung ist also wohldefiniert. Der Typ wird nach dem
+        // Vernetzen in constant/polyMesh/boundary gesetzt; die AMI-Gewichte
+        // sind beim ersten Loeserlauf zu protokollieren.
+        per1    { newName per1;   type patch; }
+        per2    { newName per2;   type patch; }
+    }
+}
+
+// ************************************************************************* //

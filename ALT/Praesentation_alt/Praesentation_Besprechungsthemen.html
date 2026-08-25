@@ -1,0 +1,335 @@
+<title>Besprechungsthemen — Inverses 3D-Designprogramm Wasserturbinen</title>
+
+<style>
+  :root {
+    --ground: #F0F2F3;
+    --surface: #FFFFFF;
+    --ink: #1A252A;
+    --ink-soft: #4A5A61;
+    --slate: #74868C;
+    --teal: #10666F;
+    --line: #D2DADC;
+
+    --f-display: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --f-body: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+    --f-mono: Consolas, "Cascadia Mono", ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101A1E; --surface: #18242A; --ink: #E7EDEE; --ink-soft: #B7C5C9;
+      --slate: #8FA1A7; --teal: #5CB8C2; --line: #2A3B43;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #101A1E; --surface: #18242A; --ink: #E7EDEE; --ink-soft: #B7C5C9;
+    --slate: #8FA1A7; --teal: #5CB8C2; --line: #2A3B43;
+  }
+  :root[data-theme="light"] {
+    --ground: #F0F2F3; --surface: #FFFFFF; --ink: #1A252A; --ink-soft: #4A5A61;
+    --slate: #74868C; --teal: #10666F; --line: #D2DADC;
+  }
+
+  * { box-sizing: border-box; }
+
+  .deck {
+    background: var(--ground); color: var(--ink);
+    font-family: var(--f-body); font-size: 16px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .slide {
+    max-width: 46rem; margin: 0 auto;
+    padding: 4rem 1.5rem 3.5rem;
+    border-bottom: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 1.5rem;
+  }
+  .slide:last-child { border-bottom: none; }
+
+  .eyebrow {
+    font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--slate);
+  }
+  h1 {
+    font-family: var(--f-display); font-weight: 400; text-wrap: balance; margin: 0;
+    font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.12;
+  }
+  h2 {
+    font-family: var(--f-display); font-weight: 400; text-wrap: balance; margin: 0;
+    font-size: clamp(1.45rem, 2.6vw, 1.9rem); line-height: 1.2;
+  }
+  h3 { font-family: var(--f-body); font-weight: 600; font-size: 1rem; margin: 0; }
+  p { margin: 0; color: var(--ink-soft); max-width: 62ch; }
+  .lead { color: var(--ink); font-size: 1.08rem; }
+
+  /* Titelangaben */
+  .meta {
+    display: flex; flex-wrap: wrap; gap: 2rem;
+    font-family: var(--f-mono); font-size: 0.74rem; color: var(--slate);
+  }
+  .meta b { display: block; font-family: var(--f-body); font-size: 1.05rem; color: var(--ink); font-weight: 600; }
+
+  /* Punkteliste */
+  .points { display: flex; flex-direction: column; gap: 1rem; }
+  .point { display: flex; flex-direction: column; gap: 0.25rem; }
+  .point p { font-size: 0.95rem; }
+
+  /* Themenliste */
+  .block { display: flex; flex-direction: column; gap: 0.6rem; }
+  .block-h {
+    font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--teal);
+    padding-bottom: 0.4rem; border-bottom: 1px solid var(--line);
+  }
+  .topic {
+    display: grid; grid-template-columns: 2.2rem 1fr 5.2rem; gap: 0.9rem;
+    align-items: baseline; padding: 0.55rem 0;
+  }
+  .topic + .topic { border-top: 1px solid var(--line); }
+  .topic .code {
+    font-family: var(--f-mono); font-size: 0.78rem; color: var(--slate);
+    font-variant-numeric: tabular-nums;
+  }
+  .topic .txt { font-size: 0.97rem; color: var(--ink); }
+  .topic .txt small { display: block; color: var(--ink-soft); font-size: 0.87rem; margin-top: 0.15rem; }
+  .tag {
+    font-family: var(--f-mono); font-size: 0.66rem; letter-spacing: 0.08em;
+    text-transform: uppercase; text-align: right; white-space: nowrap;
+  }
+  .tag.b { color: var(--teal); }
+  .tag.k { color: var(--ink-soft); }
+  .tag.i { color: var(--slate); }
+
+  /* Phasen */
+  .phases { display: flex; flex-direction: column; }
+  .phase {
+    display: grid; grid-template-columns: 2rem 1fr; gap: 0.9rem;
+    padding: 0.45rem 0; font-size: 0.95rem;
+  }
+  .phase + .phase { border-top: 1px solid var(--line); }
+  .phase b {
+    font-family: var(--f-mono); font-weight: 400; color: var(--teal);
+    font-variant-numeric: tabular-nums; font-size: 0.85rem;
+  }
+
+  ol.steps { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  ol.steps li { color: var(--ink); font-size: 0.98rem; }
+
+  .note {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 3px;
+    padding: 1rem 1.15rem; font-size: 0.95rem; color: var(--ink);
+  }
+
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+  @media print {
+    .slide { page-break-after: always; padding: 1.2rem 0; border-bottom: none; }
+  }
+</style>
+
+<div class="deck">
+
+  <section class="slide">
+    <div class="eyebrow">Besprechungsvorlage · 13. August 2026</div>
+    <h1>Inverses 3D-Designprogramm für axiale und diagonale Wasserturbinen</h1>
+    <p class="lead">Alle Themen, die vor Projektbeginn zu klären sind.</p>
+    <div class="meta">
+      <div>Themen<b>16</b></div>
+      <div>Beschluss<b>10</b></div>
+      <div>Klärung<b>4</b></div>
+      <div>Information<b>2</b></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Ausgangslage</div>
+    <h2>Wo wir stehen</h2>
+    <div class="points">
+      <div class="point">
+        <h3>Literaturlage ist geklärt</h3>
+        <p>„Scholz-Czibere" ist keine Publikation, sondern ein an der TU Graz programmiertes
+          Verfahren. Czibere 1964 liegt im Original vor. Die Scholz-Quelle ist
+          VDI-Forschungsheft 442 von 1954, nicht das Buch von 1965.</p>
+      </div>
+      <div class="point">
+        <h3>Die Methode ist gewählt</h3>
+        <p>Kern wird ein 3D-Inversverfahren vom Zangeneh-Typ: vorgegeben wird die
+          Belastungsverteilung, gesucht ist die Schaufelform. Czibere und Scholz dienen künftig
+          der Verifikation.</p>
+      </div>
+      <div class="point">
+        <h3>Der Fahrplan liegt vor</h3>
+        <p>Zehn Phasen, jede mit Abnahmekriterium. Diese Runde soll ihn verbindlich machen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Themen A und B</div>
+    <h2>Grundsatz, Umfang, Literatur</h2>
+
+    <div class="block">
+      <div class="block-h">A · Grundsatz und Umfang</div>
+      <div class="topic">
+        <span class="code">A1</span>
+        <span class="txt">Methodenwahl bestätigen
+          <small>Zangeneh-Kern statt klassischem Verfahren. Klassischen Pfad nicht parallel aufbauen.</small></span>
+        <span class="tag b">Beschluss</span>
+      </div>
+      <div class="topic">
+        <span class="code">A2</span>
+        <span class="txt">Reihenfolge axial oder diagonal
+          <small>Das Verfahren stammt aus der Diagonalmaschine. Empfehlung: dort zuerst validieren, axial danach.</small></span>
+        <span class="tag b">Beschluss</span>
+      </div>
+      <div class="topic">
+        <span class="code">A3</span>
+        <span class="txt">Umfang der Auslegung
+          <small>Nur Laufrad, oder Leitapparat und Saugrohr mit?</small></span>
+        <span class="tag b">Beschluss</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-h">B · Literatur</div>
+      <div class="topic">
+        <span class="code">B1</span>
+        <span class="txt">Kernliteratur beschaffen
+          <small>Vier Arbeiten fehlen: Zangeneh 1991, Zangeneh &amp; Hawthorne 1990, Hawthorne und Tan 1984 Teile I und II.</small></span>
+        <span class="tag i">Information</span>
+      </div>
+      <div class="topic">
+        <span class="code">B2</span>
+        <span class="txt">Verifikationsdaten aus der Altliteratur
+          <small>VDI-Hefte 442 und 447 sowie Krüger 1958 enthalten Zahlenmaterial zum Gegenprüfen. Über TIB Hannover beziehbar.</small></span>
+        <span class="tag i">Information</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Themen C und D</div>
+    <h2>Physik und Software</h2>
+
+    <div class="block">
+      <div class="block-h">C · Physik und Modell</div>
+      <div class="topic">
+        <span class="code">C1</span>
+        <span class="txt">Belastungsvorgabe und Euler-Konsistenz
+          <small>Passt die Vorgabe nicht zur Fallhöhe, entsteht eine plausible, aber falsche Geometrie. Als Prüfung in den Code.</small></span>
+        <span class="tag k">Klärung</span>
+      </div>
+      <div class="topic">
+        <span class="code">C2</span>
+        <span class="txt">Verlustmodell
+          <small>Empirisch für die Auslegungsschleife, CFD-kalibriert für Absolutaussagen.</small></span>
+        <span class="tag b">Beschluss</span>
+      </div>
+      <div class="topic">
+        <span class="code">C3</span>
+        <span class="txt">Kavitationskriterium
+          <small>In der Gitterliteratur nicht enthalten. σ-Definition und Schwelle festlegen.</small></span>
+        <span class="tag b">Beschluss</span>
+      </div>
+      <div class="topic">
+        <span class="code">C4</span>
+        <span class="txt">Profildicke und Modellgrenzen
+          <small>Dicke wird vorgegeben, nicht hergeleitet. Spaltströmung ist nicht im Modell.</small></span>
+        <span class="tag b">Beschluss</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-h">D · Software</div>
+      <div class="topic">
+        <span class="code">D1</span>
+        <span class="txt">Architektur und Datenmodell
+          <small>Modulschnitt und Austauschformat festlegen, bevor Code entsteht.</small></span>
+        <span class="tag k">Klärung</span>
+      </div>
+      <div class="topic">
+        <span class="code">D2</span>
+        <span class="txt">Wiederverwendung der bestehenden Programme
+          <small>Geometrieexport und Vernetzung sind vorhanden. Der Strömungslöser in throughFlow fehlt.</small></span>
+        <span class="tag k">Klärung</span>
+      </div>
+      <div class="topic">
+        <span class="code">D3</span>
+        <span class="txt">Stack, Lizenz, Benennung
+          <small>Python beibehalten. Ordnername Scholz_Czibere passt nicht mehr zum Inhalt.</small></span>
+        <span class="tag b">Beschluss</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Themen E und F</div>
+    <h2>Validierung, Ressourcen, Risiken</h2>
+
+    <div class="block">
+      <div class="block-h">E · Validierung</div>
+      <div class="topic">
+        <span class="code">E1</span>
+        <span class="txt">Referenzfälle
+          <small>Veröffentlichter Testfall, eigene Referenzhydraulik, Modellversuch. Verfügbarkeit eigener Daten klären.</small></span>
+        <span class="tag b">Beschluss</span>
+      </div>
+      <div class="topic">
+        <span class="code">E2</span>
+        <span class="txt">Abnahmekriterien und Toleranzen
+          <small>Zahlen fehlen noch. Zentral ist der Rücktest: Geometrie in die CFD geben, Belastungsverteilung muss zurückkommen.</small></span>
+        <span class="tag b">Beschluss</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-h">F · Ressourcen und Risiken</div>
+      <div class="topic">
+        <span class="code">F1</span>
+        <span class="txt">Zeitplan und Kapazität
+          <small>Aufwände je Phase, Rechenressourcen. Empfehlung: zunächst nur Phasen 0 bis 2 verbindlich planen.</small></span>
+        <span class="tag b">Beschluss</span>
+      </div>
+      <div class="topic">
+        <span class="code">F2</span>
+        <span class="txt">Risikoliste
+          <small>Sechs Risiken mit Gegenmaßnahmen im Fahrplan dokumentiert.</small></span>
+        <span class="tag i">Information</span>
+      </div>
+    </div>
+
+    <div class="note">Bei einem Inversverfahren äußern sich Fehler nicht als Absturz, sondern als
+      plausibel aussehende, falsche Geometrie. Die Abnahmekriterien sind deshalb die einzige
+      Absicherung.</div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Fahrplan</div>
+    <h2>Zehn Phasen</h2>
+    <div class="phases">
+      <div class="phase"><b>0</b><span>Literatur und Referenzimplementierung</span></div>
+      <div class="phase"><b>1</b><span>Vorauslegung und Meridiankontur</span></div>
+      <div class="phase"><b>2</b><span>Umfangsgemittelter Strömungslöser</span></div>
+      <div class="phase"><b>3</b><span>Periodischer Anteil, endliche Schaufelzahl</span></div>
+      <div class="phase"><b>4</b><span>Inverse Iteration der Schaufelform</span></div>
+      <div class="phase"><b>5</b><span>Belastungsparameter und Dickenaufbau</span></div>
+      <div class="phase"><b>6</b><span>Verluste, Kavitation, Kennfeld</span></div>
+      <div class="phase"><b>7</b><span>Geometrieexport und CFD-Validierung</span></div>
+      <div class="phase"><b>8</b><span>Axial, dann diagonal</span></div>
+      <div class="phase"><b>9</b><span>Optimierung</span></div>
+    </div>
+    <p>Die Phasen 0 bis 2 können nach dieser Besprechung sofort starten.</p>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Nächste Schritte</div>
+    <h2>Nach der Besprechung</h2>
+    <ol class="steps">
+      <li>Kernliteratur bestellen.</li>
+      <li>Die vorliegende Open-Source-Implementierung durcharbeiten und ihren Testfall aufbereiten.</li>
+      <li>Architektur und Datenmodell festlegen — bevor Code entsteht.</li>
+    </ol>
+    <p>Die Aufwandsschätzung jenseits Phase 2 bleibt bewusst offen. Sie lässt sich erst beziffern,
+      wenn der Strömungslöser steht und das Konvergenzverhalten bekannt ist.</p>
+  </section>
+
+</div>

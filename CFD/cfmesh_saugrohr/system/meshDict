@@ -1,0 +1,89 @@
+/* cfMesh: MHN-1680 mit rotierendem Nabenkonus und konischem Saugrohr. */
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      meshDict;
+}
+
+surfaceFile     "MHN1680_saugrohr.fms";
+
+// Gleiche mittlere Stufe wie der validierte R1-Lauf. Der zusaetzliche
+// Diffusor vergroessert die Zellzahl; Saugrohrwand und Nabenkonus werden
+// deshalb etwas grober als die Schaufel aufgeloest.
+maxCellSize      24.0;
+boundaryCellSize 24.0;
+
+localRefinement
+{
+    blade       { cellSize 6.0; }
+    hub_inlet   { cellSize 12.0; }
+    hub         { cellSize 12.0; }
+    hub_cone    { cellSize 10.0; }
+    hub_outlet  { cellSize 12.0; }
+    shroud_inlet { cellSize 12.0; }
+    shroud      { cellSize 12.0; }
+    draft_tube  { cellSize 16.0; }
+    draft_outlet { cellSize 16.0; }
+    per1        { cellSize 12.0; }
+    per2        { cellSize 12.0; }
+    per1_draft  { cellSize 12.0; }
+    per2_draft  { cellSize 12.0; }
+}
+
+boundaryLayers
+{
+    nLayers                 4;
+    thicknessRatio          1.2;
+    maxFirstLayerThickness  0.15;
+
+    patchBoundaryLayers
+    {
+        blade      { nLayers 4; thicknessRatio 1.2; maxFirstLayerThickness 0.15;
+                     allowDiscontinuity 1; }
+        hub        { nLayers 4; thicknessRatio 1.2; maxFirstLayerThickness 0.15;
+                     allowDiscontinuity 1; }
+        hub_cone   { nLayers 3; thicknessRatio 1.2; maxFirstLayerThickness 0.15;
+                     allowDiscontinuity 1; }
+        shroud     { nLayers 4; thicknessRatio 1.2; maxFirstLayerThickness 0.15;
+                     allowDiscontinuity 1; }
+        draft_tube { nLayers 4; thicknessRatio 1.2; maxFirstLayerThickness 0.15;
+                     allowDiscontinuity 1; }
+    }
+
+    optimiseLayer 1;
+    optimisationParameters
+    {
+        nSmoothNormals     10;
+        maxNumIterations   20;
+        featureSizeFactor   0.2;
+        reCalculateNormals  1;
+        relThicknessTol     0.15;
+    }
+}
+
+renameBoundary
+{
+    defaultName walls;
+    defaultType wall;
+
+    newPatchNames
+    {
+        blade      { newName blade;      type wall; }
+        hub_inlet  { newName hub_inlet;  type wall; }
+        hub        { newName hub;        type wall; }
+        hub_cone   { newName hub_cone;   type wall; }
+        hub_outlet { newName hub_outlet; type wall; }
+        shroud_inlet { newName shroud_inlet; type wall; }
+        shroud     { newName shroud;     type wall; }
+        draft_tube { newName draft_tube; type wall; }
+        draft_outlet { newName draft_outlet; type wall; }
+        inlet      { newName inlet;      type patch; }
+        outlet     { newName outlet;     type patch; }
+        per1       { newName per1;       type patch; }
+        per2       { newName per2;       type patch; }
+        per1_draft { newName per1_draft; type patch; }
+        per2_draft { newName per2_draft; type patch; }
+    }
+}

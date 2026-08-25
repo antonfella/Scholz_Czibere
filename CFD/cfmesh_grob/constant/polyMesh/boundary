@@ -1,0 +1,77 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2406                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+FoamFile
+{
+    version         2;
+    format          binary;
+    arch            "LSB;label=32;scalar=64";
+    class           polyBoundaryMesh;
+    location        "constant/polyMesh";
+    object          boundary;
+}
+
+
+7 // entry0
+(
+    blade
+    {
+        type            wall;
+        nFaces          21842;
+        startFace       932165;
+    }
+    hub
+    {
+        type            wall;
+        nFaces          8566;
+        startFace       954007;
+    }
+    inlet
+    {
+        type            patch;
+        nFaces          1238;
+        startFace       962573;
+    }
+    outlet
+    {
+        type            patch;
+        nFaces          1241;
+        startFace       963811;
+    }
+    per1
+    {
+        type            cyclicAMI;
+        nFaces          5627;
+        startFace       965052;
+        neighbourPatch  per2;
+        transform       rotational;
+        rotationAxis    ( 0 0 1 );
+        rotationCentre  ( 0 0 0 );
+        inGroups        1 ( cyclicAMI );
+    }
+    per2
+    {
+        type            cyclicAMI;
+        nFaces          5176;
+        startFace       970679;
+        neighbourPatch  per1;
+        transform       rotational;
+        rotationAxis    ( 0 0 1 );
+        rotationCentre  ( 0 0 0 );
+        inGroups        1 ( cyclicAMI );
+    }
+    shroud
+    {
+        type            wall;
+        nFaces          15035;
+        startFace       975855;
+    }
+)
+
+
+// ************************************************************************* //

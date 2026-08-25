@@ -1,0 +1,37 @@
+{
+  "betriebspunkt": {
+    "d_a": 2.4,
+    "nu": 0.6,
+    "n_rpm": 160.0,
+    "h": 14.0,
+    "q": 17.0,
+    "b": 7,
+    "eta_h": 0.92
+  },
+  "belastung": [
+    0.1,
+    0.45,
+    0.1,
+    0.2,
+    0.55,
+    0.3,
+    0.35,
+    0.62,
+    0.5
+  ],
+  "meridian": {
+    "form": "Vorlage (zylindrisch)",
+    "nabe_aus": 0.72,
+    "kranz_aus": 1.2
+  },
+  "kanten": {
+    "quelle": "aus der Vorlage",
+    "phi_r_grad": 66.5
+  },
+  "drall": {
+    "art": "Freiwirbel  r·c_θ = const",
+    "exponent": 1.0
+  },
+  "gitter": "fein",
+  "vorlage": "C:\\Users\\Mr.X\\Documents\\GitHub\\Scholz_Czibere\\Referenz\\_mhn\\vorlage_MHN1550.rtzt"
+}

@@ -1,0 +1,72 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| Hintergrundgitter fuer snappyHexMesh -- MHN-1680, 60-Grad-Sektor.           |
+|                                                                             |
+| Quader um den Huellquader der STL-Flaechen:                                 |
+|   (-594,0 -840,0 2196,8) bis (845,0 694,6 4463,9) mm, mit Rand.             |
+|                                                                             |
+| Der Sektor ueberstreicht wegen der Umschlingung rund 125 Grad, der          |
+| Huellquader ist deshalb deutlich groesser als das Gebiet. Das kostet nur    |
+| beim Kastellieren -- snappyHexMesh wirft alles ausserhalb weg.              |
+|                                                                             |
+| Grundzellweite 14 mm, isotrop.                                              |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+scale   1;      // Geometrie liegt in mm; erst nach dem Vernetzen auf m skalieren
+
+xMin    -620;
+xMax     870;
+yMin    -870;
+yMax     720;
+zMin    2180;
+zMax    4480;
+
+// 14 mm Grundzelle -> 1490/14 = 106,4 ; 1590/14 = 113,6 ; 2300/14 = 164,3
+nx      106;
+ny      114;
+nz      164;
+
+vertices
+(
+    ($xMin $yMin $zMin)
+    ($xMax $yMin $zMin)
+    ($xMax $yMax $zMin)
+    ($xMin $yMax $zMin)
+    ($xMin $yMin $zMax)
+    ($xMax $yMin $zMax)
+    ($xMax $yMax $zMax)
+    ($xMin $yMax $zMax)
+);
+
+blocks
+(
+    hex (0 1 2 3 4 5 6 7) ($nx $ny $nz) simpleGrading (1 1 1)
+);
+
+edges ();
+
+boundary
+(
+    hintergrund
+    {
+        type patch;
+        faces
+        (
+            (0 3 2 1)
+            (4 5 6 7)
+            (0 1 5 4)
+            (2 3 7 6)
+            (1 2 6 5)
+            (0 4 7 3)
+        );
+    }
+);
+
+// ************************************************************************* //

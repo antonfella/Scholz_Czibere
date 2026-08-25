@@ -1,0 +1,470 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2406                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _1653fa08-20260127 OPENFOAM=2406 patch=260127 version=2406
+Arch   : "LSB;label=32;scalar=64"
+Exec   : cartesianMesh
+Date   : Aug 16 2026
+Time   : 20:00:15
+Host   : DESKTOP-O6E3ITD
+PID    : 1854
+I/O    : uncollated
+Case   : /mnt/c/Users/Mr.X/Documents/GitHub/Scholz_Czibere/CFD/cfmesh_saugrohr
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Created 15 surface patches
+Setting root cube size and refinement parameters
+Root box (-2828.661 -3230.4915 258.35) (3315.339 2913.5085 6402.35)
+Requested cell size corresponds to octree level 8
+Requested boundary cell size corresponds to octree level 8
+Refining boundary
+Refining boundary boxes to the given size
+Finished refining boundary boxes
+Performing automatic refinement
+Performing automatic refinement
+Marking inside/outside.
+Number of internal boxes is 119305
+Number of outside boxes is 96070
+Number of data boxes is 61370
+Number of unknown boxes is 15
+Refining boxes near DATA boxes
+Marking inside/outside.
+Number of internal boxes is 226305
+Number of outside boxes is 100474
+Number of data boxes is 64045
+Number of unknown boxes is 15
+Finished refining boxes near DATA boxes
+Extracting polyMesh
+Creating octree vertices
+Octree nodes 339255
+Resizing points!
+Finished creating octree vertices
+Creating polyMesh from octree
+Reordering boundary faces 
+Finished reordering boundary faces
+Finished creating polyMesh
+Mesh has :
+275969 vertices 
+654898 faces
+189894 cells
+Finished extracting polyMesh
+Checking for irregular surface connections
+Checking cells connected to surface vertices
+Found 97790 boundary faces 
+Found 76 problematic vertices
+Finished checking cells connected to surface vertices
+Checking cells connected to surface vertices
+Found 97790 boundary faces 
+Found 0 problematic vertices
+Finished checking cells connected to surface vertices
+Checking for non - manifold surface edges
+Found 0 non - manifold edges
+Finished checking for non - manifold surface edges
+Checking faces connections to surface vertices
+Found 0 invalid connections
+Finished checking faces connections to surface vertices
+Checking cells connected to surface vertices
+Found 0 problematic vertices
+Finished checking cells connected to surface vertices
+Checking for non - manifold surface edges
+Found 0 non - manifold edges
+Finished checking for non - manifold surface edges
+Checking faces connections to surface vertices
+Found 0 invalid connections
+Finished checking faces connections to surface vertices
+Finished checking for irregular surface connections
+Found 97790 boundary faces 
+Found 298 non - mappable cells
+Removing selected cells from the mesh
+New cells size 189596
+Reordering boundary faces 
+Finished reordering boundary faces
+Removing faces
+Finished removing faces
+Finished removing selected cells from the mesh
+Found 97144 boundary faces 
+Found 28 non - mappable cells
+Removing selected cells from the mesh
+New cells size 189568
+Reordering boundary faces 
+Finished reordering boundary faces
+Removing faces
+Finished removing faces
+Finished removing selected cells from the mesh
+Found 97018 boundary faces 
+Found 2 non - mappable cells
+Removing selected cells from the mesh
+New cells size 189566
+Reordering boundary faces 
+Finished reordering boundary faces
+Removing faces
+Finished removing faces
+Finished removing selected cells from the mesh
+Found 97010 boundary faces 
+Found 0 non - mappable cells
+Checking cell connections
+Finished checking cell connections
+--> FOAM Warning : Mesh has 28 unconnected regions
+Removing selected cells from the mesh
+New cells size 189539
+Reordering boundary faces 
+Finished reordering boundary faces
+Removing faces
+Finished removing faces
+Finished removing selected cells from the mesh
+Checking for irregular surface connections
+Checking cells connected to surface vertices
+Found 96848 boundary faces 
+Found 0 problematic vertices
+Finished checking cells connected to surface vertices
+Checking for non - manifold surface edges
+Found 0 non - manifold edges
+Finished checking for non - manifold surface edges
+Checking faces connections to surface vertices
+Found 0 invalid connections
+Finished checking faces connections to surface vertices
+Finished checking for irregular surface connections
+Found 96848 boundary faces 
+Found 0 non - mappable cells
+Checking cell connections
+Finished checking cell connections
+Found 96848 boundary faces 
+Marked 2 faces for decomposition
+Found 96858 boundary faces 
+Removing selected cells from the mesh
+New cells size 189539
+Reordering boundary faces 
+Finished reordering boundary faces
+Removing faces
+Finished removing faces
+Finished removing selected cells from the mesh
+Adding new cells 
+Adding 0 cells to the mesh
+Finished adding cells to the mesh
+Reordering bnd faces
+Reordering boundary faces 
+Finished reordering boundary faces
+Finding bnd faces
+Found 96858 boundary faces 
+Smoothing mesh surface before mapping.
+Found 0 corners at the surface of the volume mesh
+Found 0 edge points at the surface of the volume mesh
+Starting untangling the surface of the volume mesh
+Number of inverted boundary faces is 25
+Number of inverted boundary faces is 1
+Number of inverted boundary faces is 0
+Finished untangling the surface of the volume mesh
+Found 0 corners at the surface of the volume mesh
+Found 0 edge points at the surface of the volume mesh
+Starting untangling the surface of the volume mesh
+Number of inverted boundary faces is 15
+Number of inverted boundary faces is 0
+Finished untangling the surface of the volume mesh
+Found 0 corners at the surface of the volume mesh
+Found 0 edge points at the surface of the volume mesh
+Starting untangling the surface of the volume mesh
+Number of inverted boundary faces is 10
+Number of inverted boundary faces is 1
+Number of inverted boundary faces is 0
+Finished untangling the surface of the volume mesh
+Finished smoothing mesh surface before mapping.
+Mapping vertices onto surface
+Finished mapping vertices onto surface
+Found 0 corners at the surface of the volume mesh
+Found 0 edge points at the surface of the volume mesh
+Starting untangling the surface of the volume mesh
+Number of inverted boundary faces is 6
+Number of inverted boundary faces is 0
+Finished untangling the surface of the volume mesh
+Found 96858 boundary faces 
+Extracting edges
+Starting topological adjustment of patches
+Finished topological adjustment of patches
+Starting geometrical adjustment of patches
+Found 24 corners at the surface of the volume mesh
+Found 3396 edge points at the surface of the volume mesh
+67 edge groups found!
+--> FOAM Warning : 
+    From bool Foam::Module::edgeExtractor::checkFacePatchesGeometry()
+    in file utilities/surfaceTools/edgeExtraction/edgeExtractor/edgeExtractor.C at line 2138
+    Found 52 points with inverted surface normals. Getting rid of them...
+Starting untangling the surface of the volume mesh
+Number of inverted boundary faces is 52
+Number of inverted boundary faces is 28
+Number of inverted boundary faces is 25
+Number of inverted boundary faces is 24
+Number of inverted boundary faces is 24
+Number of inverted boundary faces is 24
+Smoothing remaining inverted vertices 
+Number of inverted boundary faces is 0
+Finished untangling the surface of the volume mesh
+Found 24 corners at the surface of the volume mesh
+Found 3398 edge points at the surface of the volume mesh
+67 edge groups found!
+--> FOAM Warning : 
+    From bool Foam::Module::edgeExtractor::checkFacePatchesGeometry()
+    in file utilities/surfaceTools/edgeExtraction/edgeExtractor/edgeExtractor.C at line 2138
+    Found 6 points with inverted surface normals. Getting rid of them...
+Starting untangling the surface of the volume mesh
+Number of inverted boundary faces is 6
+Number of inverted boundary faces is 3
+Number of inverted boundary faces is 3
+Number of inverted boundary faces is 3
+Smoothing remaining inverted vertices 
+Number of inverted boundary faces is 0
+Finished untangling the surface of the volume mesh
+Found 24 corners at the surface of the volume mesh
+Found 3398 edge points at the surface of the volume mesh
+67 edge groups found!
+--> FOAM Warning : 
+    From bool Foam::Module::edgeExtractor::checkFacePatchesGeometry()
+    in file utilities/surfaceTools/edgeExtraction/edgeExtractor/edgeExtractor.C at line 2138
+    Found 4 points with inverted surface normals. Getting rid of them...
+Starting untangling the surface of the volume mesh
+Number of inverted boundary faces is 4
+Number of inverted boundary faces is 3
+Number of inverted boundary faces is 3
+Number of inverted boundary faces is 2
+Number of inverted boundary faces is 2
+Number of inverted boundary faces is 2
+Smoothing remaining inverted vertices 
+Number of inverted boundary faces is 0
+Finished untangling the surface of the volume mesh
+Found 24 corners at the surface of the volume mesh
+Found 3398 edge points at the surface of the volume mesh
+67 edge groups found!
+Finished geometrical adjustment of patches
+Found 96858 boundary faces 
+Found 24 corners at the surface of the volume mesh
+Found 3398 edge points at the surface of the volume mesh
+Decomposing 59 internal faces
+Performing patch correction
+Found 96858 boundary faces 
+Found 24 corners at the surface of the volume mesh
+Found 3398 edge points at the surface of the volume mesh
+Finished with patch correction
+Found 98082 boundary faces 
+Removing selected cells from the mesh
+New cells size 188510
+Reordering boundary faces 
+Finished reordering boundary faces
+Removing faces
+Finished removing faces
+Finished removing selected cells from the mesh
+Adding new cells 
+Adding 7789 cells to the mesh
+Finished adding cells to the mesh
+Reordering bnd faces
+Reordering boundary faces 
+Finished reordering boundary faces
+Finding bnd faces
+Found 98082 boundary faces 
+Mapping vertices with respect to surface patches
+Found 24 corners at the surface of the volume mesh
+Found 3398 edge points at the surface of the volume mesh
+67 edge groups found!
+Finished mapping vertices with respect to surface patches
+Found 98082 boundary faces 
+Found 24 corners at the surface of the volume mesh
+Found 3398 edge points at the surface of the volume mesh
+Optimizing edges. Iteration:.....
+Optimizing surface vertices. Iteration:.....
+Starting untangling the surface of the volume mesh
+Number of inverted boundary faces is 1
+Number of inverted boundary faces is 1
+Number of inverted boundary faces is 1
+Smoothing remaining inverted vertices 
+Number of inverted boundary faces is 0
+Finished untangling the surface of the volume mesh
+Found 98082 boundary faces 
+Found 24 corners at the surface of the volume mesh
+Found 3398 edge points at the surface of the volume mesh
+Found 24 corners at the surface of the volume mesh
+Found 3398 edge points at the surface of the volume mesh
+Starting creating layer cells
+Adding 99484 cells to the mesh
+Resizing cells!
+Finished adding cells to the mesh
+Reordering boundary faces 
+Finished reordering boundary faces
+Finished creating layer cells
+Found 100886 boundary faces 
+Found 24 corners at the surface of the volume mesh
+Found 3406 edge points at the surface of the volume mesh
+Optimizing edges. Iteration:.....
+Optimizing surface vertices. Iteration:.....
+Starting untangling the surface of the volume mesh
+Number of inverted boundary faces is 0
+Finished untangling the surface of the volume mesh
+Found 100886 boundary faces 
+Found 24 corners at the surface of the volume mesh
+Found 3406 edge points at the surface of the volume mesh
+Starting smoothing the mesh
+Starting untangling the mesh
+Iteration 0. Number of bad faces is 0
+Finished untangling the mesh
+Finished smoothing the mesh
+Iteration 0. Number of bad faces is 13
+Iteration 1. Number of bad faces is 3
+Iteration 2. Number of bad faces is 3
+Iteration 3. Number of bad faces is 3
+Iteration 4. Number of bad faces is 3
+Iteration 5. Number of bad faces is 3
+Iteration 6. Number of bad faces is 3
+Iteration 7. Number of bad faces is 3
+Iteration 8. Number of bad faces is 3
+Iteration 9. Number of bad faces is 3
+Starting refining boundary layers
+Found 100886 boundary faces 
+Found 24 corners at the surface of the volume mesh
+Found 3406 edge points at the surface of the volume mesh
+Detecting layers
+Analysing mesh for bnd layer existence
+Generating hair edges
+Finished with bnd layer detection
+Finished refining boundary - layer faces 
+Number of newly generated cells 102288
+Resizing faces!
+Finished generating new cells 
+Finished refining boundary layers
+Found 103690 boundary faces 
+Found 24 corners at the surface of the volume mesh
+Found 3414 edge points at the surface of the volume mesh
+Starting optimising boundary layer
+Found 24 corners at the surface of the volume mesh
+Found 3414 edge points at the surface of the volume mesh
+Detecting layers
+Analysing mesh for bnd layer existence
+Generating hair edges
+Finished with bnd layer detection
+Found 24 corners at the surface of the volume mesh
+Found 3414 edge points at the surface of the volume mesh
+Smoothing boundary hair vectors
+Finished smoothing boundary hair vectors
+Optimizing edges. Iteration:..
+Optimizing surface vertices. Iteration:..
+Starting untangling the surface of the volume mesh
+Number of inverted boundary faces is 0
+Finished untangling the surface of the volume mesh
+Smoothing internal hair vectors
+Finished smoothing internal hair vectors
+Starting smoothing the mesh
+Starting untangling the mesh
+Iteration 0. Number of bad faces is 0
+Finished untangling the mesh
+Finished smoothing the mesh
+Starting untangling the mesh
+Iteration 0. Number of bad faces is 0
+Finished untangling the mesh
+Finished optimising boundary layer
+Starting untangling the mesh
+Iteration 0. Number of bad faces is 0
+Finished untangling the mesh
+Starting refining boundary layers
+Found 103690 boundary faces 
+Found 24 corners at the surface of the volume mesh
+Found 3414 edge points at the surface of the volume mesh
+Detecting layers
+Analysing mesh for bnd layer existence
+Generating hair edges
+Finished with bnd layer detection
+Resizing points!
+Finished refining boundary - layer faces 
+Number of newly generated cells 201382
+Resizing cells!
+Finished generating new cells 
+Finished refining boundary layers
+Found 110596 boundary faces 
+Found 24 corners at the surface of the volume mesh
+Found 3438 edge points at the surface of the volume mesh
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceSkewness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2351
+    Large face skewness detected.  Max skewness = 9.2555453 Average skewness = 0.076457947.
+This may impair the quality of the result.
+74 highly skew faces detected.
+Iteration 0. Number of bad faces is 733
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceSkewness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2351
+    Large face skewness detected.  Max skewness = 9.2555453 Average skewness = 0.012967624.
+This may impair the quality of the result.
+74 highly skew faces detected.
+Iteration 1. Number of bad faces is 717
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceSkewness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2351
+    Large face skewness detected.  Max skewness = 9.2555453 Average skewness = 0.012945856.
+This may impair the quality of the result.
+74 highly skew faces detected.
+Iteration 2. Number of bad faces is 717
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceSkewness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2351
+    Large face skewness detected.  Max skewness = 9.2555453 Average skewness = 0.012947028.
+This may impair the quality of the result.
+74 highly skew faces detected.
+Iteration 3. Number of bad faces is 717
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceSkewness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2351
+    Large face skewness detected.  Max skewness = 9.2555453 Average skewness = 0.012947319.
+This may impair the quality of the result.
+74 highly skew faces detected.
+Iteration 4. Number of bad faces is 717
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceSkewness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2351
+    Large face skewness detected.  Max skewness = 9.2555453 Average skewness = 0.012947395.
+This may impair the quality of the result.
+74 highly skew faces detected.
+Iteration 5. Number of bad faces is 717
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceSkewness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2351
+    Large face skewness detected.  Max skewness = 9.2555453 Average skewness = 0.012947416.
+This may impair the quality of the result.
+74 highly skew faces detected.
+Iteration 6. Number of bad faces is 717
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceSkewness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2351
+    Large face skewness detected.  Max skewness = 9.2555453 Average skewness = 0.012947422.
+This may impair the quality of the result.
+74 highly skew faces detected.
+Iteration 7. Number of bad faces is 717
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceSkewness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2351
+    Large face skewness detected.  Max skewness = 9.2555453 Average skewness = 0.012947424.
+This may impair the quality of the result.
+74 highly skew faces detected.
+Iteration 8. Number of bad faces is 717
+--> FOAM Warning : 
+    From bool Foam::Module::polyMeshGenChecks::checkFaceSkewness(const Foam::Module::polyMeshGen&, bool, Foam::scalar, Foam::labelHashSet*, const Foam::boolList*)
+    in file utilities/meshes/polyMeshGenChecks/polyMeshGenChecksGeometry.C at line 2351
+    Large face skewness detected.  Max skewness = 9.2555453 Average skewness = 0.012947425.
+This may impair the quality of the result.
+74 highly skew faces detected.
+Iteration 9. Number of bad faces is 717
+Starting untangling the mesh
+Iteration 0. Number of bad faces is 0
+Finished untangling the mesh
+Renumbering the mesh
+Finished renumbering the mesh
+Renaming boundary patches
+Finished renaming boundary patches
+ExecutionTime = 143.47 s  ClockTime = 17 s
+
+End
+

@@ -1,0 +1,33 @@
+D_a = 2.393 m (de Siervo, k_u = 1.316, n_s = 327)
+nu  = 0.450 (Hausstandard; Korrelationen: de Siervo 0.540, Nechleba 0.569)
+Nabenentlastung a = 0.40: rcu (N/M/K) = 4.49/7.49/7.49 m2/s
+  c_m Zustroem 10.89/5.29/5.29, Abstroem 11.85/5.24/5.24, Sehnenmittel 11.37/5.27/5.27 m/s
+  Waechter: c_th/u Nabe = 0.82 (Warnschwelle 1); Abstroem-c_z Nabe/Kranz = 11.85/5.24 m/s (Befund-5-Grenze: > 0)
+  Austritt: drallfrei, geschert; kinetischer Mehrgehalt (axial, vor Saugrohrmischung) = 3.68 % von g*H
+Nabenkennzahl (l/t)*c_L = 2*Dw/w_inf = 1.30 -- festgelegt durch Betriebspunkt und Drallprofil
+B = 7 Schaufeln (kleinste mit max(phi) <= 100 Grad; Nechleba-Anhalt 6.8)
+Spannwinkel (Nabe/Mitte/Kranz) = 47.8 / 68.8 / 47.5 Grad  bei c_L-Ziel (0.65, 0.9, 0.65)
+Solidity l/t                  = 2.00 / 1.46 / 0.96
+Meridian: zylindrisch, Gebietslaenge 3.36 m, l_m (N/M/K) = 0.86/0.46/0.27 m, HK-Anteil 0.37
+
+Entwurf (fein): konvergiert nach 17 Durchlaeufen
+  Moment Druck/Drall = 152990 / 150956 Nm  (Waechter mittlerer Anteil 0.00 %, Linearisierungsrest +1.35 %)
+  Leistung 2845.5 kW, max|dp| 194.4 kPa, Versperrung min 0.724
+  Austrittsdrall max 6.22e-15 m2/s
+  Umschlingung fertig (N/M/K) = 37.9 / 57.1 / 47.4 Grad
+
+Erzeugt 31.08.2026 (Revision C: harmonisierte Blattform) per Python-API:
+  kette(15, 21, 180, nu=0.45, stufe='fein', entlastung=0.40,
+        breite=0.30, cl_ziel=(0.65, 0.90, 0.65))
+Revisionen: A (Vollrampe) -- verworfen: Kranz-Ueberlast, Umschlingung invertiert;
+B (Zone 0.3, a=0.40, cl_N=1.2) -- verworfen: Mittelflaeche unruhig, Umschlingung
+21/56/47 mit 9,5 Grad/Schritt am Zonenrand (Nabensehne zu kurz);
+C: Nabensehne ueber c_L-Ziel 0,65 verlaengert -> Umschlingung 38/58/47 als
+glatter Bogen (max 3,9 Grad/Schritt), fein konvergent.
+Einordnung: K5-Entwurf (HERLEITUNG Abschn. 14) -- NICHT CFD-freigegeben
+(SFA-Naeherung, Dicke aus der Vorlage).
+
+NACHTRAG 31.08.2026 (Sitzungsende): Revision C ist vom Anwender an der
+3D-Ansicht ebenfalls VERWORFEN (Blattform, Beanstandung noch nicht
+praezisiert) -- Entwurf rechnerisch gueltig, aber NICHT formabgenommen.
+Fortsetzung: UEBERGABE_2026-08-29.md, Abschnitt 'Sitzungsende 31.08.2026'.

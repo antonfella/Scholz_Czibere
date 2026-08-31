@@ -129,6 +129,55 @@ def test_druckdifferenz_verschwindet_an_der_hinterkante():
     assert np.max(np.abs(dp[te])) / skala < 0.05
 
 
+def test_mittlerer_anteil_trifft_die_drallbilanz():
+    """Zerlegung des Druckintegrals (Befund 4, aufgeloest 29.08.2026).
+
+    dp ist linear in den Geschwindigkeiten; der Anteil der mittleren
+    Stroemung ist ueber die Stromfunktion exakt an die Drallbilanz gekoppelt
+    (Bf*r*c_mittel . grad(s) = J(Psi, s), Gebietsintegral = Randintegral =
+    rho*Q*ds mit dPsi-gewichteten Mittelwerten). Er muss die Bilanz treffen,
+    unabhaengig von der Belastungshoehe -- das ist der scharfe Waechter.
+    Der periodische Anteil ist der Rest zweiter Ordnung der Linearisierung
+    und darf bei starker Belastung mehrere Prozent tragen; er wird deshalb
+    nicht gegen null geprueft, nur die Zerlegung selbst.
+    """
+    mesh, swirl, erg, le, te = _entwurf()
+    bereich = np.zeros(mesh.shape, dtype=bool)
+    bereich[le : te + 1] = True
+    null = np.zeros(mesh.shape)
+
+    dp_gesamt = _druckdifferenz(mesh, swirl, erg, le, te)
+    dp_mittel = pressure_difference(
+        mesh, swirl, erg.mean.c_r, erg.mean.c_z, null, null,
+        erg.blockage, B, RHO, blade_region=bereich,
+    )
+    t_gesamt = torque_from_pressure(mesh, dp_gesamt, B, le, te)
+    t_mittel = torque_from_pressure(mesh, dp_mittel, B, le, te)
+
+    # Drallbilanz mit dPsi-Gewichtung (exakte Gewichtung des Randintegrals)
+    def dpsi_mittel(i):
+        dpsi = np.diff(erg.mean.psi[i])
+        return float(np.sum(0.5 * (swirl[i, 1:] + swirl[i, :-1]) * dpsi)
+                     / np.sum(dpsi))
+
+    t_euler = torque_from_euler(RHO, Q, dpsi_mittel(0), dpsi_mittel(-1))
+
+    assert abs(t_mittel - t_euler) / abs(t_euler) < 0.005, (
+        f"mittlerer Anteil {t_mittel:.1f} Nm gegen Drallbilanz "
+        f"{t_euler:.1f} Nm: {abs(t_mittel - t_euler) / abs(t_euler):.2%}"
+    )
+    # Linearitaet der Zerlegung: mittel + periodisch = gesamt
+    t_per = torque_from_pressure(
+        mesh,
+        pressure_difference(mesh, swirl, null, null,
+                            *physical_periodic_velocity(
+                                mesh, erg.periodic.c_xi_bl, erg.periodic.c_eta_bl),
+                            erg.blockage, B, RHO, blade_region=bereich),
+        B, le, te,
+    )
+    np.testing.assert_allclose(t_mittel + t_per, t_gesamt, rtol=1e-9)
+
+
 def test_drehmoment_ist_proportional_zum_drall():
     t1 = torque_from_euler(RHO, Q, 3.0, 0.0)
     t2 = torque_from_euler(RHO, Q, 6.0, 0.0)

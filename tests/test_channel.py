@@ -56,14 +56,23 @@ def test_zylinderfall_stimmt_mit_axial_bladed_mesh_ueberein():
 
     assert (le_a, te_a) == (le_n, te_n)
     assert alt.shape == neu.shape
-    assert np.allclose(alt.r, neu.r, atol=1e-12)
-    assert np.allclose(alt.z, neu.z, atol=1e-10)
+    # Identitaet gilt seit dem 29.08.2026 im **Schaufelbereich** und an den
+    # Gebietsraendern: Vor- und Nachlauf sind in `bladed_mesh` geometrisch
+    # gestuft (Befund 2, `Referenz/_vorauslegung/BEFUNDE.md`), waehrend
+    # `axial_bladed_mesh` fuer die Bitidentitaet der ausgelieferten Auslegung
+    # bei harten linspace-Bloecken bleibt.
+    blatt = slice(le_n, te_n + 1)
+    assert np.allclose(alt.r[blatt], neu.r[blatt], atol=1e-12)
+    assert np.allclose(alt.z[blatt], neu.z[blatt], atol=1e-10)
+    assert np.allclose(alt.z[0], neu.z[0], atol=1e-12)
+    assert np.allclose(alt.z[-1], neu.z[-1], atol=1e-10)
+    assert np.all(np.diff(neu.z[:, 0]) > 0)
 
 
-def test_metrik_stimmt_im_zylinderfall_ueberein():
-    """Nicht nur die Punkte, auch die daraus gebildete Metrik muss uebereinstimmen."""
+def test_metrik_stimmt_im_zylinderfall_im_schaufelinneren_ueberein():
+    """Im Schaufelinneren (Stencils beruehren nur Schaufelknoten) exakt gleich."""
     z_le, z_te = -0.30, 0.30
-    alt, _, _ = axial_bladed_mesh(
+    alt, le, te = axial_bladed_mesh(
         R_HUB, R_SHROUD, np.array([z_le]), np.array([z_te]),
         N_BLADE, N_ETA, inlet_length=z_le - Z0, outlet_length=Z1 - z_te,
         n_xi_inlet=N_IN, n_xi_outlet=N_OUT,
@@ -73,9 +82,34 @@ def test_metrik_stimmt_im_zylinderfall_ueberein():
         _zylinderkontur(), (z_le - Z0) / laenge, (z_te - Z0) / laenge,
         N_BLADE, N_ETA, N_IN, N_OUT,
     )
+    innen = slice(le + 1, te)
     for name in ("alpha", "beta", "gamma", "jacobian"):
-        a, n = getattr(alt.metric, name), getattr(neu.metric, name)
+        a, n = getattr(alt.metric, name)[innen], getattr(neu.metric, name)[innen]
         assert np.allclose(a, n, rtol=1e-8, atol=1e-8), name
+
+
+def test_schrittweite_schliesst_an_den_kanten_stetig_an():
+    """Der Wächter zu Befund 2: kein Schrittweitensprung an den Zonennaehten.
+
+    Harte linspace-Bloecke erzeugten am Kranz des Reproduzierfalls einen
+    Sprung x15, der mit der Schaufelaufloesung waechst; die Metrik am
+    Kantenknoten degenerierte (alpha ~30-fach zu klein) und der periodische
+    Loeser divergierte bis zum BackflowError. Die gestufte Verteilung haelt
+    das Verhaeltnis benachbarter Zellen an beiden Naehten klein -- auch bei
+    feiner Schaufel und stark unterschiedlich langen Zonen.
+    """
+    lef = np.array([0.13, 0.20, 0.29])          # stark gepfeilte Vorderkante
+    tef = 0.42
+    mesh, le, te = bladed_mesh(_zylinderkontur(), lef, tef, 101, 9, 21, 31)
+    for j in (0, 4, 8):
+        ds = np.hypot(np.diff(mesh.z[:, j]), np.diff(mesh.r[:, j]))
+        for naht in (le, te):
+            verh = max(ds[naht] / ds[naht - 1], ds[naht - 1] / ds[naht])
+            assert verh < 1.5, f"Sprung {verh:.2f} an xi={naht}, eta={j}"
+        # Metrik am Kantenknoten in der Groessenordnung der Schaufelseite
+        a = mesh.metric.alpha[:, j]
+        assert a[te] > 0.4 * a[te - 1]
+        assert a[le] > 0.4 * a[le + 1]
 
 
 # ------------------------------------------------------------ Kantenlage

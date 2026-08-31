@@ -3,6 +3,35 @@
 Stand 14.08.2026. Zweck: unabhängige Prüfung des Verfahrens gegen die Gittertheorie, und
 **Schiedsspruch in der offenen Faktor-B-Frage** (`ORAKELABGLEICH.md`, Ergebnis 6).
 
+> **Wieder scharfgestellt am 29.08.2026.** Der im Herabstufungsvermerk unten genannte
+> Fall („kleinere Schaufelzahl oder deutlich höhere Belastung") ist eingetreten: die
+> Vorauslegung H = 15 m / Q = 21 m³/s / n = 180 min⁻¹ (B = 5, dreifache MHN-Belastung)
+> zeigt eine **konvergierte** Drehmomentbilanz-Abweichung von 4,0 % mit der
+> publizierten Skalierung gegen 1,15 % mit der Referenzskalierung
+> (`Referenz/_vorauslegung/BEFUNDE.md`, Befund 4; Flag `referenz_normierung` in
+> `app/kern.py::Rechenoptionen`). Das Bilanz-Indiz ist damit stark — aber weiterhin
+> nur ein Indiz; das t/l-Verhalten (unten) zeigt in die Gegenrichtung.
+>
+> **Materialfrage geklärt, 29.08.2026: alles liegt im Haus.** Die unter „Was noch
+> fehlt" genannten Stücke sind in den vorhandenen Scans lokalisiert und lesbar:
+>
+> | Stück | Fundstelle (PDF-Seite = Scan in `ALT/_phase3_agard_scans/`) |
+> |---|---|
+> | Gl. (4.72)–(4.75) voll | S227 (gedruckt 193) — Gl. (4.75) vollständig |
+> | Gl. (4.76) | S228 (Faksimile auch in `_agard/AGARD_S228.png`) |
+> | **Tafel 4.6**, A-Spalten | S230 (gedruckt 196), quergesetzt |
+> | **Tafel 4.6**, B-Spalten + rechte Seiten | S231 (gedruckt 197), **180° gedreht gesetzt** — vor dem Abtippen drehen (bekannter Satzfehler, wie Tafel I) |
+> | Tafel 4.7 + 4.8 (Beispiel-Eingaben, Abwindfunktionen t/l = 0,75, λ = 30°) | S234 (gedruckt 200) |
+> | **Tafel 4.9** — Zahlenmatrix des Beispiels **mit Lösungen** | S235 (gedruckt 201) |
+> | Sollwerte des Beispiels (c_A-Gerade, α*∞ = 5,4°, c*_A = 0,793, α₀ = −9,3°) | S233 (gedruckt 199) |
+>
+> Tafel 4.9 verbessert den Prüfplan: die eigene Implementierung lässt sich auf
+> **drei Ebenen** verifizieren — (a) Koeffizientenmatrix gegen Tafel 4.9, (b)
+> Lösungsvektoren A_n0/B_n0 und A_nα/B_nα gegen Tafel 4.9, (c) Endgrößen gegen
+> S. 233. Es ist nichts zu beschaffen; offen ist allein der Arbeitsblock
+> (Transkription + Implementierung + Verifikation + Schiedsspruch, Schritte 1–4
+> unten).
+
 > **Priorität herabgesetzt, 14.08.2026 — nicht mehr blockierend.**
 > Die Faktor-B-Frage ist inzwischen *vermessen* statt entschieden: auf den Entwurf
 > MHN-1680 (6 Schaufeln) unterscheiden sich die beiden Skalierungen um **0,96°
@@ -142,3 +171,90 @@ durchführbar — Tafel I wird erst für die Variation über t/l gebraucht.
 
 Schritt 3 ist nicht verhandelbar: eine Analysemethode, die ihr eigenes Rechenbeispiel nicht
 trifft, kann nichts entscheiden.
+
+---
+
+## Schritte 1–3: ERLEDIGT (29.08.2026)
+
+Implementierung: [`_agard/schlichting.py`](_agard/schlichting.py) — Matrixaufbau direkt aus
+Gl. (4.75)/(4.76) mit exakter Trigonometrie, Kennzahlen nach Gl. (4.78)–(4.86).
+Dauertests: `tests/test_schlichting.py` (Suite: 157 grün).
+
+**Transkription doppelt erfasst:** zwei unabhängige Zweitlesungen (getrennte Agenten ohne
+gemeinsamen Kontext) für die Zahlentafeln 4.7–4.9 und die Formeltafel 4.6 samt
+Gl. (4.75)/(4.76); Diff gegen die Erstlesung ohne inhaltliche Abweichung in den Gleichungen.
+
+**Verifikation dreistufig bestanden:**
+
+| Ebene | Ergebnis |
+|---|---|
+| (a) eigene Matrix gegen Tafel 4.9 | max. Abweichung 8,5·10⁻⁴ (Tafelrundung) |
+| (b) Tafel-4.9-Matrix gelöst gegen ihre eigenen Lösungszeilen | 1,3·10⁻⁴ |
+| (c) Endgrößen | α*∞ = 5,43° [5,4], c*_A = 0,792 [0,793], α₀ = −9,19° [−9,3], c_A-Koeffizienten 0,0794/0,4905 [0,0798/0,4917] |
+| Grenzfall ebene Platte (Einzelprofil) | c_A = 2π·sin α exakt (10⁻¹²) |
+
+**Nebenertrag — Errata der Quelle gefunden** (vollständig dokumentiert im Modulkopf von
+`schlichting.py`): ein Zahlendruckfehler in Tafel 4.9 (Eintrag Dicke-2/B₀: −0,1003 statt
+−1,1003; belegt dadurch, dass die Tafelmatrix nur mit der Korrektur ihre eigenen Lösungen
+reproduziert), ein mutmaßlich verlorenes Minus in Tafel 4.8 (w*_qx3 am Aufpunkt 3), vier
+Satzfehler in Tafel 4.6 sowie die bekannte 180°-Drehung der Tafelseite S231.
+
+**Offen ist allein Schritt 4** — der Schiedsspruch: unsere Schaufel im 2D-Grenzfall bei
+t/l = 0,75, λ = 30° (asymmetrische Belastung! Der symmetrische Fall hebt die Wirkung auf,
+siehe `_agard/grenzfall_2d.py`), je einmal mit publizierter und Referenz-Skalierung
+entwerfen, beide mit `schlichting.analysiere` nachrechnen. Dafür wird zusätzlich Gl. (4.82)
+(cot β₁/β₂) gebraucht — Fundstelle S229, im Bestand.
+
+---
+
+## Schritt 4: ERLEDIGT — SCHIEDSSPRUCH GEFALLEN (29.08.2026)
+
+**Die publizierte Skalierung ist richtig. Die 1/B-Skalierung der
+Referenzimplementierung ist falsch.**
+
+Aufbau: [`_agard/schiedsspruch.py`](_agard/schiedsspruch.py) — ruhendes Quasi-2D-Gitter
+(Ring r ≈ 4,9 m, Restspannweite 4 %, Dicke null, B = 60), asymmetrische Belastung
+(N_C = 0,18, N_D = 0,62, SLOPE = 0,9), je Variante per Newton-Einstellung exakt auf
+β_S = 60,00° und t/l = 0,7500 gebracht (die Konfiguration der Tafel-4.8-Abwindfunktionen,
+Gl. 4.81: β_S = 90° − λ). Metrik nach Gl. (4.82): Sollumlenkung Δcot β aus der
+Drallvorgabe gegen die Schlichting-Analyse der entstandenen Skelettlinie (dy_f/dx an den
+drei Aufpunkten).
+
+| Variante | Residuum der Umlenkung (Analyse − Soll)/Soll |
+|---|---|
+| **publizierte Skalierung** | **+0,36 %** (161er-Gitter: +0,36 % — gitterkonvergent) |
+| **Referenzskalierung 1/B** | **−20,8 %** |
+
+Einordnung: −21 % ist die klassische Minderumlenkung einer Aktuator-Wölbung bei
+Solidity 1,33 — die 1/B-Fassung unterdrückt die Finite-Teilungs-Korrektur um den Faktor B
+und lässt sie praktisch verschwinden. Unabhängiger Anker aus derselben (verifizierten)
+Analyse: der Gitterfaktor der ebenen Platte beträgt hier k_α = 0,535 — ein Gitter dieser
+Konfiguration liefert nur gut die Hälfte der Einzelprofilwirkung; eine Schaufel ohne
+Finite-Teilungs-Korrektur *muss* in dieser Größenordnung minderumlenken. Der
++0,36-%-Treffer der publizierten Fassung ist zugleich der Beleg, dass Konventionen und
+Extraktionskette stimmen (ein Faktor- oder Vorzeichenfehler hätte beide Varianten
+verschoben).
+
+**Vorbehalte, ehrlich ausgewiesen:**
+
+1. Mit 2 Harmonischen wandert das publizierte Residuum auf +8,3 %. Die zweite Harmonische
+   legt kurzwellige Anteile in die Skelettlinie, die eine 3-Punkt-Kollokation mit drei
+   Glauert-Termen nicht bewerten kann — Grenze des Messgeräts, nicht des Urteils: auch
+   +8,3 % liegt eine Größenordnung näher am Soll als −21 %.
+2. Die ursprünglich angedachte Bias-Kalibrierung über den symmetrischen Fall trägt nicht:
+   bei **voller Iteration** unterscheiden sich die Normierungen auch dort (die
+   9-Stellen-Identität aus `grenzfall_2d.py` gilt nur für die Einmalauswertung bei f = 0).
+   Sie wird nicht gebraucht — das Signal (21 Prozentpunkte) ist ~60-mal größer als die
+   Streuung der Kette (±1–3 %).
+
+Dauertest: `tests/test_schlichting.py::test_schiedsspruch_faktor_b_diskriminiert`
+(verkleinerter Festpunkt-Fall, diskriminiert +2 % gegen −20 %).
+
+**Konsequenzen:** `reference_normalisation=False` bleibt Auslieferungszustand — jetzt nicht
+mehr als Mehrheitsbeschluss der Quellen, sondern **entschieden**. Das
+Drehmomentbilanz-Indiz (das die 1/B-Fassung besser aussehen ließ, zuletzt 4,0 % gegen
+1,15 % am hochbelasteten Fall) ist damit als **irreführend** erwiesen; warum das
+Druckintegral bei starkem periodischem Anteil gegen die Drallbilanz auseinanderläuft, ist
+ein eigener offener Punkt (`Referenz/_vorauslegung/BEFUNDE.md`, Befund 4, umgedeutet).
+Der CFD-Versuch mit `reference_normalisation=True` (ONBOARDING §9, Punkt 1) ist
+gegenstandslos.

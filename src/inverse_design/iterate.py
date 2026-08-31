@@ -38,6 +38,7 @@ from .fields import blockage_factor, tangential_thickness
 from .mesh import Mesh
 from .meanflow import MeanFlow, solve_mean_flow
 from .periodic import PeriodicFlow, solve_periodic
+from .vortex import ConvectedSwirl, convected_vorticity, fully_developed_psi
 
 __all__ = ["IterationRecord", "DesignResult", "smooth_spanwise", "run_design"]
 
@@ -118,24 +119,44 @@ def run_design(
     blockage_on_rhs: bool = True,
     reference_normalisation: bool = False,
     periodic_ramp: int = 10,
+    free_vorticity: bool = False,
 ) -> DesignResult:
     """Inverse Iteration ausfuehren.
 
     ``periodic_ramp`` faehrt den periodischen Anteil von der Haelfte auf den
     vollen Wert hoch; das entspricht dem Vorgehen der Referenz und stabilisiert
     die ersten Durchlaeufe.
+
+    ``free_vorticity`` -- Modellerweiterung freie Wirbelstaerke, Stufe A
+    (`Referenz/HERLEITUNG_FREIE_WIRBELSTAERKE.md`, Abschn. 10):
+    spannweitig veraenderlicher Eintrittsdrall bei gleichfoermig drallfreiem
+    Austritt. Die mittlere Stroemung bekommt den konvektierten Wirbelterm
+    (Gl. 10.2/10.3) und die voll ausgebildeten Ein-/Austritts-Psi-Profile;
+    der Schichtterm und die periodischen Quellen werden auf den Blattbereich
+    beschraenkt (Secondary-Flow-Approximation nach Zangeneh 1996, siehe
+    ``solve_periodic``). Die psi-Abhaengigkeit der
+    neuen Terme wird als Fixpunkt in dieser aeusseren Iteration mitgefuehrt:
+    ausgewertet wird am psi-Feld des vorigen Durchlaufs, im ersten Durchlauf
+    wirkt nur die Quellenmaske. Beim Freiwirbel (Eintrittsdrall konstant
+    ueber die Spannweite) sind alle neuen Terme exakt null; die
+    Voreinstellung ``False`` laesst jeden bisherigen Pfad unveraendert (K1).
     """
     te = mesh.shape[0] - 1 if te_index is None else te_index
     blatt = slice(le_index, te + 1)
 
     f = np.repeat(f_leading_edge[None, :], mesh.shape[0], axis=0)
     c_alt: np.ndarray | None = None
+    psi_alt: np.ndarray | None = None
+    upstream = np.zeros(mesh.shape, dtype=bool)
+    upstream[:le_index] = True
+    psi_b = discharge / (2.0 * np.pi)
     history: list[IterationRecord] = []
     converged = False
     mean = periodic = blockage = None
 
     for it in range(1, max_iterations + 1):
         limiters: list[str] = []
+        relax_w = 1.0
 
         f_xi = d1(f, mesh.xi, axis=0)
         f_eta = d1(f, mesh.eta, axis=1)
@@ -144,9 +165,66 @@ def run_design(
         blade_region[blatt] = True
         blockage = blockage_factor(t_theta, mesh.r, n_blades, blade_region=blade_region)
 
-        mean = solve_mean_flow(
-            mesh, swirl, f, blockage, discharge, blockage_on_rhs=blockage_on_rhs
-        )
+        # Bei exakt konstantem Eintrittsdrall ist die Erweiterung exakt der
+        # Standardpfad (K1): alle Wirbelterme sind null, und das bisherige
+        # Randprofil gleichfoermiger Normalgeschwindigkeit ist die exakte
+        # Loesung der Gl. (10.3). Der Vergleich auf ptp = 0 ist kein
+        # Toleranzbegrenzer, sondern der exakte Grenzfall.
+        variabel = float(np.ptp(swirl[le_index])) > 0.0
+        if free_vorticity and variabel and psi_alt is not None:
+            # Konvektierte Zustroem-Wirbelstaerke am psi-Feld des vorigen
+            # Durchlaufs (Fixpunkt); s_in(psi) aus den Stuetzpaaren an der
+            # Vorderkantenlinie, wo der Drall die Entwurfsvorgabe ist.
+            # Der Term wird wie der periodische Anteil ueber die ersten
+            # Durchlaeufe hochgefahren -- volles Aufschalten in Durchlauf 2
+            # trifft auf ein noch nicht angepasstes f und reisst das
+            # Charakteristikenverfahren (beobachtet am Schwesterfall).
+            # Konvergenz zaehlt erst, wenn die Rampe bei 1 angekommen ist.
+            relax_w = min(1.0, (it - 1) / max(1, periodic_ramp - 1))
+            if relax_w < 1.0:
+                limiters.append(f"Wirbelterm auf {relax_w:.2f} gedaempft")
+            dist = ConvectedSwirl(psi_alt[le_index], swirl[le_index])
+            extra = relax_w * convected_vorticity(
+                mesh.r, psi_alt, dist, omega, upstream)
+            psi_in = fully_developed_psi(
+                mesh.r[0],
+                lambda rr, p: -relax_w * dist(p) * dist.d(p), psi_b)
+            psi_out = fully_developed_psi(
+                mesh.r[-1],
+                lambda rr, p: -relax_w * rr**2 * omega * dist.d(p), psi_b)
+            # Modellgrenze, kein stiller Begrenzer: ein nicht monotones
+            # Randprofil heisst Rueckstroemung im voll ausgebildeten
+            # Zustand -- die Arbeitsvariation ist fuer Variante (a)
+            # (gleichfoermig drallfreier Austritt) zu stark.
+            for name, profil in (("Einlauf", psi_in), ("Auslauf", psi_out)):
+                if np.any(np.diff(profil) < 0.0):
+                    raise RuntimeError(
+                        f"{name}-Randprofil nicht monoton (Rueckstroemung im "
+                        f"voll ausgebildeten Profil): die spannweitige "
+                        f"Arbeitsvariation ueberschreitet die Stufe-A-Grenze."
+                    )
+            mean = solve_mean_flow(
+                mesh, swirl, f, blockage, discharge,
+                blockage_on_rhs=blockage_on_rhs,
+                extra_vorticity=extra, sheet_region=blade_region,
+                psi_inlet=psi_in, psi_outlet=psi_out,
+            )
+        elif free_vorticity and variabel:
+            # erster Durchlauf: noch kein psi-Feld -- nur die Quellenmaske
+            mean = solve_mean_flow(
+                mesh, swirl, f, blockage, discharge,
+                blockage_on_rhs=blockage_on_rhs, sheet_region=blade_region,
+            )
+        else:
+            mean = solve_mean_flow(
+                mesh, swirl, f, blockage, discharge, blockage_on_rhs=blockage_on_rhs
+            )
+        # psi-Fixpunkt fuer den Wirbelterm mit halber Schrittweite: der
+        # Wirbelterm wird am psi des vorigen Durchlaufs ausgewertet, und
+        # volle Schritte koennen dabei in einen stationaeren Zweierzyklus
+        # laufen (beobachtet am H15-Fall: df friert oberhalb der Toleranz
+        # ein, ohne zu fallen oder zu wachsen).
+        psi_alt = mean.psi if psi_alt is None else 0.5 * (mean.psi + psi_alt)
 
         relax_c = min(1.0, 0.5 + 0.5 * (it - 1) / max(1, periodic_ramp - 1))
         if relax_c < 1.0:
@@ -154,6 +232,7 @@ def run_design(
         periodic = solve_periodic(
             mesh, swirl, f, n_blades, n_harmonics,
             reference_normalisation=reference_normalisation,
+            source_region=blade_region if (free_vorticity and variabel) else None,
         )
 
         c_xi = mean.c_xi + relax_c * periodic.c_xi_bl
@@ -172,7 +251,24 @@ def run_design(
         if relax_f <= 0.11:
             limiters.append(f"f-Relaxation am Anschlag ({relax_f:.2f})")
 
+        # Grenzzyklus-Brecher (nur Modellerweiterung; Standardpfad bitgleich):
+        # nahe der Machbarkeitsgrenze kann die f<->Periodik-Kopplung in einen
+        # stationaeren Zyklus laufen -- df friert oberhalb der Toleranz ein,
+        # ohne zu fallen oder zu wachsen (beobachtet am H15-nu-0,45-Fall,
+        # HERLEITUNG Abschn. 12.4). Erkannt wird Stagnation ueber vier
+        # Durchlaeufe; gebrochen wird durch Mittelung mit der Voriteration
+        # (daempft die Zyklus-Mode exakt) -- protokolliert, kein stiller
+        # Begrenzer.
+        zyklus = (free_vorticity and len(history) >= 3
+                  and df_l2 > tol_f_deg
+                  and all(abs(h.df_l2_deg - df_l2) < 0.05 * df_l2
+                          for h in history[-3:]))
+        f_voriteration = f
+
         f = relax_f * f_neu + (1.0 - relax_f) * f
+        if zyklus:
+            f = 0.5 * (f + f_voriteration)
+            limiters.append("Grenzzyklus erkannt: f mit Voriteration gemittelt")
         if smoothing > 0.0:
             f = smooth_spanwise(f, mesh.eta, smoothing)
             f[le_index] = f_leading_edge  # Stapelbedingung bleibt exakt
@@ -188,7 +284,7 @@ def run_design(
         history.append(
             IterationRecord(it, df_l2, df_max, dc, relax_f, relax_c, tuple(limiters))
         )
-        if df_l2 < tol_f_deg and dc < tol_c_rel:
+        if df_l2 < tol_f_deg and dc < tol_c_rel and relax_w >= 1.0:
             converged = True
             break
 

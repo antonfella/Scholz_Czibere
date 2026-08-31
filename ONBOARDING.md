@@ -62,6 +62,19 @@ Ergebnis:
 - matplotlib 3.10.8
 - **152 Tests bestanden in 10,21 s**
 
+> Nachtrag 29.08.2026: inzwischen **166 Tests, ~15 s** (Gitterfix,
+> AGARD-/Schlichting-Dauertests, Bilanz-Zerlegung, Bragg-Hawthorne-Referenz
+> und K2-Abnahme der erweiterten mittleren Strömung); MHN-Freigabelauf
+> unverändert. Stand: [`UEBERGABE_2026-08-29.md`](UEBERGABE_2026-08-29.md).
+>
+> Nachtrag 30.08.2026: **184 Tests, ~25 s** — die Modellerweiterung freie
+> Wirbelstärke (Stufe A) ist in `run_design`/`kern` verdrahtet
+> (`src/inverse_design/vortex.py`, `Drall("nabenentlastung")`); der
+> Freiwirbel-Standardpfad ist bitgenau unverändert, MHN-Freigabelauf
+> reproduziert. Abnahme K3 (Aktuatorkanal B→∞) ist erfüllt
+> (`Referenz/_wirbel/aktuator_kanal.py`). Details und neue Befunde:
+> `Referenz/HERLEITUNG_FREIE_WIRBELSTAERKE.md`, Abschnitt 12.
+
 Ein Standardentwurf auf grobem Gitter wurde zusätzlich ohne Dateiausgabe als
 Smoke-Test gerechnet:
 
@@ -105,8 +118,8 @@ eine Anlagenaussage fehlt weiterhin die reale Saugrohrkontur.
 
 | Pfad | Rolle | Einstieg |
 |---|---|---|
-| `src/inverse_design/` | Fachbibliothek, 15 Module | [`__init__.py`](src/inverse_design/__init__.py), [`iterate.py`](src/inverse_design/iterate.py) |
-| `tests/` | 152 Unit-, Bilanz- und Konvergenztests | [`test_iterate.py`](tests/test_iterate.py), [`test_loads.py`](tests/test_loads.py) |
+| `src/inverse_design/` | Fachbibliothek, 16 Module | [`__init__.py`](src/inverse_design/__init__.py), [`iterate.py`](src/inverse_design/iterate.py) |
+| `tests/` | 184 Unit-, Bilanz- und Konvergenztests | [`test_iterate.py`](tests/test_iterate.py), [`test_loads.py`](tests/test_loads.py) |
 | `app/` | Rechenkern und tkinter-Oberfläche | [`README.md`](app/README.md), [`kern.py`](app/kern.py) |
 | `Referenz/_mhn/` | freigegebene Auslegung MHN-1680 und Exportdaten | [`CFD_UEBERGABE.md`](Referenz/_mhn/CFD_UEBERGABE.md) |
 | `CFD/` | Netze, OpenFOAM-Fälle, Auswertung und Ergebnisse | [`CFD_ERGEBNIS.md`](CFD/CFD_ERGEBNIS.md) |
@@ -114,6 +127,8 @@ eine Anlagenaussage fehlt weiterhin die reale Saugrohrkontur.
 | `Literatur/` | Primärquellen und Rechercheprotokolle | [`README.md`](Literatur/README.md) |
 | `Paper/` | LaTeX-Aufsatz und ein gebautes PDF | [`README.md`](Paper/README.md) |
 | `ALT/` | verworfene oder zurückgestellte Ansätze | nur gezielt verwenden |
+| `UEBERGABE_2026-08-29.md` | **jüngster Stand**: Vorauslegungskette, Faktor B entschieden, D13–D16, nächste Schritte | Übergabe vom 29.08.2026 — vor allem anderen lesen |
+| `LUECKENANALYSE_VORAUSLEGUNG.md` | was für „(Q, H, n) → Geometrie" noch fehlt | Analyse vom 28.08.2026 |
 | `FAHRPLAN.md` | ursprünglicher Phasenplan | historischer Planungsstand |
 | `PROJEKTSTAND.md` | ausführlicher Stand vom 14.08.2026 | historischer Zwischenstand |
 
@@ -262,6 +277,11 @@ einen systematischen Fehler verdecken.
 1. **Kranzband und Faktor B:** Im reibungsfreien CFD-Lauf bleibt im äußersten
    Kranzband lokal `r*c_theta = +0,670 m^2/s`. Ein sinnvoller nächster Versuch
    ist derselbe CFD-Fall mit `reference_normalisation=True`.
+   > **Überholt (29.08.2026):** Die Faktor-B-Frage ist per AGARD-Abnahme
+   > **entschieden** — die publizierte Skalierung ist richtig, der Versuch mit
+   > `reference_normalisation=True` gegenstandslos
+   > (`Referenz/AGARD_ABNAHME.md`, Schritt 4). Das Kranzband-Residuum braucht
+   > eine andere Erklärung.
 2. **Robustheit über der Sehne:** Die Auslegung reagiert bei 151/201/251
    Sehnenknoten nicht sauber gitterkonvergent. Kantenindizes und
    Dickeninterpolation sind die erste Prüfspur.
@@ -276,6 +296,10 @@ einen systematischen Fehler verdecken.
 
 ### Ausbaupfade
 
+- Vorauslegung „(Q, H, n) → Geometrie": Hauptabmessungen aus n_q,
+  vorlagenfreie Dickenfamilie, φ_r-Wahlregel und Machbarkeitswächter —
+  Lückenanalyse und Reihenfolge in
+  [`LUECKENANALYSE_VORAUSLEGUNG.md`](LUECKENANALYSE_VORAUSLEGUNG.md).
 - Phase 6: Verlustmodell, Kavitation und Kennfeld.
 - Leitapparat und gegebenenfalls Saugrohr.
 - Diagonale Maschinengeometrie.
@@ -288,7 +312,8 @@ Bei der Analyse wurden folgende Unterschiede zwischen Bestand und Dokumentation
 gefunden:
 
 - Ältere Stände in `PROJEKTSTAND.md`, `FAHRPLAN.md` und
-  `Referenz/ARCHITEKTUR.md` nennen noch 94 Tests; tatsächlich sind es 152.
+  `Referenz/ARCHITEKTUR.md` nennen noch 94 Tests; tatsächlich sind es 166
+  (Stand 29.08.2026).
 - `PROJEKTSTAND.md` und `FAHRPLAN.md` nennen die CFD-Validierung noch offen.
 - `Paper/README.md` sagt, der Aufsatz sei nicht kompiliert. Im Ordner liegen aber
   ein erfolgreiches LaTeX-Log und ein achtseitiges PDF vom 14.08.2026.

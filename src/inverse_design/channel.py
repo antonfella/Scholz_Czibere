@@ -387,6 +387,45 @@ class MeridionalContour:
                     and np.ptp(self.shroud_r) <= tol * max(np.max(self.shroud_r), 1.0))
 
 
+def _graded_zone(laenge: float, m: int, delta: float) -> np.ndarray:
+    """Knotenlagen 0..laenge einer Zone aus m Zellen, geometrisch gestuft.
+
+    Die erste Zelle (am Anschluss) hat die Weite delta*q, die weiteren wachsen
+    (oder schrumpfen) mit dem Faktor q, der so bestimmt wird, dass die Summe
+    die Zonenlaenge trifft. Damit schliesst die Schrittweite stetig an eine
+    Nachbarzone mit Zellweite delta an, statt dort zu springen -- q liegt
+    typisch bei 1,1 bis 1,3, waehrend der harte Blockstoss Spruenge um eine
+    Groessenordnung erzeugte.
+    """
+    if m < 1 or laenge <= 0.0 or delta <= 0.0:
+        raise ValueError("Zone braucht m >= 1, positive Laenge und Anschlussweite")
+    if m == 1:
+        return np.array([0.0, laenge])
+
+    k = np.arange(1, m + 1, dtype=float)
+
+    def rest(q: float) -> float:
+        with np.errstate(over="ignore"):
+            return float(delta * np.sum(q**k) - laenge)
+
+    lo, hi = 1.0, 1.0
+    while rest(lo) > 0.0:
+        lo *= 0.5
+    while rest(hi) < 0.0:
+        hi *= 2.0
+        if hi > 1e6:
+            break
+    for _ in range(90):
+        mid = 0.5 * (lo + hi)
+        if rest(mid) > 0.0:
+            hi = mid
+        else:
+            lo = mid
+    q = 0.5 * (lo + hi)
+    pos = np.concatenate([[0.0], np.cumsum(delta * q**k)])
+    return pos * (laenge / pos[-1])
+
+
 def bladed_mesh(
     contour: MeridionalContour,
     le_fraction: np.ndarray | float,
@@ -460,9 +499,18 @@ def bladed_mesh(
             raise ValueError("Kontur hat verschwindende Laenge")
 
         s_le, s_te = lef[j] * L, tef[j] * L
-        ein = np.linspace(0.0, s_le, n_xi_inlet)
+        # Schaufelzone gleichmaessig; Vor- und Nachlauf geometrisch gestuft, so
+        # dass die Zellweite an den Kanten stetig an die Schaufelzone
+        # anschliesst. Harte linspace-Bloecke erzeugten dort einen
+        # Schrittweitensprung, der mit der Schaufelaufloesung waechst (am Kranz
+        # des Reproduzierfalls x15) -- die Metrik am Kantenknoten degeneriert
+        # (alpha um Faktor ~30 zu klein) und der periodische Loeser antwortet
+        # mit wachsenden Stoerungen bis zum BackflowError. Befund und Messwerte:
+        # `Referenz/_vorauslegung/BEFUNDE.md`, Befund 2.
+        delta_blatt = (s_te - s_le) / (n_xi_blade - 1)
         blatt = np.linspace(s_le, s_te, n_xi_blade)
-        aus = np.linspace(s_te, L, n_xi_outlet)
+        ein = s_le - _graded_zone(s_le, n_xi_inlet - 1, delta_blatt)[::-1]
+        aus = s_te + _graded_zone(L - s_te, n_xi_outlet - 1, delta_blatt)
         s_ziel = np.concatenate([ein[:-1], blatt, aus[1:]])
 
         r[:, j] = np.interp(s_ziel, s, rl)

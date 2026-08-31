@@ -97,6 +97,11 @@ class Rechenoptionen:
     n_harmonics: int = 2
     max_iterations: int = 60
     glaettung: float = 0.0
+    # Skalierung des periodischen Anteils -- die offene Faktor-B-Frage
+    # (`src/inverse_design/periodic.py`, PROJEKTSTAND Abschnitt 6). False =
+    # publizierte Fassung (Auslieferungszustand), True = Fassung der
+    # Referenzimplementierung (Faktor 1/B). Nur fuer Vergleichsrechnungen.
+    referenz_normierung: bool = False
 
     @staticmethod
     def stufe(name: str) -> "Rechenoptionen":
@@ -220,37 +225,50 @@ class Drall:
 
     !!! MODELLGRENZE -- ZUERST LESEN !!!
     ------------------------------------
-    **Alles ausser ``"freiwirbel"`` ist vom zugrundeliegenden Modell nicht
-    gedeckt.** Sobald r*c_theta ueber die Spannweite veraendert wird, veraendert
-    sich die Zirkulation um die Schaufel, und dann geht **freie Wirbelstaerke**
-    ins Feld ab. Die Darstellung Omega = (grad rV_theta x grad alpha) * delta_p(alpha),
-    auf der das ganze Verfahren beruht, traegt aber **nur gebundene**
-    Wirbelstaerke.
+    Sobald r*c_theta ueber die Spannweite veraendert wird, veraendert sich die
+    Zirkulation um die Schaufel, und dann geht **freie Wirbelstaerke** ins Feld
+    ab. Die Grunddarstellung Omega = (grad rV_theta x grad alpha) * delta_p(alpha)
+    traegt nur gebundene Wirbelstaerke; spannweitig veraenderliche Arbeit ist
+    in allen vier Primaerquellen ausgeschlossen (Hawthorne & Tan 1984 II,
+    Borges 1990, Zangeneh 1991, Leguizamon & Avellan 2020;
+    `Referenz/GLEICHUNGSABGLEICH.md`).
 
-    `Referenz/GLEICHUNGSABGLEICH.md` haelt fest, dass spannweitig veraenderliche
-    Arbeit in **allen vier Quellen** ausgeschlossen ist (Hawthorne & Tan 1984 II,
-    Borges 1990, Zangeneh 1991, Leguizamon & Avellan 2020) und dass ihre
-    Aufhebung **keine Randbedingungsaenderung, sondern eine Modellerweiterung**
-    waere. Es fehlen dafuer:
+    **Stand der Modellerweiterung (Stufe A, verdrahtet):** Die mittlere
+    Stroemung traegt den konvektierten Wirbelanteil jetzt vollstaendig --
+    hergeleitet, an der unabhaengigen Bragg-Hawthorne-Referenz abgenommen
+    und in `run_design` verdrahtet (`Referenz/HERLEITUNG_FREIE_WIRBELSTAERKE.md`,
+    Abschn. 10; `src/inverse_design/vortex.py`). Damit deckt das Modell die
+    Variante (a) ab: veraenderlicher Eintrittsdrall, gleichfoermig drallfreier
+    Austritt. **Noch offen ist der periodische Anteil** unter konvektierter
+    Zustroem-Wirbelstaerke (F1-Rest): bis zur Klaerung gegen Dang & McCune 1984
+    rechnet der Loeser die dokumentierte Kandidatennaeherung "periodische
+    Quellen stromauf null, im Blatt unveraendert". Eine damit erzeugte
+    Geometrie ist deshalb **noch nicht freigabereif** -- Abnahme K3/K4/K5
+    stehen aus.
 
-    1. ein Term fuer die freie (abgehende) Wirbelstaerke in Omega;
-    2. die erweiterte Clebsch-Zerlegung und neue rechte Seiten fuer Phi;
-    3. die Wandbedingung in der allgemeinen Form HT84-II Gl. (22) -- die im
-       Loeser benutzte Kurzform df/dr = 0 gilt laut HT84 woertlich nur,
-       "if d(rV_theta)/dr is zero at the wall", also im Freiwirbelfall;
-    4. eine Aussage zum Austrittsverlust -- Zangeneh 1991 nennt die Vermeidung
-       der Wirbelschleppen ausdruecklich als Mittel, "to reduce the exit kinetic
-       energy loss".
+    Die drei Familien:
 
-    **Woran man es merkt:** die Drehmomentbilanz auf beiden Wegen -- der
-    schaerfste Selbsttest des Verfahrens -- reisst. MHN-1680 (Freiwirbel) liegt
-    bei 0,37 %; mit r*c_theta ~ r sind es 6,5 %, mit r^1,5 schon 11 %. Das ist
-    **kein numerischer Fehler, sondern der fehlende Wirbelanteil**.
+    * ``"freiwirbel"`` -- Voreinstellung, der voll belegte Pfad (bitidentisch
+      zur ausgelieferten MHN-1680-Auslegung, Modellerweiterung inaktiv).
+    * ``"nabenentlastung"`` -- der **Entwurfspfad der Modellerweiterung**:
+      glatte Absenkung des Eintrittsdralls zur Nabe mit **Randabflachung**
+      (d(r*c_theta)/dn = 0 an Nabe und Kranz, Abnahmekriterium K6 -- ohne sie
+      laege eine Wirbelschicht in der Wand). Aktiviert das Wirbelmodell
+      automatisch.
+    * ``"exponent"`` -- **Diagnose, keine Auslegung**: (r/r_m)^a hat an beiden
+      Waenden endliche Steigung und verletzt damit K6. Die Option zeigt,
+      welche Verteilung eine sonst nicht rechenbare Maschine rechenbar machen
+      wuerde; das Wirbelmodell bleibt hier voreingestellt **aus** (bitgleiches
+      Verhalten wie vor der Erweiterung) und laesst sich fuer Messzwecke mit
+      ``wirbelmodell=True`` zuschalten.
 
-    Die Option bleibt hier, weil sie zeigt, *welche* Verteilung eine sonst nicht
-    rechenbare Maschine rechenbar machen wuerde -- als Diagnose, nicht als
-    Auslegungswerkzeug. Wer damit eine Geometrie erzeugt und an eine CFD gibt,
-    verlaesst den belegten Bereich des Verfahrens.
+    **Woran man den fehlenden Wirbelanteil merkt** (Basismessung 29.08.2026,
+    vor der Erweiterung): der Riss sitzt vollstaendig im **periodischen
+    Anteil** des Druckintegrals (Kennzahl "Linearisierungsrest", bei
+    r*c_theta ~ r etwa -7 %); der mittlere Anteil trifft die dPsi-gewichtete
+    Drallbilanz weiterhin auf < 0,1 % -- er prueft Kontinuitaet und Quadratur,
+    nicht die Wirbelphysik. Abnahmemass der Modellerweiterung ist deshalb der
+    periodische Rest, nicht die Gesamtabweichung (Befund 4, aufgeloest).
 
     Warum das eine Eingabe sein muss
     --------------------------------
@@ -288,25 +306,63 @@ class Drall:
     und wuerde die Eulersche Drehmomentbilanz verletzen.
     """
 
-    verteilung: str = "freiwirbel"     # freiwirbel | exponent
-    exponent: float = 0.0              # r*c_theta ~ r**exponent
+    verteilung: str = "freiwirbel"     # freiwirbel | exponent | nabenentlastung
+    exponent: float = 0.0              # exponent: r*c_theta ~ r**exponent
+    entlastung: float = 0.30           # nabenentlastung: relative Absenkung an der Nabe
+    breite: float = 1.0                # nabenentlastung: Spannweitenanteil der Zone
+    # None = automatisch: an bei "nabenentlastung", aus bei "freiwirbel" und
+    # "exponent" (letzteres bleibt damit bitgleich zur Diagnose vor der
+    # Erweiterung); True/False erzwingt -- True bei "exponent" nur fuer
+    # Messzwecke (K4-Basisvergleich), die Verteilung verletzt K6.
+    wirbelmodell: bool | None = None
 
-    VERTEILUNGEN = ("freiwirbel", "exponent")
+    VERTEILUNGEN = ("freiwirbel", "exponent", "nabenentlastung")
+
+    @property
+    def aktiviert_wirbelmodell(self) -> bool:
+        """Ob `run_design` mit der Modellerweiterung (Stufe A) rechnet."""
+        if self.wirbelmodell is not None:
+            return bool(self.wirbelmodell)
+        return self.verteilung == "nabenentlastung"
 
     def pruefen(self) -> list[str]:
         m = []
         if self.verteilung not in self.VERTEILUNGEN:
-            m.append("Drallverteilung muss 'freiwirbel' oder 'exponent' sein")
+            m.append("Drallverteilung muss eine von %s sein"
+                     % (", ".join(self.VERTEILUNGEN),))
         if self.verteilung == "exponent" and not -2.0 <= self.exponent <= 3.0:
             m.append("Drallexponent muss zwischen -2 und 3 liegen")
+        if self.verteilung == "nabenentlastung" and not 0.0 <= self.entlastung < 1.0:
+            m.append("Nabenentlastung muss zwischen 0 (einschliesslich) und 1 "
+                     "(ausschliesslich) liegen")
+        if self.verteilung == "nabenentlastung" and not 0.1 <= self.breite <= 1.0:
+            m.append("Entlastungszone muss zwischen 0,1 und 1,0 der "
+                     "Spannweite liegen")
         return m
 
     def profil(self, r: np.ndarray, rcu_soll: float) -> np.ndarray:
         """Eintrittsdrall je Spannweite, auf die geforderte Arbeit normiert."""
         r = np.asarray(r, dtype=float)
-        if self.verteilung == "freiwirbel" or self.exponent == 0.0:
+        if self.verteilung == "nabenentlastung":
+            if self.entlastung == 0.0:
+                return np.full_like(r, float(rcu_soll))
+            # Glatte Stufe mit Nullsteigung an beiden Waenden (K6):
+            # Nabe auf (1 - entlastung) des Aussenniveaus abgesenkt.
+            # ``breite`` begrenzt die Entlastungszone auf den nabenseitigen
+            # Spannweitenanteil; oberhalb bleibt das Profil flach auf dem
+            # Aussenniveau (breite = 1: Rampe ueber die volle Spannweite).
+            # Eine Vollspannweiten-Rampe schiebt nach der Normierung Arbeit
+            # ueber das Freiwirbelniveau hinaus an den Kranz -- beim
+            # K5-Erstentwurf +17 % mit invertierter Umschlingung (Kranz 72,
+            # Nabe 18 Grad); das Problem aus Befund 1 sitzt aber nur an der
+            # Nabe, also gehoert auch die Entlastung dorthin.
+            span = (r - r.min()) / (r.max() - r.min())
+            zone = np.clip(span / float(self.breite), 0.0, 1.0)
+            form = 1.0 - float(self.entlastung) * (1.0 - idx.quintic_step(zone))
+        elif self.verteilung == "freiwirbel" or self.exponent == 0.0:
             return np.full_like(r, float(rcu_soll))
-        form = (r / r.mean()) ** float(self.exponent)
+        else:
+            form = (r / r.mean()) ** float(self.exponent)
         # durchflussgewichtet normieren (c_m konstant angenommen -> Gewicht r)
         s = np.linspace(0.0, 1.0, r.size)
         mittel = np.trapezoid(form * r, s) / np.trapezoid(r, s)
@@ -332,6 +388,13 @@ class Kanten:
     Axialpumpen-Korrelation und fuer Wasserturbinen nicht anwendbar --
     `Literatur/Kaplan_Auslegung/README.md`.
 
+    ``phi_r_grad`` darf auch ein **Dreier-Tupel (Nabe, Mitte, Kranz)** sein --
+    dann wird wie bei der Belastung glatt ueber die Spannweite geblendet
+    (3s^2 - 2s^3, Entscheidung D7/D8). Noetig ist das, sobald der Spannwinkel
+    aus einer Auftriebsbeiwert-Vorgabe kommt: die Nabe verlangt bei kleinem
+    Nabenverhaeltnis deutlich mehr Umschlingung als der Kranz, ein Skalar kann
+    das nicht abbilden.
+
     **Genauigkeit:** die Sehne folgt der Vorlage auf rund 1 %, die daraus
     abgeleitete **Kantenlage** aber nur auf rund 10 %. Grund ist der Hebel der
     Staffelung -- ein Staffelungsfehler von 2 Grad wirkt am Kranz mit 1,5 % auf
@@ -348,17 +411,32 @@ class Kanten:
     """
 
     quelle: str = "vorlage"                # vorlage | spannwinkel
-    phi_r_grad: float = 66.5
+    phi_r_grad: float | tuple = 66.5       # Skalar oder (Nabe, Mitte, Kranz)
     hk_anteil: float | None = None         # Bogenlaengenanteil der Hinterkante
 
     QUELLEN = ("vorlage", "spannwinkel")
+
+    def phi_profil(self, eta: np.ndarray) -> np.ndarray:
+        """Spannwinkel je Spannweite [Grad] -- Skalar oder glatt geblendetes Tripel."""
+        w = np.atleast_1d(np.asarray(self.phi_r_grad, dtype=float))
+        eta = np.asarray(eta, dtype=float)
+        if w.size == 1:
+            return np.full_like(eta, w[0])
+        nabe, mitte, kranz = w
+        s = np.where(eta <= 0.5, eta / 0.5, (eta - 0.5) / 0.5)
+        g = 3.0 * s**2 - 2.0 * s**3
+        return np.where(eta <= 0.5, nabe + (mitte - nabe) * g,
+                        mitte + (kranz - mitte) * g)
 
     def pruefen(self) -> list[str]:
         m = []
         if self.quelle not in self.QUELLEN:
             m.append("Kantenquelle muss 'vorlage' oder 'spannwinkel' sein")
         if self.quelle == "spannwinkel":
-            if not 5.0 < self.phi_r_grad < 179.0:
+            w = np.atleast_1d(np.asarray(self.phi_r_grad, dtype=float))
+            if w.size not in (1, 3):
+                m.append("Spannwinkel muss Skalar oder Tripel (Nabe, Mitte, Kranz) sein")
+            elif not np.all((5.0 < w) & (w < 179.0)):
                 m.append("Schaufelspannwinkel muss zwischen 5 und 179 Grad liegen")
             if self.hk_anteil is not None and not 0.05 < self.hk_anteil < 1.0:
                 m.append("Anteil der Hinterkante muss echt zwischen 0,05 und 1,0 "
@@ -384,6 +462,15 @@ class Ergebnis:
     dp: np.ndarray
     moment_druck: float
     moment_euler: float
+    # Zerlegung des Druckintegrals (Befund 4, aufgeloest am 29.08.2026):
+    # der mittlere Anteil ist ueber die Stromfunktion exakt an die Drallbilanz
+    # gekoppelt und muss sie treffen (< 0,1 % beobachtet) -- das ist der
+    # scharfe Wächter. Der periodische Anteil ist der Rest zweiter Ordnung
+    # der linearisierten periodischen Rechnung; er waechst etwa quadratisch
+    # mit der Belastung (MHN: -0,25 %, H15-Fall: +4 %) und ist prinzipbedingt,
+    # kein Geometriefehler (AGARD-Abnahme).
+    moment_druck_mittel: float = 0.0
+    moment_druck_periodisch: float = 0.0
 
     @property
     def leistung(self) -> float:
@@ -399,6 +486,11 @@ class Ergebnis:
             "Moment (Drall) [Nm]": self.moment_euler,
             "Abweichung [%]": 100 * abs(self.moment_druck - self.moment_euler)
                               / max(abs(self.moment_euler), 1e-12),
+            "Abweichung mittlerer Anteil [%]": 100
+                * abs(self.moment_druck_mittel - self.moment_euler)
+                / max(abs(self.moment_euler), 1e-12),
+            "Linearisierungsrest [%]": 100 * self.moment_druck_periodisch
+                / max(abs(self.moment_euler), 1e-12),
             "Leistung [kW]": self.leistung / 1000.0,
             "max |dp| [kPa]": np.max(np.abs(self.dp)) / 1000.0,
             "Austrittsdrall max": float(np.max(np.abs(self.swirl[self.te]))),
@@ -428,13 +520,14 @@ def kanten_aus_spannwinkel(bp: Betriebspunkt, kontur, kanten: Kanten,
     eta = np.linspace(0.0, 1.0, n_eta)
     linien = [kontur.span_line(e) for e in eta]
     laenge = np.array([s[-1] for _r, _z, s in linien])
+    phi = kanten.phi_profil(eta)
 
     def sehne(tef):
         """Meridionale Sehne je Spannweite bei angenommener Hinterkantenlage."""
         r_te = np.array([np.interp(t * s[-1], s, r_l)
                          for (r_l, _z, s), t in zip(linien, np.broadcast_to(tef, (n_eta,)))])
         _l, l_m, _b = idx.chord_from_span_angle(
-            r_te, kanten.phi_r_grad, bp.c_m, bp.omega, bp.rcu_ein, 0.0)
+            r_te, phi, bp.c_m, bp.omega, bp.rcu_ein, 0.0)
         return l_m
 
     if kanten.hk_anteil is None:
@@ -535,7 +628,9 @@ def entwerfen(bp: Betriebspunkt, bel: Belastung, opt: Rechenoptionen,
                              bp.q, le_index=le, te_index=te,
                              n_harmonics=opt.n_harmonics,
                              max_iterations=opt.max_iterations,
-                             smoothing=opt.glaettung)
+                             smoothing=opt.glaettung,
+                             reference_normalisation=opt.referenz_normierung,
+                             free_vorticity=drall.aktiviert_wirbelmodell)
         return ext, swirl, erg
 
     ext, swirl, erg = _rechnen(rcu)
@@ -547,10 +642,19 @@ def entwerfen(bp: Betriebspunkt, bel: Belastung, opt: Rechenoptionen,
     # Prozent daneben. Ein zweiter Durchlauf mit der **tatsaechlichen**
     # Durchflussgewichtung korrigiert das. Beim Freiwirbel ist das Profil
     # konstant und der Schritt entfaellt -- MHN-1680 rechnet unveraendert.
-    if drall.verteilung != "freiwirbel" and drall.exponent != 0.0:
-        g = erg.mean.c_z[le] * erg.blockage[le] * mesh.r[le]
-        ist = float(np.trapezoid(rcu * g, mesh.eta) / np.trapezoid(g, mesh.eta))
-        if ist > 0.0:
+    if float(np.ptp(rcu)) > 1e-12 * abs(bp.rcu_ein):
+        # Mit aktivem Wirbelmodell verschiebt sich die Durchflussgewichtung
+        # in jeder Runde mit (Stufe-A-Umverteilung von c_z); eine Runde laesst
+        # dann noch ~1 % Leistungsfehler stehen -- iterieren bis < 0,1 %.
+        # Der Exponent-Diagnosepfad bleibt bei einer Runde (dokumentierte
+        # Basismessungen, Befund 4).
+        runden = 3 if drall.aktiviert_wirbelmodell else 1
+        for _ in range(runden):
+            g = erg.mean.c_z[le] * erg.blockage[le] * mesh.r[le]
+            ist = float(np.trapezoid(rcu * g, mesh.eta)
+                        / np.trapezoid(g, mesh.eta))
+            if ist <= 0.0 or abs(ist / bp.rcu_ein - 1.0) < 1e-3:
+                break
             rcu = rcu * (bp.rcu_ein / ist)
             ext, swirl, erg = _rechnen(rcu)
 
@@ -562,13 +666,27 @@ def entwerfen(bp: Betriebspunkt, bel: Belastung, opt: Rechenoptionen,
                                  c_r_bl, c_z_bl, erg.blockage, bp.b, RHO,
                                  blade_region=ber)
     md = idx.torque_from_pressure(mesh, dp, bp.b, le, te)
+    # Zerlegung (Befund 4): dp ist linear in den Geschwindigkeiten, der
+    # mittlere Anteil laesst sich also getrennt integrieren; der periodische
+    # ist die Differenz. Nur der mittlere Anteil muss die Drallbilanz treffen.
+    dp_mittel = idx.pressure_difference(mesh, swirl, erg.mean.c_r,
+                                        erg.mean.c_z, np.zeros(mesh.shape),
+                                        np.zeros(mesh.shape), erg.blockage,
+                                        bp.b, RHO, blade_region=ber)
+    md_mittel = idx.torque_from_pressure(mesh, dp_mittel, bp.b, le, te)
     # Die Drallbilanz braucht **durchflussgewichtete** Mittelwerte. Ein
     # arithmetisches Spannweitenmittel ist nur bei konstantem Drall richtig und
     # verfaelscht das Moment, sobald r*c_theta ueber die Spannweite veraendert
-    # wird. Gewichtet wird mit dem tatsaechlichen Meridiandurchsatz c_z * r.
+    # wird. Gewichtet wird mit dPsi -- dem tatsaechlichen Volumenstrom
+    # zwischen zwei Eta-Knoten; Versperrung und Schraeglage der Linie stecken
+    # vollstaendig in Psi. Mit dieser Gewichtung zerfaellt das Randintegral
+    # der Stromfunktions-Identitaet exakt (Befund 4). Bei konstantem Drall
+    # (Freiwirbel) ist sie mit jeder Gewichtung identisch -- MHN-1680
+    # rechnet unveraendert.
     def _mittel(feld, i):
-        g = erg.mean.c_z[i] * mesh.r[i]
-        return float(np.trapezoid(feld[i] * g, mesh.eta) / np.trapezoid(g, mesh.eta))
+        dpsi = np.diff(erg.mean.psi[i])
+        werte = 0.5 * (feld[i, 1:] + feld[i, :-1])
+        return float(np.sum(werte * dpsi) / np.sum(dpsi))
 
     me = idx.torque_from_euler(RHO, bp.q, _mittel(swirl, le), _mittel(swirl, te))
 
@@ -579,7 +697,9 @@ def entwerfen(bp: Betriebspunkt, bel: Belastung, opt: Rechenoptionen,
                                     d1(erg.f, mesh.xi, axis=0),
                                     d1(erg.f, mesh.eta, axis=1))
     return Ergebnis(bp, opt, mesh, erg, le, te, t_n, t_th, swirl, ext,
-                    vorl, span_v, dp, md, me)
+                    vorl, span_v, dp, md, me,
+                    moment_druck_mittel=md_mittel,
+                    moment_druck_periodisch=md - md_mittel)
 
 
 def schaufelflaechen(e: Ergebnis):

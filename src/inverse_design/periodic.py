@@ -142,6 +142,7 @@ def solve_periodic(
     *,
     check_resolution: bool = True,
     reference_normalisation: bool = False,
+    source_region: np.ndarray | None = None,
 ) -> PeriodicFlow:
     """Periodischen Anteil loesen und die Geschwindigkeit an der Schaufel bilden.
 
@@ -154,23 +155,53 @@ def solve_periodic(
     Die Pruefung laesst sich abschalten, aber nicht stillschweigend umgehen --
     stille Begrenzer sind nach `Referenz/ARCHITEKTUR.md` unzulaessig.
 
-    ``reference_normalisation`` -- UNGEKLAERTE FRAGE, siehe
-    `Referenz/ORAKELABGLEICH.md`, Ergebnis 6
+    ``source_region`` -- Maske gegen Phantomquellen (Modellerweiterung freie
+    Wirbelstaerke, Stufe A; Codestelle 1 der Bestandssichtung in
+    `Referenz/HERLEITUNG_FREIE_WIRBELSTAERKE.md`, Abschn. 4)
+    -------------------------------------------------------------------------
+    ``None`` (Voreinstellung) wertet die Quellterme wie bisher auf dem ganzen
+    Gitter aus -- beim Freiwirbel korrekt, weil grad(rCtheta) ausserhalb des
+    Blattes verschwindet. Bei spannweitig veraenderlichem Drall setzt das
+    konstant fortgesetzte f ausserhalb des Blattes Schichten fort, die es dort
+    nicht gibt; die Maske schaltet die rechten Seiten dort ab.
+
+    **Secondary-Flow-Approximation (publiziert und konsistent):** "Quellen
+    stromauf null, im Blatt unveraendert" ist die Naeherungsstufe von
+    Zangeneh 1996 (J. Turbomach. 118(2), 385-393, Gl. 6/A9; Faksimile
+    `Literatur/95_...pdf`): die konvektierte Zustroem-Wirbelstaerke steckt
+    vollstaendig im axialsymmetrischen Term (grad I x grad tau) -- beide
+    Groessen von der **mittleren** Stroemung konvektiert -- und traegt daher
+    keine periodischen Quellen; der Z96-Appendix beweist, dass gerade diese
+    Mittelung die Clebsch-Darstellung konsistent macht (Abgleich:
+    `Referenz/HERLEITUNG_FREIE_WIRBELSTAERKE.md`, Abschn. 13). Bewusst
+    vernachlaessigt ist die Verzerrung der Bernoulli-/Rothalpie-Flaechen
+    durch die Sekundaergeschwindigkeiten (Grenze der Naeherung, Abschn.
+    13.5). Stromab ist grad(rCtheta) bei drallfreiem Austritt ohnehin null,
+    dort ist die Maske folgenlos.
+
+    ``reference_normalisation`` -- ENTSCHIEDEN am 29.08.2026: publizierte
+    Fassung, siehe `Referenz/AGARD_ABNAHME.md`, Schritt 4
     -------------------------------------------------------------------------
     Die veroeffentlichten Gleichungen (Borges Gl. 10a/11a, LA20 Gl. 11 und 30)
     und eine eigene Herleitung aus der Fourier-Entwicklung ergeben die rechten
     Seiten **ohne** zusaetzlichen Faktor. Die Referenzimplementierung traegt
     dagegen ein 1/B; ihr Potential ist damit um die Schaufelzahl kleiner.
 
-    Der physikalische Prueffall widerspricht der Herleitung: die Drallbilanz
-    des Drehmoments faellt mit der Skalierung der Referenz deutlich besser aus
-    (-0,8 % gegen -4,8 %). Die Frage ist damit **offen**.
+    Der Schiedsspruch fiel im 2D-Grenzfall gegen die unabhaengige
+    Schlichting-Gitteranalyse (AGARD-AG-220, verifiziert am publizierten
+    Rechenbeispiel): bei t/l = 0,75, beta_S = 60 Grad liefert die mit der
+    publizierten Skalierung entworfene Skelettlinie die Sollumlenkung auf
+    +0,36 %, die 1/B-Fassung verfehlt um -20,8 % -- die klassische
+    Minderumlenkung einer praktisch unkorrigierten Woelbung
+    (Plattengitterfaktor dort: 0,535). Dauertest:
+    `tests/test_schlichting.py::test_schiedsspruch_faktor_b_diskriminiert`.
 
-    Voreinstellung ist die veroeffentlichte Fassung (kein Faktor), weil sie aus
-    drei unabhaengigen Quellen uebereinstimmend belegt ist. Mit ``True`` wird
-    die Fassung der Referenzimplementierung gerechnet. Entschieden werden soll
-    die Frage durch den 2D-Grenzfall gegen AGARD-AG-220, wo die Wirkung der
-    endlichen Schaufelzahl unmittelbar messbar ist.
+    Das frueher dagegen gehaltene Drehmomentbilanz-Indiz (Drallbilanz schliesst
+    mit 1/B besser) ist damit als irrefuehrend erwiesen; seine Ursache ist ein
+    eigener offener Punkt (`Referenz/_vorauslegung/BEFUNDE.md`, Befund 4).
+
+    ``True`` rechnet weiterhin die Fassung der Referenzimplementierung -- nur
+    noch fuer Vergleichs- und Diagnosezwecke.
     """
     if n_blades < 1:
         raise ValueError("Schaufelzahl muss positiv sein")
@@ -190,6 +221,9 @@ def solve_periodic(
     mu_t, nu_t = periodic_coefficients(m, mesh.r)
     lap_swirl = _curvilinear_laplacian(mesh, swirl)
     zeta = _zeta(mesh, swirl, wrap_angle)
+    if source_region is not None:
+        lap_swirl = np.where(source_region, lap_swirl, 0.0)
+        zeta = np.where(source_region, zeta, 0.0)
 
     bc = Boundaries(
         xi_min=BoundaryCondition("dirichlet", 0.0),

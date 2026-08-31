@@ -12,6 +12,54 @@ wo wir sind.
 > [`ONBOARDING.md`](ONBOARDING.md), die Messwerte und Vorbehalte in
 > [`CFD/CFD_ERGEBNIS.md`](CFD/CFD_ERGEBNIS.md).
 
+## Nachtrag 28./29.08.2026 — Vorauslegung, Faktor B entschieden, neue Zielmaschine
+
+Zwei Arbeitstage mit erheblichem Fortschritt und einer geschlossenen Grundsatzfrage;
+die vollständige Übergabe für die nächste Sitzung steht in
+[`UEBERGABE_2026-08-29.md`](UEBERGABE_2026-08-29.md). In Kürze:
+
+- **Die Kette (Q, H, n) → Geometrie existiert** (`Referenz/_vorauslegung/`):
+  D_a aus der de-Siervo-Korrelation (Original beschafft, digitalisiert, verifiziert —
+  trifft MHN-1680 auf +1,1 %), Schaufelzahl und spannweitiges Spannwinkelprofil aus
+  c_L-Zielen, Kantenlage daraus, Export. Demonstriert an H = 15 m / Q = 21 m³/s /
+  n = 180 min⁻¹.
+- **Faktor B ist ENTSCHIEDEN** — die AGARD-Abnahme wurde vollständig durchgeführt
+  (Schlichting-Analyse implementiert, dreistufig am publizierten Beispiel verifiziert):
+  die **publizierte Skalierung ist richtig** (+0,36 % Umlenkungsresiduum gegen −20,8 %
+  der 1/B-Fassung). Auslieferungszustand bestätigt; die Drehmomentbilanz ist als
+  Skalierungs-Schiedsrichter widerlegt (`Referenz/AGARD_ABNAHME.md`, Schritt 4).
+- **Gitterfehler gefunden und behoben:** harte Blocknähte in `bladed_mesh` ließen den
+  periodischen Löser bei feiner Sehnenauflösung divergieren (BackflowError); jetzt
+  geometrisch gestufte Zonen mit Testwächter. Der MHN-Pfad (`axial_bladed_mesh`)
+  blieb bitidentisch unberührt.
+- **Neue Modellgrenze, sauber belegt:** die neue Zielmaschine wird mit ν = 0,45 gebaut
+  (Hausstandard); an ihrem Betriebspunkt ist der Freiwirbel an der Nabe nicht
+  darstellbar — echte Physik, kein Artefakt. Entschieden: **Modellerweiterung freie
+  Wirbelstärke** (kein Verbiegen, keine Kalibrierung an der gebauten Maschine).
+- **Befund 4 (Drehmomentbilanz-Lücke ~4 %) ist AUFGELÖST:** die Lücke sitzt
+  vollständig im periodischen Anteil des Druckintegrals und ist der
+  **Linearisierungsrest zweiter Ordnung** (wächst ~quadratisch mit der Belastung);
+  Kantenbeiträge, fehlende Harmonische, Dickenkopplung und Gewichtung sind
+  experimentell ausgeschlossen (`Referenz/_vorauslegung/BEFUNDE.md`). Die Bilanz ist
+  als Abnahmeinstrument repariert: `kern` weist „Abweichung mittlerer Anteil"
+  (Wächter, ≤ 0,2 % in allen Fällen) und „Linearisierungsrest" getrennt aus;
+  beim Exponent-Drall (fehlende freie Wirbelstärke) trägt der Rest −7,1 % —
+  dort misst die Modellerweiterung ihren Fortschritt.
+- **Modellerweiterung freie Wirbelstärke ist GESTARTET** (29.08.2026, Abend):
+  `Referenz/HERLEITUNG_FREIE_WIRBELSTAERKE.md` — Bestandssichtung (keine fertige
+  Formulierung in der Literatur im Haus; zu beschaffen: Dang & McCune 1984,
+  ICIDES-I), sieben Codestellen der Freiwirbel-Annahme benannt, Abnahmekriterien
+  K1–K6 vor der ersten Codezeile festgelegt. Die **mittlere Strömung ist fertig
+  hergeleitet** (ω̄_θ = Schichtterm − r·dĪ/dψ; außerhalb Bragg-Hawthorne; an
+  VK/HK stetig; Freiwirbel-Grenzfall termgleich) und als Löser-Baustein
+  implementiert (`solve_mean_flow`, Voreinstellung bitidentisch), abgenommen
+  gegen den unabhängigen Referenzlöser `Referenz/_wirbel/bragg_hawthorne.py`
+  (< 2e-4). Offen: periodischer Anteil unter konvektierter Wirbelstärke,
+  K3-Referenz, Verdrahtung in `run_design`/`kern`.
+- Entscheidungen D13–D16 und die vereinbarte Arbeitsreihenfolge: siehe Übergabe.
+- Stand der Prüfungen: **166 Tests grün** (vorher 152), MHN-Freigabelauf unverändert
+  reproduziert. Clean-Room-Regel (D4) am 29.08.2026 ausdrücklich bestätigt.
+
 ---
 
 ## 1. In einem Absatz

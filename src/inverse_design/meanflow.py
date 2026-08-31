@@ -117,6 +117,10 @@ def solve_mean_flow(
     discharge: float,
     *,
     blockage_on_rhs: bool = True,
+    extra_vorticity: np.ndarray | None = None,
+    sheet_region: np.ndarray | None = None,
+    psi_inlet: np.ndarray | None = None,
+    psi_outlet: np.ndarray | None = None,
 ) -> MeanFlow:
     """Umfangsgemittelte Stroemung loesen.
 
@@ -127,6 +131,27 @@ def solve_mean_flow(
     blockage : Blockagefaktor Bf
     discharge : Volumenstrom Q
     blockage_on_rhs : ob Bf in den Quellterm eingeht -- siehe Modulkopf.
+
+    Erweiterung freie Wirbelstaerke (HERLEITUNG_FREIE_WIRBELSTAERKE.md,
+    Abschn. 10; alle vier Parameter voreingestellt auf das bisherige
+    Verhalten -- der Freiwirbelpfad bleibt bitidentisch):
+
+    extra_vorticity : zusaetzliche axialsymmetrische Umfangswirbelstaerke
+        omega_theta (physikalisch, 1/s) -- der konvektierte Anteil
+        -r*dI/dpsi im Schaufelbereich bzw. die Bragg-Hawthorne-Form
+        s*s'(psi)/r - r*H'(psi) ausserhalb. Geht wie der Schichtterm mit
+        -r*Bf in die rechte Seite ein.
+    sheet_region : Maske, wo der Schichtterm (gebundene Wirbelstaerke)
+        wirkt. ``None`` heisst ueberall -- beim Freiwirbel ist er
+        ausserhalb des Blattes ohnehin null. Bei konvektiertem Drall
+        s = s(psi) wuerde der Schichtterm ausserhalb mit dem dort nur
+        fortgesetzten f Phantomquellen bilden (Codestelle 1) -- die Maske
+        schaltet ihn dort ab.
+    psi_inlet, psi_outlet : Dirichlet-Profile fuer Ein- und Austritt
+        (Laenge n_eta). ``None`` heisst wie bisher gleichfoermige
+        Normalgeschwindigkeit -- bei rotationsbehafteter Zustroemung ist
+        stattdessen das voll ausgebildete Profil der Referenzgleichung
+        vorzugeben (`Referenz/_wirbel/bragg_hawthorne.py`).
     """
     m = mesh.metric
     r = mesh.r
@@ -141,12 +166,26 @@ def solve_mean_flow(
     f_xi = d1(wrap_angle, mesh.xi, axis=0)
     f_eta = d1(wrap_angle, mesh.eta, axis=1)
 
-    vorfaktor = -r * m.jacobian * (blockage if blockage_on_rhs else 1.0)
+    bf_rhs = blockage if blockage_on_rhs else 1.0
+    vorfaktor = -r * m.jacobian * bf_rhs
     rhs = vorfaktor * (swirl_xi * f_eta - swirl_eta * f_xi)
+    if sheet_region is not None:
+        rhs = np.where(sheet_region, rhs, 0.0)
+    if extra_vorticity is not None:
+        # physikalische Wirbelstaerke: ohne Jacobi-Faktor, denn der steckt
+        # oben nur in der Umrechnung der krummlinigen Klammer auf
+        # (s_r f_z - s_z f_r) = omega_theta der Schichten.
+        rhs = rhs - r * bf_rhs * extra_vorticity
 
     bc = Boundaries(
-        xi_min=BoundaryCondition("dirichlet", _boundary_psi(mesh, blockage, discharge, 0)),
-        xi_max=BoundaryCondition("dirichlet", _boundary_psi(mesh, blockage, discharge, -1)),
+        xi_min=BoundaryCondition(
+            "dirichlet",
+            _boundary_psi(mesh, blockage, discharge, 0)
+            if psi_inlet is None else np.asarray(psi_inlet, dtype=float)),
+        xi_max=BoundaryCondition(
+            "dirichlet",
+            _boundary_psi(mesh, blockage, discharge, -1)
+            if psi_outlet is None else np.asarray(psi_outlet, dtype=float)),
         eta_min=BoundaryCondition("dirichlet", 0.0),
         eta_max=BoundaryCondition("dirichlet", discharge / (2.0 * np.pi)),
     )

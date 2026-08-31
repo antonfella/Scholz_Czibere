@@ -70,6 +70,11 @@ __all__ = [
     "phase_step",
     "BackflowError",
     "PhaseResolutionError",
+    # Schicht 4c -- freie Wirbelstaerke (Stufe A)
+    "ConvectedSwirl",
+    "convected_vorticity",
+    "fully_developed_psi",
+    "quintic_step",
     # Schicht 5 -- Iteration
     "run_design",
     "smooth_spanwise",
@@ -117,6 +122,12 @@ from .loads import (  # noqa: E402
     torque_from_pressure,
 )
 from .meanflow import solve_mean_flow  # noqa: E402
+from .vortex import (  # noqa: E402
+    ConvectedSwirl,
+    convected_vorticity,
+    fully_developed_psi,
+    quintic_step,
+)
 from .periodic import (  # noqa: E402
     PhaseResolutionError,
     max_harmonics,

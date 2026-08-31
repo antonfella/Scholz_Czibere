@@ -1,0 +1,120 @@
+BESORGUNGSLISTE  --  Stand 30.08.2026
+================================================
+Aenderungen 30.08.2026: [2a] ist NICHT beschaffbar (Anwender-Feststellung);
+Ersatzweg: [2c] ist verifiziert (exakte Referenz unten) und uebernimmt die
+hoechste Prioritaet der Modellerweiterung -- es ist ein regulaerer
+ASME-Zeitschriftenaufsatz und traegt laut Abstract genau das fehlende
+Modellstueck ("Secondary Flow Approximation": Bernoulli-Flaechen von der
+umfangsgemittelten Stroemung konvektiert). Neu [2d] als leicht beschaffbare
+Zweitquelle.
+
+Konsolidiert aus Literatur/Kaplan_Auslegung/BESCHAFFUNGSLISTE.md (Vorauslegung)
+und Referenz/HERLEITUNG_FREIE_WIRBELSTAERKE.md, Abschn. 8 (freie Wirbelstaerke).
+Bereits erledigt: de Siervo Teil 1+2 (93_/94_), ESHA-Leitfaden (92_).
+
+
+1) SUBITO-SAMMELBESTELLUNG an die TIB Hannover  [hoechste Prioritaet]
+---------------------------------------------------------------------
+Zeitschrift: International Water Power & Dam Construction
+ISSN 0306-400X, ZDB-ID 011050306, TIB-Signatur: ZA 1849, Haus 2 (ISIL DE-89)
+
+  [1a] Schweiger, F.; Gregori, J.:
+       "Developments in the design of Kaplan turbines"
+       Water Power & Dam Construction 39 (1987), Heft 11 (November), S. 16-20
+       -> laut Uebergabe evtl. schon bestellt ("subito-Bestellung laeuft") -
+          vor Neubestellung Eingang pruefen
+
+  [1b] Lugaresi, A.; Massa, A.:
+       "Kaplan turbines: design trends in the last decade"
+       Water Power & Dam Construction 40 (1988), Heft 5 (Mai), S. 12-17
+       -> dito, evtl. schon unterwegs
+
+  [1c] Thomann, R.: "Die Wasserturbinen und Turbinenpumpen", Wittwer, Stuttgart
+       NUR Seitenkopien: Teil 2, 2. Aufl. (1931), S. 99 (primaer; Nabenverhaeltnis,
+       Meridiankonstruktion); sekundaer Teil 2 S. 160 und Teil 1, 3. Aufl. (1924), S. 93
+       TIB-Signaturen: Teil 2: a 9369(2),2   Teil 1: a 9369(1),3
+       -> dito, evtl. schon unterwegs
+
+Zweck: Haertung der D_a-/nu-Korrelationen der Vorauslegung (Luecke 2.1).
+
+
+2) MODELLERWEITERUNG FREIE WIRBELSTAERKE  [hohe Prioritaet]
+---------------------------------------------------------------------
+  [2c] ERLEDIGT - IM HAUS UND EINGEARBEITET (30.08.2026):
+       Zangeneh, M.:
+       "Inverse Design of Centrifugal Compressor Vaned Diffusers in
+        Inlet Shear Flows"
+       ASME Journal of Turbomachinery 118 (1996), Heft 2, S. 385-393
+       DOI 10.1115/1.2836653 (Erstfassung ASME-Paper 94-GT-144)
+       Ablage: Literatur/95_Zangeneh_1996_Inverse-Design-Vaned-
+       Diffusers-Inlet-Shear-Flows_JTM-118-385.pdf
+       Ergebnis: F1 und F6 auf SFA-Niveau geklaert -- unsere
+       Kandidatennaeherung IST die (im Z96-Appendix konsistent
+       bewiesene) Secondary-Flow-Approximation; Abgleich in
+       HERLEITUNG_FREIE_WIRBELSTAERKE.md, Abschn. 13.
+
+  [2e] NEUER RECHERCHEAUFTRAG L4 (nur recherchieren, noch nicht bestellen):
+       Z96 nennt im Schlussabschnitt eine inkompressible Fassung, die die
+       Verzerrung der Bernoulli-Flaechen durch Sekundaergeschwindigkeiten
+       mitnimmt, als "already developed" (ohne Referenz). Kandidatenkreis
+       Zangeneh/Hawthorne ~1994-1998. Erst bei Bedarf (spaetere
+       Ausbaustufe, HERLEITUNG Abschn. 13.5).
+
+  [2a] NICHT BESCHAFFBAR (Anwender-Feststellung 30.08.2026):
+       Dang, T. Q.; McCune, J. E.:
+       "A Three-Dimensional Blade Design Method in Rotational Flow"
+       ICIDES-I-Proceedings, Austin 1984 - Bestellweg gescheitert; kein
+       freier Volltext (DSpace/DTIC/NTRS 29.08., erneut geprueft 30.08.).
+       Ersatz: [2c] plus eigene Herleitung (HERLEITUNG Abschn. 8/12.5).
+
+  [2b] OPTIONAL (nur falls ein einfacher Weg auftaucht):
+       Dang, T. Q.: MIT-Dissertation 1985,
+       "A three-dimensional blade design method to control secondary flow"
+       Weg: MIT Libraries / ProQuest / Fernleihe (nicht frei auf DSpace,
+       erneut geprueft 30.08.2026)
+
+  [2d] ZWEITQUELLE, leicht beschaffbar (nachrangig, andere Verfahrensfamilie):
+       Damle, S. V.; Dang, T. Q.; Reddy, D. R.:
+       "Throughflow Method for Turbomachines Applicable for All Flow Regimes"
+       bzw. Dang-Gruppe, "Three-Dimensional Inverse Method for Turbomachinery
+       Blading Design", ASME J. Turbomach. 120 (1998), Heft 2, S. 247-254
+       Weg: subito (ASME) - nur ziehen, falls [2c] + eigene Herleitung
+       nicht reichen (Euler-Loeser-basiert, nicht Clebsch)
+
+
+3) FREIE DOWNLOADS  [selbst erledigen, keine Bestellung]
+---------------------------------------------------------------------
+  [3a] Krueger, R. E.: "Selecting Hydraulic Reaction Turbines"
+       USBR Engineering Monograph No. 20, rev. 1976 (gemeinfrei, US-Behoerde)
+       https://www.usbr.gov/tsc/techreferences/hydraulics_lab/pubs/EM/EM20.pdf
+       (ca. 48 MB) -> Querprobe D_e, spaeter Aufstellungshoehe/Sigma
+
+  [3b] Abbott; von Doenhoff; Stivers: "Summary of Airfoil Data", NACA Report 824,
+       1945 (gemeinfrei) - erst bei Angriff auf Luecke 2.2 (Dickenfamilie)
+       https://digital.library.unt.edu/ark:/67531/metadc65534/
+
+
+4) NACHRANGIG / NUR BEI KONKRETEM BEDARF
+---------------------------------------------------------------------
+  [4a] Quaranta, E.: "Optimal Rotational Speed of Kaplan and Francis Turbines...",
+       J. Hydraul. Eng. 145 (2019) 12, DOI 10.1061/(ASCE)HY.1943-7900.0001643
+       (Autorenfassung auf ResearchGate) - Gueltigkeitsbereich < 1 MW
+  [4b] Nechleba, M.: "Hydraulic Turbines", Artia Prag 1957 - antiquarischer Kauf
+       nur fuer Dauergebrauch/Zitierfaehigkeit; archive.org-Volltext reicht inhaltlich
+  [4c] Schweiger, F.; Gregori, J.: "Developments in the design of water turbines"
+       WP&DC 41 (1989), Heft 5, S. ? - Folgeaufsatz zu [1a], gleicher Bestellweg
+  [4d] Riegels: "Aerofoil Sections" (oder Abbott/von Doenhoff als Dover-Band) -
+       nur falls NACA 824 fuer die Dickenfamilie nicht reicht (Goe-Profile)
+
+
+HINWEISE
+---------------------------------------------------------------------
+- archive.org-Leihweg fuer WP&DC funktioniert NICHT (nur Sammlung
+  "printdisabled") - nicht erneut versuchen, direkt subito.
+- Bei Eintreffen der Lieferungen: Ablage als NN_...pdf in Literatur/ bzw.
+  Literatur/Kaplan_Auslegung/, Abhaken in BESCHAFFUNGSLISTE.md, dann
+  D_a-Korrelation haerten (Uebergabe, Arbeitsreihenfolge Punkt 5).
+- [2c] nach Eingang: Abgleich mit der Kandidatennaeherung und der eigenen
+  Herleitung in Referenz/HERLEITUNG_FREIE_WIRBELSTAERKE.md, Abschn. 10.5/12
+  (mittlere Stroemung ist hergeleitet und verdrahtet; gebraucht wird der
+  periodische Anteil unter konvektierter Wirbelstaerke).
